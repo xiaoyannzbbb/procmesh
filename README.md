@@ -281,6 +281,7 @@ curl -o goroutine.txt 'http://127.0.0.1:6060/debug/pprof/goroutine?debug=2'
 - [部署与集群快速开始](docs/QUICKSTART_ZH.md)：systemd 安装、三节点集群初始化、扩容、进程配置与排障。
 - [UI 优化说明](docs/UI_OPTIMIZATION.md)：Web UI 设计与优化记录。
 - [变更日志](CHANGELOG.md)：已发布和开发中的功能变更。
+- [贡献指南](CONTRIBUTING.md)：开发环境、代码约定、DCO 签署与 PR 流程。
 - [产品需求文档](docs/v2-prd/v2-prd.md)：产品范围、架构原则与非目标。
 - [架构设计与实施计划](docs/superpowers/)：各阶段的设计决策与实施记录。
 
@@ -343,3 +344,25 @@ scripts/release.sh v1.2.3
 脚本会构建 Web UI，并为 Linux 的 amd64、arm64、armv7 及 macOS 的 amd64、arm64 目标生成包含三个二进制程序的压缩包及 `checksums.txt`；Linux 包同时包含默认 `agent.yaml` 与 systemd unit。随后脚本会推送 `main`、创建带注释的版本标签并发布 GitHub Release。
 
 可先运行 `scripts/release.sh v1.2.3 --dry-run`，只生成和检查产物。Windows 暂不发布，因为 Agent 和 Shim 依赖 Unix 进程及文件系统 API。
+
+## 许可证
+
+本项目采用 [Apache License 2.0](LICENSE) 授权。
+
+```
+Copyright 2026 xiaoyannzbbb
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+```
+
+除非另有明确说明，你向本项目提交的任何贡献均按上述许可证授权，并需按[贡献指南](CONTRIBUTING.md)的要求签署 DCO。
