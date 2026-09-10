@@ -12,13 +12,15 @@ import (
 
 	"github.com/xiaoyannzbbb/procmesh/internal/agent"
 	"github.com/xiaoyannzbbb/procmesh/internal/logging"
+	"github.com/xiaoyannzbbb/procmesh/internal/version"
 )
 
-func main() { os.Exit(run(os.Args[1:], os.Stderr)) }
+func main() { os.Exit(run(os.Args[1:], os.Stdout, os.Stderr)) }
 
-func run(args []string, stderr io.Writer) int {
+func run(args []string, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("procmesh-agent", flag.ContinueOnError)
 	fs.SetOutput(stderr)
+	showVersion := fs.Bool("version", false, "print version and exit")
 	dataDir := fs.String("data-dir", "", "data directory (overrides agent.yaml data_dir)")
 	listen := fs.String("listen", "", "HTTP listen address (overrides agent.yaml listen)")
 	advertise := fs.String("advertise", "", "HTTP address advertised to cluster peers (overrides agent.yaml advertise)")
@@ -39,6 +41,10 @@ func run(args []string, stderr io.Writer) int {
 			return 0
 		}
 		return 2
+	}
+	if *showVersion {
+		fmt.Fprintln(stdout, version.Agent)
+		return 0
 	}
 	if *resetNodeIdentity {
 		if *dataDir == "" {

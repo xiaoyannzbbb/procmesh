@@ -8,6 +8,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/xiaoyannzbbb/procmesh/internal/version"
 )
 
 const defaultServer = "127.0.0.1:18680"
@@ -15,6 +17,7 @@ const defaultServer = "127.0.0.1:18680"
 const usageText = `usage: procmesh [flags] <command>
 
 flags:
+  --version                Print version and exit
   --server ADDR            Connect base (default 127.0.0.1:18680)
   --break-glass SOCKET     inspect or recover the local Agent over its Unix socket
   --operation-id ID        mutation id (default generated UUID)
@@ -105,6 +108,7 @@ func isUsageError(err error) bool {
 }
 
 type options struct {
+	version        bool
 	server         string
 	serverSet      bool
 	breakGlass     string
@@ -194,6 +198,10 @@ func Main(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 		fmt.Fprintln(stderr, err)
 		fmt.Fprint(stderr, usageText)
 		return 2
+	}
+	if opt.version {
+		fmt.Fprintln(stdout, version.Agent)
+		return 0
 	}
 	if len(opt.args) == 0 {
 		fmt.Fprint(stderr, usageText)
@@ -362,6 +370,12 @@ func splitFlag(a string) (name, value string, hasValue, ok bool) {
 
 func applyFlag(opt *options, name, val string) error {
 	switch name {
+	case "version":
+		b, err := parseBoolFlag(val)
+		if err != nil {
+			return usageError("invalid --version")
+		}
+		opt.version = b
 	case "server":
 		opt.server = val
 		opt.serverSet = true
@@ -618,7 +632,7 @@ func validateBreakGlassMode(opt options) error {
 
 func isPresenceBoolFlag(name string) bool {
 	switch name {
-	case "payload", "include-s3":
+	case "version", "payload", "include-s3":
 		return true
 	default:
 		return false

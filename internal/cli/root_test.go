@@ -123,6 +123,22 @@ func TestCLI_UnknownCommand(t *testing.T) {
 	}
 }
 
+func TestCLI_Version(t *testing.T) {
+	code, out, errb := runCLI("--version")
+	if code != 0 {
+		t.Fatalf("exit=%d stderr=%q", code, errb)
+	}
+	if out != version.Agent+"\n" {
+		t.Fatalf("stdout=%q want %q", out, version.Agent+"\n")
+	}
+	if errb != "" {
+		t.Fatalf("stderr=%q", errb)
+	}
+	if !strings.Contains(usageText, "--version") {
+		t.Fatal("usage missing --version")
+	}
+}
+
 func TestCLI_BreakGlassModeIsExplicitAndRestricted(t *testing.T) {
 	for _, tc := range []struct {
 		name string
