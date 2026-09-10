@@ -7,12 +7,11 @@
 package procmeshv1
 
 import (
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
-
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 )
 
 const (
@@ -3340,7 +3339,7 @@ const file_procmesh_v1_disaster_replication_proto_rawDesc = "" +
 	"\rVerifyReplica\x12!.procmesh.v1.VerifyReplicaRequest\x1a\".procmesh.v1.VerifyReplicaResponse\x12w\n" +
 	"\x18ListRecoverableSnapshots\x12,.procmesh.v1.ListRecoverableSnapshotsRequest\x1a-.procmesh.v1.ListRecoverableSnapshotsResponse\x12\x92\x01\n" +
 	"!PrepareRecoverableSnapshotRestore\x125.procmesh.v1.PrepareRecoverableSnapshotRestoreRequest\x1a6.procmesh.v1.PrepareRecoverableSnapshotRestoreResponse\x12}\n" +
-	"\x1aRestoreRecoverableSnapshot\x12..procmesh.v1.RestoreRecoverableSnapshotRequest\x1a/.procmesh.v1.RestoreRecoverableSnapshotResponseB;Z9github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
+	"\x1aRestoreRecoverableSnapshot\x12..procmesh.v1.RestoreRecoverableSnapshotRequest\x1a/.procmesh.v1.RestoreRecoverableSnapshotResponseB?Z=github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
 
 var (
 	file_procmesh_v1_disaster_replication_proto_rawDescOnce sync.Once

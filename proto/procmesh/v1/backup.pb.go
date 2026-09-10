@@ -7,12 +7,11 @@
 package procmeshv1
 
 import (
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
-
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 )
 
 const (
@@ -752,7 +751,7 @@ const file_procmesh_v1_backup_proto_rawDesc = "" +
 	"\tGetBackup\x12\x1d.procmesh.v1.GetBackupRequest\x1a\x1e.procmesh.v1.GetBackupResponse\x12S\n" +
 	"\fDeleteBackup\x12 .procmesh.v1.DeleteBackupRequest\x1a!.procmesh.v1.DeleteBackupResponse\x12V\n" +
 	"\rRestoreBackup\x12!.procmesh.v1.RestoreBackupRequest\x1a\".procmesh.v1.RestoreBackupResponse\x12\\\n" +
-	"\x0fPutPeerSnapshot\x12#.procmesh.v1.PutPeerSnapshotRequest\x1a$.procmesh.v1.PutPeerSnapshotResponseB;Z9github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
+	"\x0fPutPeerSnapshot\x12#.procmesh.v1.PutPeerSnapshotRequest\x1a$.procmesh.v1.PutPeerSnapshotResponseB?Z=github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
 
 var (
 	file_procmesh_v1_backup_proto_rawDescOnce sync.Once

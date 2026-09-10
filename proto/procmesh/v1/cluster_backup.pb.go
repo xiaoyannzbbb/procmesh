@@ -7,12 +7,11 @@
 package procmeshv1
 
 import (
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
-
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 )
 
 const (
@@ -1599,7 +1598,7 @@ const file_procmesh_v1_cluster_backup_proto_rawDesc = "" +
 	"\x06GetRun\x12'.procmesh.v1.GetClusterBackupRunRequest\x1a(.procmesh.v1.GetClusterBackupRunResponse\x12a\n" +
 	"\bListRuns\x12).procmesh.v1.ListClusterBackupRunsRequest\x1a*.procmesh.v1.ListClusterBackupRunsResponse\x12y\n" +
 	"\x10RetryFailedTasks\x121.procmesh.v1.RetryFailedClusterBackupTasksRequest\x1a2.procmesh.v1.RetryFailedClusterBackupTasksResponse\x12\x85\x01\n" +
-	"\x14GetDestinationHealth\x125.procmesh.v1.GetClusterBackupDestinationHealthRequest\x1a6.procmesh.v1.GetClusterBackupDestinationHealthResponseB;Z9github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
+	"\x14GetDestinationHealth\x125.procmesh.v1.GetClusterBackupDestinationHealthRequest\x1a6.procmesh.v1.GetClusterBackupDestinationHealthResponseB?Z=github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
 
 var (
 	file_procmesh_v1_cluster_backup_proto_rawDescOnce sync.Once

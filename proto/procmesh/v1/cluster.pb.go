@@ -7,12 +7,11 @@
 package procmeshv1
 
 import (
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
-
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 )
 
 const (
@@ -1744,7 +1743,7 @@ const file_procmesh_v1_cluster_proto_rawDesc = "" +
 	"\x04Init\x12\x1f.procmesh.v1.InitClusterRequest\x1a .procmesh.v1.InitClusterResponse\x12I\n" +
 	"\x04Join\x12\x1f.procmesh.v1.JoinClusterRequest\x1a .procmesh.v1.JoinClusterResponse\x12P\n" +
 	"\vRequestJoin\x12\x1f.procmesh.v1.RequestJoinRequest\x1a .procmesh.v1.RequestJoinResponse\x12U\n" +
-	"\bOverview\x12#.procmesh.v1.ClusterOverviewRequest\x1a$.procmesh.v1.ClusterOverviewResponseB;Z9github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
+	"\bOverview\x12#.procmesh.v1.ClusterOverviewRequest\x1a$.procmesh.v1.ClusterOverviewResponseB?Z=github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
 
 var (
 	file_procmesh_v1_cluster_proto_rawDescOnce sync.Once

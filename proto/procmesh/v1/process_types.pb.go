@@ -7,12 +7,11 @@
 package procmeshv1
 
 import (
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
-
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 )
 
 const (
@@ -1000,7 +999,7 @@ const file_procmesh_v1_process_types_proto_rawDesc = "" +
 	"\n" +
 	"process_id\x18\x01 \x01(\tR\tprocessId\x12,\n" +
 	"\x04spec\x18\x02 \x01(\v2\x18.procmesh.v1.ProcessSpecR\x04spec\x123\n" +
-	"\tinstances\x18\x03 \x03(\v2\x15.procmesh.v1.InstanceR\tinstancesB;Z9github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
+	"\tinstances\x18\x03 \x03(\v2\x15.procmesh.v1.InstanceR\tinstancesB?Z=github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
 
 var (
 	file_procmesh_v1_process_types_proto_rawDescOnce sync.Once

@@ -7,12 +7,11 @@
 package procmeshv1
 
 import (
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
-
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 )
 
 const (
@@ -804,7 +803,7 @@ const file_procmesh_v1_metrics_proto_rawDesc = "" +
 	"\x0fGetAgentMetrics\x12#.procmesh.v1.GetAgentMetricsRequest\x1a$.procmesh.v1.GetAgentMetricsResponse\x12b\n" +
 	"\x11GetProcessMetrics\x12%.procmesh.v1.GetProcessMetricsRequest\x1a&.procmesh.v1.GetProcessMetricsResponse\x12Y\n" +
 	"\x0eGetNodeHistory\x12\".procmesh.v1.GetNodeHistoryRequest\x1a#.procmesh.v1.GetNodeHistoryResponse\x12b\n" +
-	"\x11GetProcessHistory\x12%.procmesh.v1.GetProcessHistoryRequest\x1a&.procmesh.v1.GetProcessHistoryResponseB;Z9github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
+	"\x11GetProcessHistory\x12%.procmesh.v1.GetProcessHistoryRequest\x1a&.procmesh.v1.GetProcessHistoryResponseB?Z=github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
 
 var (
 	file_procmesh_v1_metrics_proto_rawDescOnce sync.Once

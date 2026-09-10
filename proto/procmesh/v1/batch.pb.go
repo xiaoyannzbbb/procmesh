@@ -7,12 +7,11 @@
 package procmeshv1
 
 import (
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
-
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 )
 
 const (
@@ -1031,7 +1030,7 @@ const file_procmesh_v1_batch_proto_rawDesc = "" +
 	"\vListBatches\x12\x1f.procmesh.v1.ListBatchesRequest\x1a .procmesh.v1.ListBatchesResponse\x12N\n" +
 	"\vRetryFailed\x12\x1e.procmesh.v1.RetryBatchRequest\x1a\x1f.procmesh.v1.RetryBatchResponse\x12P\n" +
 	"\rReplayTimeout\x12\x1e.procmesh.v1.RetryBatchRequest\x1a\x1f.procmesh.v1.RetryBatchResponse\x12P\n" +
-	"\vExportBatch\x12\x1f.procmesh.v1.ExportBatchRequest\x1a .procmesh.v1.ExportBatchResponseB;Z9github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
+	"\vExportBatch\x12\x1f.procmesh.v1.ExportBatchRequest\x1a .procmesh.v1.ExportBatchResponseB?Z=github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
 
 var (
 	file_procmesh_v1_batch_proto_rawDescOnce sync.Once
