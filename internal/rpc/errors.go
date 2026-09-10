@@ -6,8 +6,8 @@ import (
 	"os"
 
 	"connectrpc.com/connect"
-	"github.com/qleelulu/procmesh/internal/errcode"
-	procmeshv1 "github.com/qleelulu/procmesh/proto/procmesh/v1"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	procmeshv1 "github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1"
 )
 
 // MapDialError maps dial/connect failures to TIMEOUT or UNAVAILABLE.

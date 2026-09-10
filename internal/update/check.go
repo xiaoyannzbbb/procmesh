@@ -6,9 +6,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/cluster"
-	"github.com/qleelulu/procmesh/internal/errcode"
-	"github.com/qleelulu/procmesh/internal/freshness"
+	"github.com/xiaoyannzbbb/procmesh/internal/cluster"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/freshness"
 	"golang.org/x/mod/semver"
 )
 

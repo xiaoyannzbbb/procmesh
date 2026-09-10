@@ -12,7 +12,7 @@ import (
 	"time"
 
 	"github.com/hashicorp/memberlist"
-	"github.com/qleelulu/procmesh/internal/cluster"
+	"github.com/xiaoyannzbbb/procmesh/internal/cluster"
 )
 
 type staticSource struct {

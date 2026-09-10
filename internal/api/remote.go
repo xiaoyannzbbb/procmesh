@@ -6,8 +6,8 @@ import (
 	"strings"
 
 	"connectrpc.com/connect"
-	"github.com/qleelulu/procmesh/internal/auth"
-	"github.com/qleelulu/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/auth"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
 )
 
 // ProcessRemotePolicy is the owner-local switch for remote spec create/update/delete.

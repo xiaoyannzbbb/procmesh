@@ -5,8 +5,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/cluster"
-	"github.com/qleelulu/procmesh/internal/freshness"
+	"github.com/xiaoyannzbbb/procmesh/internal/cluster"
+	"github.com/xiaoyannzbbb/procmesh/internal/freshness"
 )
 
 // OrderTargets places the current entry node last, the LIVE control leader

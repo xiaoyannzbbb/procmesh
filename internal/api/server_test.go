@@ -14,9 +14,9 @@ import (
 	"time"
 
 	"connectrpc.com/connect"
-	"github.com/qleelulu/procmesh/internal/cluster"
-	procmeshv1 "github.com/qleelulu/procmesh/proto/procmesh/v1"
-	"github.com/qleelulu/procmesh/proto/procmesh/v1/procmeshv1connect"
+	"github.com/xiaoyannzbbb/procmesh/internal/cluster"
+	procmeshv1 "github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1"
+	"github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1/procmeshv1connect"
 )
 
 func TestServer_DebugLogsHTTPAccessWithoutQuery(t *testing.T) {

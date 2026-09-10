@@ -7,10 +7,10 @@ import (
 	"time"
 
 	"connectrpc.com/connect"
-	"github.com/qleelulu/procmesh/internal/cluster"
-	"github.com/qleelulu/procmesh/internal/errcode"
-	"github.com/qleelulu/procmesh/internal/freshness"
-	"github.com/qleelulu/procmesh/internal/update"
+	"github.com/xiaoyannzbbb/procmesh/internal/cluster"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/freshness"
+	"github.com/xiaoyannzbbb/procmesh/internal/update"
 )
 
 func TestSkipNotLive_PrefersStateThenFreshness(t *testing.T) {

@@ -4,8 +4,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/qleelulu/procmesh/internal/errcode"
-	"github.com/qleelulu/procmesh/internal/logmgr"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/logmgr"
 )
 
 var nameRE = regexp.MustCompile(`^[a-zA-Z][a-zA-Z0-9_-]{0,62}$`)

@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/errcode"
-	"github.com/qleelulu/procmesh/internal/process"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/process"
 )
 
 func TestApplyDefaults_Nil(t *testing.T) {

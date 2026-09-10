@@ -7,11 +7,12 @@
 package procmeshv1
 
 import (
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
+
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 )
 
 const (
@@ -1265,7 +1266,7 @@ const file_procmesh_v1_alert_proto_rawDesc = "" +
 	"\x12DeleteAlertChannel\x12&.procmesh.v1.DeleteAlertChannelRequest\x1a'.procmesh.v1.DeleteAlertChannelResponse\x12_\n" +
 	"\x10TestAlertChannel\x12$.procmesh.v1.TestAlertChannelRequest\x1a%.procmesh.v1.TestAlertChannelResponse\x12Y\n" +
 	"\x0eGetAlertPolicy\x12\".procmesh.v1.GetAlertPolicyRequest\x1a#.procmesh.v1.GetAlertPolicyResponse\x12Y\n" +
-	"\x0ePutAlertPolicy\x12\".procmesh.v1.PutAlertPolicyRequest\x1a#.procmesh.v1.PutAlertPolicyResponseB;Z9github.com/qleelulu/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
+	"\x0ePutAlertPolicy\x12\".procmesh.v1.PutAlertPolicyRequest\x1a#.procmesh.v1.PutAlertPolicyResponseB;Z9github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
 
 var (
 	file_procmesh_v1_alert_proto_rawDescOnce sync.Once

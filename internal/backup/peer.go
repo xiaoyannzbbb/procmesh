@@ -10,8 +10,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/qleelulu/procmesh/internal/errcode"
-	"github.com/qleelulu/procmesh/internal/paths"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/paths"
 )
 
 // ReceiveParams contains all parameters for receiving a peer snapshot with metadata.

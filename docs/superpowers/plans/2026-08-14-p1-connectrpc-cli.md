@@ -10,7 +10,7 @@
 
 ## Global Constraints
 
-- 模块路径：`github.com/qleelulu/procmesh`
+- 模块路径：`github.com/xiaoyannzbbb/procmesh`
 - Go 版本下限：`1.23`
 - CGO-free SQLite only：`modernc.org/sqlite`（禁止 `mattn/go-sqlite3`）
 - Linux 是生产保证面；macOS 必须能编译并跑单测 + 非 cgroup 集成
@@ -106,7 +106,7 @@ docs/superpowers/plans/2026-08-13-v1-mvp.md
 
 **Interfaces:**
 - Consumes: 无
-- Produces: package `procmesh.v1`（Go：`github.com/qleelulu/procmesh/proto/procmesh/v1;procmeshv1`）；Connect 包 `procmeshv1connect`；服务 `ProcessService`、`ConfigService`、`LogService`
+- Produces: package `procmesh.v1`（Go：`github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1;procmeshv1`）；Connect 包 `procmeshv1connect`；服务 `ProcessService`、`ConfigService`、`LogService`
 
 - [ ] **Step 1: 安装生成器（若本机没有）**
 
@@ -122,7 +122,7 @@ go install connectrpc.com/connect/cmd/protoc-gen-connect-go@v1.18.1
 ```proto
 syntax = "proto3";
 package procmesh.v1;
-option go_package = "github.com/qleelulu/procmesh/proto/procmesh/v1;procmeshv1";
+option go_package = "github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1;procmeshv1";
 
 message ErrorInfo {
   string code = 1;    // CONFLICT, NOT_FOUND, INVALID, DEGRADED, ...
@@ -353,8 +353,8 @@ test:
 	go test ./...
 proto:
 	PATH="$$PATH:$$(go env GOPATH)/bin" protoc \
-		--go_out=. --go_opt=module=github.com/qleelulu/procmesh \
-		--connect-go_out=. --connect-go_opt=module=github.com/qleelulu/procmesh \
+		--go_out=. --go_opt=module=github.com/xiaoyannzbbb/procmesh \
+		--connect-go_out=. --connect-go_opt=module=github.com/xiaoyannzbbb/procmesh \
 		proto/shim/v1/shim.proto \
 		proto/procmesh/v1/api.proto
 ```
@@ -381,7 +381,7 @@ package api
 import (
 	"testing"
 
-	"github.com/qleelulu/procmesh/proto/procmesh/v1/procmeshv1connect"
+	"github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1/procmeshv1connect"
 )
 
 func TestGeneratedServiceNames(t *testing.T) {
@@ -449,8 +449,8 @@ import (
 	"testing"
 
 	"connectrpc.com/connect"
-	"github.com/qleelulu/procmesh/internal/errcode"
-	procmeshv1 "github.com/qleelulu/procmesh/proto/procmesh/v1"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	procmeshv1 "github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1"
 	"google.golang.org/protobuf/proto"
 )
 

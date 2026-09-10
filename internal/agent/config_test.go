@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/agent"
+	"github.com/xiaoyannzbbb/procmesh/internal/agent"
 )
 
 func TestRun_RejectsMissingExplicitConfig(t *testing.T) {

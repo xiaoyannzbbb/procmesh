@@ -10,7 +10,7 @@
 
 ## Global Constraints
 
-- 模块路径：`github.com/qleelulu/procmesh`
+- 模块路径：`github.com/xiaoyannzbbb/procmesh`
 - Go 版本下限：`1.23`
 - CGO-free SQLite only：`modernc.org/sqlite`（禁止 `mattn/go-sqlite3`）
 - Linux 是生产保证面；macOS 必须能编译并跑单测 + 非 cgroup 集成

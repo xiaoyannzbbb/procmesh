@@ -9,8 +9,8 @@ import (
 	"time"
 
 	"github.com/hashicorp/raft"
-	"github.com/qleelulu/procmesh/internal/control"
-	"github.com/qleelulu/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/control"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
 )
 
 func TestRaft_BootstrapApplyVisible(t *testing.T) {

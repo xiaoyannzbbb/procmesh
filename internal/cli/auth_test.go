@@ -18,8 +18,8 @@ import (
 
 	"connectrpc.com/connect"
 	"github.com/creack/pty"
-	procmeshv1 "github.com/qleelulu/procmesh/proto/procmesh/v1"
-	"github.com/qleelulu/procmesh/proto/procmesh/v1/procmeshv1connect"
+	procmeshv1 "github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1"
+	"github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1/procmeshv1connect"
 )
 
 func TestCLI_LoginInteractivePasswordIsNotEchoed(t *testing.T) {

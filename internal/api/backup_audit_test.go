@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/qleelulu/procmesh/internal/auth"
-	"github.com/qleelulu/procmesh/internal/backup"
-	"github.com/qleelulu/procmesh/internal/store"
+	"github.com/xiaoyannzbbb/procmesh/internal/auth"
+	"github.com/xiaoyannzbbb/procmesh/internal/backup"
+	"github.com/xiaoyannzbbb/procmesh/internal/store"
 )
 
 func TestBackupAuditRedactsSecrets(t *testing.T) {

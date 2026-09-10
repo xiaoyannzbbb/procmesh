@@ -15,8 +15,8 @@ import (
 	"time"
 
 	"github.com/hashicorp/memberlist"
-	"github.com/qleelulu/procmesh/internal/freshness"
-	"github.com/qleelulu/procmesh/internal/version"
+	"github.com/xiaoyannzbbb/procmesh/internal/freshness"
+	"github.com/xiaoyannzbbb/procmesh/internal/version"
 )
 
 // DefaultSuspectAfter is how long an ALIVE peer may go without LastUpdated

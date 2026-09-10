@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/control"
-	"github.com/qleelulu/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/control"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
 )
 
 func newCapabilityRevocationFixture(t *testing.T, now time.Time) (*control.State, control.CapabilityPrepareBody) {

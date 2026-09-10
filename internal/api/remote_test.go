@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/qleelulu/procmesh/internal/auth"
+	"github.com/xiaoyannzbbb/procmesh/internal/auth"
 )
 
 func TestIsLoopbackAddr(t *testing.T) {

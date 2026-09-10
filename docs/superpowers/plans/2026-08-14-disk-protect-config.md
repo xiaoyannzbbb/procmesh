@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- 模块路径：`github.com/qleelulu/procmesh`
+- 模块路径：`github.com/xiaoyannzbbb/procmesh`
 - `logmgr` 不得解析 YAML、不得 import `agentcfg`
 - 默认：`WarnPercent=85`、`CleanupPercent=90`、`EmergencyPercent=95`、`AutoDelete=false`、`EmergencyStopWrites=true`
 - 占用仍用 Statfs 百分比，`used > N` 触发该档；不按剩余字节判定
@@ -167,7 +167,7 @@ Expected: FAIL（`Policy` / `DefaultPolicy` 未定义）。
 ```go
 package logmgr
 
-import "github.com/qleelulu/procmesh/internal/errcode"
+import "github.com/xiaoyannzbbb/procmesh/internal/errcode"
 
 type Policy struct {
 	WarnPercent         int

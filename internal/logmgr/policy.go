@@ -1,6 +1,6 @@
 package logmgr
 
-import "github.com/qleelulu/procmesh/internal/errcode"
+import "github.com/xiaoyannzbbb/procmesh/internal/errcode"
 
 type Policy struct {
 	WarnPercent         int

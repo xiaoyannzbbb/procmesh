@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/store"
+	"github.com/xiaoyannzbbb/procmesh/internal/store"
 )
 
 func TestEngine_ReplicateSnapshotProtectsFrozenPayloadDuringPush(t *testing.T) {

@@ -11,11 +11,11 @@ import (
 	"time"
 
 	"connectrpc.com/connect"
-	"github.com/qleelulu/procmesh/internal/logmgr"
-	"github.com/qleelulu/procmesh/internal/paths"
-	"github.com/qleelulu/procmesh/internal/rpc"
-	procmeshv1 "github.com/qleelulu/procmesh/proto/procmesh/v1"
-	"github.com/qleelulu/procmesh/proto/procmesh/v1/procmeshv1connect"
+	"github.com/xiaoyannzbbb/procmesh/internal/logmgr"
+	"github.com/xiaoyannzbbb/procmesh/internal/paths"
+	"github.com/xiaoyannzbbb/procmesh/internal/rpc"
+	procmeshv1 "github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1"
+	"github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1/procmeshv1connect"
 )
 
 func TestLog_TailDefaultLinesAndCap(t *testing.T) {

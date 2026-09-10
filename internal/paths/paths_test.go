@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/qleelulu/procmesh/internal/paths"
+	"github.com/xiaoyannzbbb/procmesh/internal/paths"
 )
 
 func TestShimSocket_SanitizesColon(t *testing.T) {

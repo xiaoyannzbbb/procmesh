@@ -7,9 +7,9 @@ import (
 	"time"
 
 	"connectrpc.com/connect"
-	"github.com/qleelulu/procmesh/internal/control"
-	"github.com/qleelulu/procmesh/internal/version"
-	procmeshv1 "github.com/qleelulu/procmesh/proto/procmesh/v1"
+	"github.com/xiaoyannzbbb/procmesh/internal/control"
+	"github.com/xiaoyannzbbb/procmesh/internal/version"
+	procmeshv1 "github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1"
 )
 
 func TestRemoveNode_AddsCRLAndDeniesRejoin(t *testing.T) {

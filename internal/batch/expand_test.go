@@ -6,8 +6,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/qleelulu/procmesh/internal/batch"
-	"github.com/qleelulu/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/batch"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
 )
 
 type memCluster struct{ nodes []batch.NodeView }

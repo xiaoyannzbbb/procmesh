@@ -3,7 +3,7 @@ package process
 import (
 	"context"
 
-	"github.com/qleelulu/procmesh/internal/logmgr"
+	"github.com/xiaoyannzbbb/procmesh/internal/logmgr"
 )
 
 func LogPathPending(latest, active LogPolicy, inst Instance) bool {

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/control"
+	"github.com/xiaoyannzbbb/procmesh/internal/control"
 )
 
 const capabilityPromotePath = "/internal/capability/promote"

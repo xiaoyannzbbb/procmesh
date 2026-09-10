@@ -3,8 +3,8 @@ package api
 import (
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/process"
-	procmeshv1 "github.com/qleelulu/procmesh/proto/procmesh/v1"
+	"github.com/xiaoyannzbbb/procmesh/internal/process"
+	procmeshv1 "github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1"
 )
 
 func SpecToProto(s process.ProcessSpec) *procmeshv1.ProcessSpec {

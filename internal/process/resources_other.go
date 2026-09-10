@@ -2,7 +2,7 @@
 
 package process
 
-import "github.com/qleelulu/procmesh/internal/errcode"
+import "github.com/xiaoyannzbbb/procmesh/internal/errcode"
 
 func applyOpenFiles(pid int, n int64) error {
 	_ = pid

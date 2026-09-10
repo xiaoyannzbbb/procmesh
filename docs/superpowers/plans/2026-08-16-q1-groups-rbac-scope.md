@@ -14,7 +14,7 @@
 
 ## Global Constraints
 
-- 模块路径：`github.com/qleelulu/procmesh`
+- 模块路径：`github.com/xiaoyannzbbb/procmesh`
 - 强制 TDD：先红后绿；每任务先写失败测试
 - `process` 不得 import `cluster` 或 `control`
 - Raft 不存 process group 注册表、不存 batch/alert/metrics

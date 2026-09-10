@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/qleelulu/procmesh/internal/errcode"
-	"github.com/qleelulu/procmesh/internal/update"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/update"
 )
 
 func TestTarInstaller_PathTraversal(t *testing.T) {

@@ -3,8 +3,8 @@ package schedule_test
 import (
 	"testing"
 
-	"github.com/qleelulu/procmesh/internal/errcode"
-	"github.com/qleelulu/procmesh/internal/schedule"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/schedule"
 )
 
 func TestValidateCron(t *testing.T) {

@@ -5,8 +5,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/control"
-	"github.com/qleelulu/procmesh/proto/procmesh/v1/procmeshv1connect"
+	"github.com/xiaoyannzbbb/procmesh/internal/control"
+	"github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1/procmeshv1connect"
 )
 
 const (

@@ -3,8 +3,8 @@ package process_test
 import (
 	"testing"
 
-	"github.com/qleelulu/procmesh/internal/errcode"
-	"github.com/qleelulu/procmesh/internal/process"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/process"
 )
 
 func TestApplyObserved_HappyPathAndIllegal(t *testing.T) {

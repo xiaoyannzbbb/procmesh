@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- 模块路径：`github.com/qleelulu/procmesh`。
+- 模块路径：`github.com/xiaoyannzbbb/procmesh`。
 - 强制 TDD：每个任务先写失败测试，再写最小实现。
 - `process` 不得 import `cluster`、`control`、`rpc`、`auth`、`web` 或 `backup`。
 - Raft 只保存策略、运行小型元数据和 fire ledger；禁止保存 snapshot payload、完整 spec、S3 凭据和本地 backup index。

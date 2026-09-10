@@ -7,11 +7,12 @@
 package shimpb
 
 import (
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
+
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 )
 
 const (
@@ -832,7 +833,7 @@ const file_proto_shim_v1_shim_proto_rawDesc = "" +
 	"\tsignal_ok\x18\f \x01(\v2 .procmesh.shim.v1.SignalResponseH\x00R\bsignalOk\x12?\n" +
 	"\tstatus_ok\x18\r \x01(\v2 .procmesh.shim.v1.StatusResponseH\x00R\bstatusOk\x129\n" +
 	"\await_ok\x18\x0e \x01(\v2\x1e.procmesh.shim.v1.WaitResponseH\x00R\x06waitOkB\x06\n" +
-	"\x04bodyB3Z1github.com/qleelulu/procmesh/proto/shim/v1;shimpbb\x06proto3"
+	"\x04bodyB3Z1github.com/xiaoyannzbbb/procmesh/proto/shim/v1;shimpbb\x06proto3"
 
 var (
 	file_proto_shim_v1_shim_proto_rawDescOnce sync.Once

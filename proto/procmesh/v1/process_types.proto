@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package procmesh.v1;
 
-option go_package = "github.com/qleelulu/procmesh/proto/procmesh/v1;procmeshv1";
+option go_package = "github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1;procmeshv1";
 
 
 message Backoff {

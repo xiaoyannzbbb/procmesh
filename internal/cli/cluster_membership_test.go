@@ -8,8 +8,8 @@ import (
 	"testing"
 
 	"connectrpc.com/connect"
-	procmeshv1 "github.com/qleelulu/procmesh/proto/procmesh/v1"
-	"github.com/qleelulu/procmesh/proto/procmesh/v1/procmeshv1connect"
+	procmeshv1 "github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1"
+	"github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1/procmeshv1connect"
 )
 
 type membershipNodeStub struct {

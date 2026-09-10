@@ -3,9 +3,9 @@ package cluster_test
 import (
 	"testing"
 
-	"github.com/qleelulu/procmesh/internal/cluster"
-	"github.com/qleelulu/procmesh/internal/errcode"
-	"github.com/qleelulu/procmesh/internal/version"
+	"github.com/xiaoyannzbbb/procmesh/internal/cluster"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/version"
 )
 
 func TestCheckJoin_DuplicateDifferentBoot(t *testing.T) {

@@ -7,9 +7,9 @@ import (
 	"time"
 
 	"connectrpc.com/connect"
-	"github.com/qleelulu/procmesh/internal/auth"
-	"github.com/qleelulu/procmesh/internal/control"
-	procmeshv1 "github.com/qleelulu/procmesh/proto/procmesh/v1"
+	"github.com/xiaoyannzbbb/procmesh/internal/auth"
+	"github.com/xiaoyannzbbb/procmesh/internal/control"
+	procmeshv1 "github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1"
 )
 
 func TestRole_CreateAndGrant(t *testing.T) {

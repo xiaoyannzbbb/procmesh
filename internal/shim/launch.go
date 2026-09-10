@@ -10,7 +10,7 @@ import (
 	"syscall"
 	"time"
 
-	shimpb "github.com/qleelulu/procmesh/proto/shim/v1"
+	shimpb "github.com/xiaoyannzbbb/procmesh/proto/shim/v1"
 )
 
 const (

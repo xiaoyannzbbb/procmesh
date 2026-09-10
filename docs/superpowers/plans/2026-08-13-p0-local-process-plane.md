@@ -10,7 +10,7 @@
 
 ## Global Constraints
 
-- Module path: `github.com/qleelulu/procmesh`
+- Module path: `github.com/xiaoyannzbbb/procmesh`
 - Go version floor: `1.23`
 - CGO-free SQLite only: `modernc.org/sqlite` (never `mattn/go-sqlite3`)
 - Linux is the production guarantee; macOS must compile and run unit tests plus non-cgroup integration
@@ -106,8 +106,8 @@ package process_test
 import (
 	"testing"
 
-	"github.com/qleelulu/procmesh/internal/errcode"
-	"github.com/qleelulu/procmesh/internal/process"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/process"
 )
 
 func TestValidateSpec_RejectsEmptyNameAndZeroInstances(t *testing.T) {
@@ -135,7 +135,7 @@ Expected: FAIL because packages/files do not exist (or `ValidateSpec` undefined)
 `go.mod`:
 
 ```text
-module github.com/qleelulu/procmesh
+module github.com/xiaoyannzbbb/procmesh
 
 go 1.23
 ```
@@ -153,7 +153,7 @@ go 1.23
 test:
 	go test ./...
 proto:
-	protoc --go_out=. --go_opt=module=github.com/qleelulu/procmesh proto/shim/v1/shim.proto
+	protoc --go_out=. --go_opt=module=github.com/xiaoyannzbbb/procmesh proto/shim/v1/shim.proto
 ```
 
 - [ ] **Step 4: Run test to verify it passes**
@@ -203,7 +203,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/qleelulu/procmesh/internal/store"
+	"github.com/xiaoyannzbbb/procmesh/internal/store"
 )
 
 func TestOpen_CreatesFileAndStableNodeID(t *testing.T) {
@@ -713,7 +713,7 @@ git commit -m "feat: add local process dependency DAG ordering"
 **Interfaces:**
 - Consumes: nothing
 - Produces:
-  - proto package `procmesh.shim.v1`, go_package `github.com/qleelulu/procmesh/proto/shim/v1;shimpb`
+  - proto package `procmesh.shim.v1`, go_package `github.com/xiaoyannzbbb/procmesh/proto/shim/v1;shimpb`
   - messages: `StartRequest` (command string, args repeated string, env map<string,string>, cwd string, run_as_user string, stdout_path string, stderr_path string), `StartResponse` (pid int32), `StopRequest` (signal string, timeout_ms int32, kill_signal string), `StopResponse` (exit_code int32), `SignalRequest` (signal string), `SignalResponse`, `StatusRequest`, `StatusResponse` (pid int32, alive bool, exit_code int32, started_unix int64), `WaitRequest`, `WaitResponse` (exit_code int32)
   - `func shim.WriteFrame(w io.Writer, payload []byte) error` — 4-byte big-endian length + payload; reject `len > 16<<20`
   - `func shim.ReadFrame(r io.Reader) ([]byte, error)`
@@ -750,7 +750,7 @@ Expected: FAIL
 ```protobuf
 syntax = "proto3";
 package procmesh.shim.v1;
-option go_package = "github.com/qleelulu/procmesh/proto/shim/v1;shimpb";
+option go_package = "github.com/xiaoyannzbbb/procmesh/proto/shim/v1;shimpb";
 
 message StartRequest {
   string command = 1;

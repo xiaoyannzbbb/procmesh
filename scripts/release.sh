@@ -130,7 +130,7 @@ targets=(
   darwin/arm64
 )
 binaries=(procmesh procmesh-agent procmesh-shim)
-ldflags="-s -w -X github.com/qleelulu/procmesh/internal/version.Agent=$version"
+ldflags="-s -w -X github.com/xiaoyannzbbb/procmesh/internal/version.Agent=$version"
 
 for target in "${targets[@]}"; do
   os=${target%/*}

@@ -1,8 +1,8 @@
 package auth
 
 import (
-	"github.com/qleelulu/procmesh/internal/control"
-	"github.com/qleelulu/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/control"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
 )
 
 func (s *Service) Allow(p Principal, perm, targetNodeID string) error {

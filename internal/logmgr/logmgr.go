@@ -14,7 +14,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/paths"
+	"github.com/xiaoyannzbbb/procmesh/internal/paths"
 	"golang.org/x/sys/unix"
 )
 

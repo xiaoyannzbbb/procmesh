@@ -10,11 +10,11 @@ import (
 	"time"
 
 	"connectrpc.com/connect"
-	"github.com/qleelulu/procmesh/internal/auth"
-	"github.com/qleelulu/procmesh/internal/errcode"
-	"github.com/qleelulu/procmesh/internal/rpc"
-	procmeshv1 "github.com/qleelulu/procmesh/proto/procmesh/v1"
-	"github.com/qleelulu/procmesh/proto/procmesh/v1/procmeshv1connect"
+	"github.com/xiaoyannzbbb/procmesh/internal/auth"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/rpc"
+	procmeshv1 "github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1"
+	"github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1/procmeshv1connect"
 )
 
 var _ procmeshv1connect.AuthServiceHandler = (*AuthAPI)(nil)

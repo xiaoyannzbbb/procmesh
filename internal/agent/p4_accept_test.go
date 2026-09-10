@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/breakglass"
-	"github.com/qleelulu/procmesh/internal/control"
-	"github.com/qleelulu/procmesh/internal/rpc"
+	"github.com/xiaoyannzbbb/procmesh/internal/breakglass"
+	"github.com/xiaoyannzbbb/procmesh/internal/control"
+	"github.com/xiaoyannzbbb/procmesh/internal/rpc"
 	"golang.org/x/sys/unix"
 )
 

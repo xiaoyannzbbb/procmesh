@@ -1,6 +1,6 @@
 syntax = "proto3";
 package procmesh.shim.v1;
-option go_package = "github.com/qleelulu/procmesh/proto/shim/v1;shimpb";
+option go_package = "github.com/xiaoyannzbbb/procmesh/proto/shim/v1;shimpb";
 
 message StartRequest {
   string command = 1;

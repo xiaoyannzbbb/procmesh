@@ -32,7 +32,7 @@ test-go:
 	@set -eu; \
 	log="$$(mktemp "$${TMPDIR:-/tmp}/procmesh-go-tests.XXXXXX")"; \
 	trap 'rm -f "$$log"' EXIT INT TERM; \
-	packages="$$(go list -f '{{if ne .ImportPath "github.com/qleelulu/procmesh/internal/agent"}}{{.ImportPath}}{{end}}' ./...)"; \
+	packages="$$(go list -f '{{if ne .ImportPath "github.com/xiaoyannzbbb/procmesh/internal/agent"}}{{.ImportPath}}{{end}}' ./...)"; \
 	go test $$packages >"$$log" 2>&1 & non_agent_pid=$$!; \
 	status=0; \
 	./scripts/test-agent-shards.sh || status=$$?; \
@@ -46,13 +46,13 @@ test-e2e-web:
 test-e2e: test-acceptance test-e2e-web
 proto:
 	PATH="$$PATH:$$(go env GOPATH)/bin" protoc \
-		--go_out=. --go_opt=module=github.com/qleelulu/procmesh \
-		--connect-go_out=. --connect-go_opt=module=github.com/qleelulu/procmesh \
+		--go_out=. --go_opt=module=github.com/xiaoyannzbbb/procmesh \
+		--connect-go_out=. --connect-go_opt=module=github.com/xiaoyannzbbb/procmesh \
 		proto/shim/v1/shim.proto
 	PATH="$$PATH:$$(go env GOPATH)/bin" protoc \
 		--proto_path=proto \
-		--go_out=. --go_opt=module=github.com/qleelulu/procmesh \
-		--connect-go_out=. --connect-go_opt=module=github.com/qleelulu/procmesh \
+		--go_out=. --go_opt=module=github.com/xiaoyannzbbb/procmesh \
+		--connect-go_out=. --connect-go_opt=module=github.com/xiaoyannzbbb/procmesh \
 		$(PROCMESH_PROTO_FILES)
 proto-ts:
 	@test -x web/node_modules/.bin/protoc-gen-es || { echo "web/node_modules missing; run: cd web && npm ci"; exit 1; }

@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/control"
-	"github.com/qleelulu/procmesh/internal/errcode"
-	"github.com/qleelulu/procmesh/internal/rpc"
+	"github.com/xiaoyannzbbb/procmesh/internal/control"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/rpc"
 )
 
 func TestClientTLS_AcceptsSameCluster(t *testing.T) {

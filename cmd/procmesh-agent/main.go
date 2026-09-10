@@ -10,8 +10,8 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/qleelulu/procmesh/internal/agent"
-	"github.com/qleelulu/procmesh/internal/logging"
+	"github.com/xiaoyannzbbb/procmesh/internal/agent"
+	"github.com/xiaoyannzbbb/procmesh/internal/logging"
 )
 
 func main() { os.Exit(run(os.Args[1:], os.Stderr)) }

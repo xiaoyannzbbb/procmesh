@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/qleelulu/procmesh/internal/errcode"
-	"github.com/qleelulu/procmesh/internal/identity"
-	"github.com/qleelulu/procmesh/internal/paths"
-	"github.com/qleelulu/procmesh/internal/store"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/identity"
+	"github.com/xiaoyannzbbb/procmesh/internal/paths"
+	"github.com/xiaoyannzbbb/procmesh/internal/store"
 )
 
 func TestEnsure_CreatesUUIDFileAndSyncsStore(t *testing.T) {

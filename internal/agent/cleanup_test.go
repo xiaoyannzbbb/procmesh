@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/qleelulu/procmesh/internal/paths"
-	"github.com/qleelulu/procmesh/internal/store"
+	"github.com/xiaoyannzbbb/procmesh/internal/paths"
+	"github.com/xiaoyannzbbb/procmesh/internal/store"
 	"golang.org/x/sys/unix"
 )
 

@@ -6,7 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/qleelulu/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
 )
 
 // Encode marshals s to JSON and returns the payload plus lowercase hex SHA-256

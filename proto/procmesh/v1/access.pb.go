@@ -7,11 +7,12 @@
 package procmeshv1
 
 import (
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
+
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 )
 
 const (
@@ -1849,7 +1850,7 @@ const file_procmesh_v1_access_proto_rawDesc = "" +
 	"\x10CreateAgentGroup\x12$.procmesh.v1.CreateAgentGroupRequest\x1a%.procmesh.v1.CreateAgentGroupResponse\x12_\n" +
 	"\x10DeleteAgentGroup\x12$.procmesh.v1.DeleteAgentGroupRequest\x1a%.procmesh.v1.DeleteAgentGroupResponse\x12b\n" +
 	"\x13AddAgentGroupMember\x12$.procmesh.v1.AgentGroupMemberRequest\x1a%.procmesh.v1.AgentGroupMemberResponse\x12e\n" +
-	"\x16RemoveAgentGroupMember\x12$.procmesh.v1.AgentGroupMemberRequest\x1a%.procmesh.v1.AgentGroupMemberResponseB;Z9github.com/qleelulu/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
+	"\x16RemoveAgentGroupMember\x12$.procmesh.v1.AgentGroupMemberRequest\x1a%.procmesh.v1.AgentGroupMemberResponseB;Z9github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
 
 var (
 	file_procmesh_v1_access_proto_rawDescOnce sync.Once

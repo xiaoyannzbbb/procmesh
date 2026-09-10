@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/errcode"
-	"github.com/qleelulu/procmesh/internal/logmgr"
-	"github.com/qleelulu/procmesh/internal/paths"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/logmgr"
+	"github.com/xiaoyannzbbb/procmesh/internal/paths"
 )
 
 func TestProtect_Over95PercentDisablesWritesRegardlessOfFreeSpace(t *testing.T) {

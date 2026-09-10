@@ -7,11 +7,12 @@
 package procmeshv1
 
 import (
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
+
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 )
 
 const (
@@ -165,7 +166,7 @@ const file_procmesh_v1_workload_summary_proto_rawDesc = "" +
 	"\x0fobservation_seq\x18\x04 \x01(\x04R\x0eobservationSeq\x129\n" +
 	"\tprocesses\x18\x05 \x03(\v2\x1b.procmesh.v1.ProcessSummaryR\tprocesses2\x82\x01\n" +
 	"\x16WorkloadSummaryService\x12h\n" +
-	"\x15FetchWorkloadSnapshot\x12).procmesh.v1.FetchWorkloadSnapshotRequest\x1a\".procmesh.v1.WorkloadSnapshotChunk0\x01B;Z9github.com/qleelulu/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
+	"\x15FetchWorkloadSnapshot\x12).procmesh.v1.FetchWorkloadSnapshotRequest\x1a\".procmesh.v1.WorkloadSnapshotChunk0\x01B;Z9github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
 
 var (
 	file_procmesh_v1_workload_summary_proto_rawDescOnce sync.Once

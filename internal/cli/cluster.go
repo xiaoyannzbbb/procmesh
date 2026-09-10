@@ -6,8 +6,8 @@ import (
 	"io"
 
 	"connectrpc.com/connect"
-	"github.com/qleelulu/procmesh/internal/control"
-	procmeshv1 "github.com/qleelulu/procmesh/proto/procmesh/v1"
+	"github.com/xiaoyannzbbb/procmesh/internal/control"
+	procmeshv1 "github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1"
 )
 
 func runCluster(c *client, sub string, pos []string, opt options, stdout io.Writer) error {

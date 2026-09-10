@@ -4,7 +4,7 @@ import (
 	"bufio"
 	"strings"
 
-	"github.com/qleelulu/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
 )
 
 var requiredArches = []string{"linux/amd64", "linux/arm64", "linux/armv7"}

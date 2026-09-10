@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/control"
+	"github.com/xiaoyannzbbb/procmesh/internal/control"
 )
 
 func TestRunMembershipReconcilerRetriesAfterFailure(t *testing.T) {

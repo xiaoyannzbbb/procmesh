@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/cluster"
-	"github.com/qleelulu/procmesh/internal/update"
+	"github.com/xiaoyannzbbb/procmesh/internal/cluster"
+	"github.com/xiaoyannzbbb/procmesh/internal/update"
 )
 
 func TestOrderTargets_EntryLastLeaderSecondLast(t *testing.T) {

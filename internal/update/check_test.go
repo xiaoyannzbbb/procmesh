@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/cluster"
-	"github.com/qleelulu/procmesh/internal/errcode"
-	"github.com/qleelulu/procmesh/internal/update"
+	"github.com/xiaoyannzbbb/procmesh/internal/cluster"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/update"
 )
 
 const githubURLErr = `Get "https://api.github.com/repos/o/r/releases/latest": connection refused`

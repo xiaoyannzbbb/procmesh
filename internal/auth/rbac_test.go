@@ -3,9 +3,9 @@ package auth_test
 import (
 	"testing"
 
-	"github.com/qleelulu/procmesh/internal/auth"
-	"github.com/qleelulu/procmesh/internal/control"
-	"github.com/qleelulu/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/auth"
+	"github.com/xiaoyannzbbb/procmesh/internal/control"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
 )
 
 func putViewer(t *testing.T, store *fakeStore) {

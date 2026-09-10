@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	"connectrpc.com/connect"
-	procmeshv1 "github.com/qleelulu/procmesh/proto/procmesh/v1"
+	procmeshv1 "github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1"
 )
 
 func runUser(c *client, sub string, pos []string, opt options, stdout io.Writer) error {

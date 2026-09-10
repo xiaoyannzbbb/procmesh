@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/control"
-	"github.com/qleelulu/procmesh/internal/rpc"
+	"github.com/xiaoyannzbbb/procmesh/internal/control"
+	"github.com/xiaoyannzbbb/procmesh/internal/rpc"
 )
 
 func TestServer_RequiresClientCert(t *testing.T) {

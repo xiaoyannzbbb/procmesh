@@ -14,7 +14,7 @@
 
 ## Global Constraints
 
-- 模块路径：`github.com/qleelulu/procmesh`
+- 模块路径：`github.com/xiaoyannzbbb/procmesh`
 - 强制 TDD：先红后绿；每任务先写失败测试
 - `process` 不得 import `cluster`、`control`、`rpc`、`auth`、`web` 或 `alert`
 - `alert` 可依赖 `store`、`control`（只读通道/策略）、`metrics`；不得让 `process` 反过来依赖它

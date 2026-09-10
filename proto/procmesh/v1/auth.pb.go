@@ -7,11 +7,12 @@
 package procmeshv1
 
 import (
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
+
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 )
 
 const (
@@ -706,7 +707,7 @@ const file_procmesh_v1_auth_proto_rawDesc = "" +
 	"\x0eCreateAPIToken\x12\".procmesh.v1.CreateAPITokenRequest\x1a#.procmesh.v1.CreateAPITokenResponse\x12Y\n" +
 	"\x0eRevokeAPIToken\x12\".procmesh.v1.RevokeAPITokenRequest\x1a#.procmesh.v1.RevokeAPITokenResponse\x12>\n" +
 	"\x05GetMe\x12\x19.procmesh.v1.GetMeRequest\x1a\x1a.procmesh.v1.GetMeResponse\x12Y\n" +
-	"\x0eChangePassword\x12\".procmesh.v1.ChangePasswordRequest\x1a#.procmesh.v1.ChangePasswordResponseB;Z9github.com/qleelulu/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
+	"\x0eChangePassword\x12\".procmesh.v1.ChangePasswordRequest\x1a#.procmesh.v1.ChangePasswordResponseB;Z9github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
 
 var (
 	file_procmesh_v1_auth_proto_rawDescOnce sync.Once

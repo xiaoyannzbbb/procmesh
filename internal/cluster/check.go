@@ -1,8 +1,8 @@
 package cluster
 
 import (
-	"github.com/qleelulu/procmesh/internal/errcode"
-	"github.com/qleelulu/procmesh/internal/version"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/version"
 )
 
 type JoinIdentity struct {

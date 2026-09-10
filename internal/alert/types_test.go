@@ -3,7 +3,7 @@ package alert_test
 import (
 	"testing"
 
-	"github.com/qleelulu/procmesh/internal/alert"
+	"github.com/xiaoyannzbbb/procmesh/internal/alert"
 )
 
 func TestFingerprint_AgentFailedUsesNodeFailedPrefix(t *testing.T) {

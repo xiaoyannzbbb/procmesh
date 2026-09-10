@@ -6,8 +6,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/shim"
-	shimpb "github.com/qleelulu/procmesh/proto/shim/v1"
+	"github.com/xiaoyannzbbb/procmesh/internal/shim"
+	shimpb "github.com/xiaoyannzbbb/procmesh/proto/shim/v1"
 )
 
 func (m *Manager) Recover(ctx context.Context) error {

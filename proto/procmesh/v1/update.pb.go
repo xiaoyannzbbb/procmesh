@@ -7,11 +7,12 @@
 package procmeshv1
 
 import (
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
+
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 )
 
 const (
@@ -1562,7 +1563,7 @@ const file_procmesh_v1_update_proto_rawDesc = "" +
 	"\x0eListUpdateJobs\x12\".procmesh.v1.ListUpdateJobsRequest\x1a#.procmesh.v1.ListUpdateJobsResponse\x12\\\n" +
 	"\x0fCancelRemaining\x12#.procmesh.v1.CancelRemainingRequest\x1a$.procmesh.v1.CancelRemainingResponse\x12Y\n" +
 	"\x0eRetryUpdateJob\x12\".procmesh.v1.RetryUpdateJobRequest\x1a#.procmesh.v1.RetryUpdateJobResponse\x12J\n" +
-	"\tApplyNode\x12\x1d.procmesh.v1.ApplyNodeRequest\x1a\x1e.procmesh.v1.ApplyNodeResponseB;Z9github.com/qleelulu/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
+	"\tApplyNode\x12\x1d.procmesh.v1.ApplyNodeRequest\x1a\x1e.procmesh.v1.ApplyNodeResponseB;Z9github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
 
 var (
 	file_procmesh_v1_update_proto_rawDescOnce sync.Once

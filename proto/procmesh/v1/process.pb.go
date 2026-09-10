@@ -7,11 +7,12 @@
 package procmeshv1
 
 import (
-	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
-	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
+
+	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
+	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 )
 
 const (
@@ -1615,7 +1616,7 @@ const file_procmesh_v1_process_proto_rawDesc = "" +
 	"\bTailLogs\x12\x1c.procmesh.v1.TailLogsRequest\x1a\x1d.procmesh.v1.TailLogsResponse\x12E\n" +
 	"\n" +
 	"StreamLogs\x12\x1e.procmesh.v1.StreamLogsRequest\x1a\x15.procmesh.v1.LogChunk0\x01\x12I\n" +
-	"\fDownloadLogs\x12 .procmesh.v1.DownloadLogsRequest\x1a\x15.procmesh.v1.LogChunk0\x01B;Z9github.com/qleelulu/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
+	"\fDownloadLogs\x12 .procmesh.v1.DownloadLogsRequest\x1a\x15.procmesh.v1.LogChunk0\x01B;Z9github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1;procmeshv1b\x06proto3"
 
 var (
 	file_procmesh_v1_process_proto_rawDescOnce sync.Once

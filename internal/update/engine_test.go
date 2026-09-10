@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/cluster"
-	"github.com/qleelulu/procmesh/internal/errcode"
-	"github.com/qleelulu/procmesh/internal/store"
-	"github.com/qleelulu/procmesh/internal/update"
+	"github.com/xiaoyannzbbb/procmesh/internal/cluster"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/store"
+	"github.com/xiaoyannzbbb/procmesh/internal/update"
 )
 
 func testPin() update.Pin {

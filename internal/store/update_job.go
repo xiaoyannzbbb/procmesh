@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
 )
 
 // UpdateJobRecord is one entry-local cluster rolling update job.

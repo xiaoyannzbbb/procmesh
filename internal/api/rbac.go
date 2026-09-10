@@ -4,8 +4,8 @@ import (
 	"context"
 	"strings"
 
-	"github.com/qleelulu/procmesh/internal/auth"
-	"github.com/qleelulu/procmesh/internal/control"
+	"github.com/xiaoyannzbbb/procmesh/internal/auth"
+	"github.com/xiaoyannzbbb/procmesh/internal/control"
 )
 
 // requirePerm 在 svc==nil 或无 Principal 时放行（旧单测 / 未入群）。

@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/errcode"
-	"github.com/qleelulu/procmesh/internal/schedule"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/schedule"
 )
 
 // Next returns the next fire time strictly after from for a 5-field cron

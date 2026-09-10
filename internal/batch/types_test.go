@@ -3,7 +3,7 @@ package batch_test
 import (
 	"testing"
 
-	"github.com/qleelulu/procmesh/internal/batch"
+	"github.com/xiaoyannzbbb/procmesh/internal/batch"
 )
 
 func TestRollup_AllSuccessCompleted(t *testing.T) {

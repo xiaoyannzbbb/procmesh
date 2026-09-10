@@ -123,7 +123,7 @@ func TestValidateDirectory(t *testing.T) {
 }
 ```
 
-`errcode` 包路径：`github.com/qleelulu/procmesh/internal/errcode`。
+`errcode` 包路径：`github.com/xiaoyannzbbb/procmesh/internal/errcode`。
 
 - [ ] **Step 2: 跑测试确认失败**
 
@@ -143,8 +143,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/qleelulu/procmesh/internal/errcode"
-	"github.com/qleelulu/procmesh/internal/paths"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/paths"
 	"golang.org/x/sys/unix"
 )
 
@@ -542,7 +542,7 @@ package process
 import (
 	"context"
 
-	"github.com/qleelulu/procmesh/internal/logmgr"
+	"github.com/xiaoyannzbbb/procmesh/internal/logmgr"
 )
 
 func LogPathPending(latest, active LogPolicy, inst Instance) bool {

@@ -15,11 +15,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/alert"
-	"github.com/qleelulu/procmesh/internal/control"
-	"github.com/qleelulu/procmesh/internal/errcode"
-	"github.com/qleelulu/procmesh/internal/paths"
-	"github.com/qleelulu/procmesh/internal/store"
+	"github.com/xiaoyannzbbb/procmesh/internal/alert"
+	"github.com/xiaoyannzbbb/procmesh/internal/control"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/paths"
+	"github.com/xiaoyannzbbb/procmesh/internal/store"
 )
 
 func TestQ4_ProcessKillWritesInbox(t *testing.T) {

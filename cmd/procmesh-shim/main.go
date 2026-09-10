@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/qleelulu/procmesh/internal/shim"
+	"github.com/xiaoyannzbbb/procmesh/internal/shim"
 )
 
 func main() {

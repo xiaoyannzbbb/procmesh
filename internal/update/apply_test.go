@@ -16,8 +16,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/errcode"
-	"github.com/qleelulu/procmesh/internal/update"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/update"
 )
 
 func sha256hex(b []byte) string {

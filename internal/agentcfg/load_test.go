@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/qleelulu/procmesh/internal/agentcfg"
-	"github.com/qleelulu/procmesh/internal/errcode"
-	"github.com/qleelulu/procmesh/internal/logmgr"
+	"github.com/xiaoyannzbbb/procmesh/internal/agentcfg"
+	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
+	"github.com/xiaoyannzbbb/procmesh/internal/logmgr"
 )
 
 func TestLoad_MissingOptionalUsesDefaults(t *testing.T) {
