@@ -25,6 +25,7 @@ import (
 	procmeshv1 "github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1"
 	"github.com/xiaoyannzbbb/procmesh/proto/procmesh/v1/procmeshv1connect"
 	"golang.org/x/sync/errgroup"
+	"google.golang.org/protobuf/proto"
 )
 
 var _ procmeshv1connect.DisasterReplicationServiceHandler = (*DisasterReplicationAPI)(nil)
@@ -1621,10 +1622,7 @@ func cloneReplicaSnapshots(in []*procmeshv1.ReplicaSnapshot) []*procmeshv1.Repli
 		if snapshot == nil {
 			continue
 		}
-		copy := *snapshot
-		copy.ProcessIds = append([]string(nil), snapshot.ProcessIds...)
-		copy.StorageNodeIds = append([]string(nil), snapshot.StorageNodeIds...)
-		out = append(out, &copy)
+		out = append(out, proto.Clone(snapshot).(*procmeshv1.ReplicaSnapshot))
 	}
 	return out
 }

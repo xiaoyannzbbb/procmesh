@@ -60,6 +60,6 @@ func TestFrame_ProtoRoundTrip(t *testing.T) {
 	}
 	start := decoded.GetStart()
 	if start == nil || start.Command != "echo" || start.GetEnv()["FOO"] != "bar" {
-		t.Fatalf("got %+v", decoded)
+		t.Fatalf("got %+v", &decoded)
 	}
 }
