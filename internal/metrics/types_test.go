@@ -12,8 +12,8 @@ func TestNodeMetrics_ValidValues(t *testing.T) {
 		MemoryUsed:    8 * 1024 * 1024 * 1024,  // 8GB
 		MemoryTotal:   16 * 1024 * 1024 * 1024, // 16GB
 		DiskPercent:   30.0,
-		DiskUsed:      100 * 1024 * 1024 * 1024,  // 100GB
-		DiskTotal:     500 * 1024 * 1024 * 1024,  // 500GB
+		DiskUsed:      100 * 1024 * 1024 * 1024, // 100GB
+		DiskTotal:     500 * 1024 * 1024 * 1024, // 500GB
 		Timestamp:     time.Now(),
 	}
 
