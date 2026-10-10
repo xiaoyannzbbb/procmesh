@@ -937,6 +937,12 @@ func serveHTTP(ctx context.Context, opt Options, mgr *process.Manager, logs *log
 		}
 	}
 
+	stopGossipPublisher := func() {}
+	if mesh != nil {
+		stopGossipPublisher = startGossipPublisher(ctx, mesh.Update)
+	}
+	defer stopGossipPublisher()
+
 	opt.Logger.With("component", "http").Info("http listening", "address", boundAPIAddr, "advertise", apiAddr)
 	if pprofServer != nil {
 		opt.Logger.With("component", "pprof").Info("pprof listening", "address", pprofServer.Addr())
@@ -979,9 +985,6 @@ func serveHTTP(ctx context.Context, opt Options, mgr *process.Manager, logs *log
 				}
 				if work.logRotate {
 					_ = mgr.RotateLogs(ctx)
-				}
-				if mesh != nil {
-					mesh.Update()
 				}
 				if bak := rt.backup; bak != nil && work.backupSchedule {
 					if rt.backupCoord != nil && (opt.triggers == nil || !opt.triggers.manualBackupCoordinator) {
@@ -1066,6 +1069,7 @@ func serveHTTP(ctx context.Context, opt Options, mgr *process.Manager, logs *log
 		if pprofServer != nil {
 			_ = pprofServer.Shutdown(shutCtx)
 		}
+		stopGossipPublisher()
 		rt.shutdown(shutCtx)
 		shutdownMesh(mesh)
 		if collector != nil {
@@ -1083,6 +1087,7 @@ func serveHTTP(ctx context.Context, opt Options, mgr *process.Manager, logs *log
 		if pprofServer != nil {
 			_ = pprofServer.Shutdown(shutCtx)
 		}
+		stopGossipPublisher()
 		rt.shutdown(shutCtx)
 		shutdownMesh(mesh)
 		if collector != nil {

@@ -2,10 +2,12 @@ package process
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"runtime"
 	"strings"
+	"syscall"
 	"time"
 
 	"github.com/xiaoyannzbbb/procmesh/internal/errcode"
@@ -103,6 +105,9 @@ func (m *Manager) instanceSnapshots(ctx context.Context, specs []ProcessSpec) (m
 }
 
 func (m *Manager) reconcileInstance(ctx context.Context, spec ProcessSpec, inst *Instance, byName map[string][]Instance, boot string) error {
+	if m.stoppedInstanceSettled(*inst, boot) {
+		return nil
+	}
 	if err := m.refresh(ctx, inst, boot); err != nil {
 		return err
 	}
@@ -191,6 +196,30 @@ func (m *Manager) reconcileInstance(ctx context.Context, spec ProcessSpec, inst 
 		return m.deps.Store.PutInstance(ctx, *inst)
 	}
 	return nil
+}
+
+// stoppedInstanceSettled avoids retrying a dead socket in both refresh and
+// signalStop on every pass. A STOPPED row alone is insufficient: runtime
+// evidence or a listening shim must still go through normal reconciliation.
+func (m *Manager) stoppedInstanceSettled(inst Instance, boot string) bool {
+	if inst.Desired != DesiredStopped || inst.Observed != ObservedStopped || inst.PID != 0 || inst.ShimPID != 0 {
+		return false
+	}
+	snap, err := readRuntime(m.deps.Layout, inst.InstanceID)
+	if err != nil && !errors.Is(err, os.ErrNotExist) {
+		return false
+	}
+	if err == nil && (snap.BootID == "" || sameBoot(snap.BootID, boot)) && (pidAlive(snap.PID) || pidAlive(snap.ShimPID)) {
+		return false
+	}
+	// Dial once instead of Reconnect's retry window. Only definitive absence
+	// proves the shim is gone; permissions, timeouts and other errors do not.
+	client, err := shim.Dial(m.deps.Layout.ShimSocket(inst.InstanceID))
+	if err == nil {
+		_ = client.Close()
+		return false
+	}
+	return errors.Is(err, os.ErrNotExist) || errors.Is(err, syscall.ECONNREFUSED)
 }
 
 func (m *Manager) refresh(ctx context.Context, inst *Instance, boot string) error {
