@@ -27,3 +27,4 @@ web/src/types/i18n.d.ts
 *.exe
 web/pnpm-lock.yaml
 web/pnpm-workspace.yaml
+docs/procmesh-推广前就绪度检查.md
