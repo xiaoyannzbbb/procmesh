@@ -6,2464 +6,1468 @@ declare module "i18next" {
     returnNull: false
     resources: {
       audit: {
-        'action.LOGIN': string
-        'action.LOGOUT': string
-        'action.PROCESS_START': string
-        'action.PROCESS_STOP': string
-        'action.PROCESS_RESTART': string
-        'action.PROCESS_CREATE': string
-        'action.PROCESS_UPDATE': string
-        'action.PROCESS_DELETE': string
-        'action.CONFIG_UPDATE': string
-        'action.CONFIG_CREATE': string
-        'action.NODE_JOIN': string
-        'action.NODE_REMOVE': string
-        'action.USER_CREATE': string
-        'action.USER_DELETE': string
-        'action.USER_UPDATE': string
-        'result.SUCCESS': string
-        'result.FAILED': string
-        'result.TIMEOUT': string
-        'result.PARTIAL': string
-        'result.UNAVAILABLE': string
-        'result.ERROR': string
-        'result.DENIED': string
-        'labels.timestamp': string
-        'labels.user': string
-        'labels.action': string
-        'labels.result': string
-        'labels.details': string
+        'action.LOGIN': "User logged in"
+        'action.LOGOUT': "User logged out"
+        'action.PROCESS_START': "Started process {{name}}"
+        'action.PROCESS_STOP': "Stopped process {{name}}"
+        'action.PROCESS_RESTART': "Restarted process {{name}}"
+        'action.PROCESS_CREATE': "Created process {{name}}"
+        'action.PROCESS_UPDATE': "Updated process {{name}}"
+        'action.PROCESS_DELETE': "Deleted process {{name}}"
+        'action.CONFIG_UPDATE': "Updated configuration for {{name}} (rev {{revision}})"
+        'action.CONFIG_CREATE': "Created configuration for {{name}}"
+        'action.NODE_JOIN': "Node {{nodeId}} joined cluster"
+        'action.NODE_REMOVE': "Node {{nodeId}} removed from cluster"
+        'action.USER_CREATE': "Created user {{username}}"
+        'action.USER_DELETE': "Deleted user {{username}}"
+        'action.USER_UPDATE': "Updated user {{username}}"
+        'result.SUCCESS': "Success"
+        'result.FAILED': "Failed"
+        'result.TIMEOUT': "Timeout"
+        'result.PARTIAL': "Partial"
+        'result.UNAVAILABLE': "Unavailable"
+        'result.ERROR': "Error"
+        'result.DENIED': "Denied"
+        'labels.timestamp': "Timestamp"
+        'labels.user': "User"
+        'labels.action': "Action"
+        'labels.result': "Result"
+        'labels.details': "Details"
+      }
+      auditPage: {
+        'audit.title': "Audit"
+        'audit.eyebrow': "Operations evidence"
+        'audit.notice': "Audit is per-node; unreachable nodes are marked STALE."
+        'audit.refresh': "Refresh"
+        'audit.refreshing': "Refreshing"
+        'audit.lastRefresh': "Last refreshed: {{time}}"
+        'audit.incompleteTitle': "Audit coverage is incomplete"
+        'audit.incompleteMessage': "One or more source nodes are stale or unavailable. Treat the visible records as partial evidence."
+        'audit.logTitle': "Audit log"
+        'audit.logHint': "Newest records first. Search, action, and result filters apply to this page."
+        'audit.resultCount': "{{start}}–{{end}} of {{total}} · {{shown}} shown"
+        'audit.filters': "Audit filters"
+        'audit.resourceLabel': "Exact resource"
+        'audit.resourcePlaceholder': "process/api"
+        'audit.applyFilters': "Apply"
+        'audit.searchLabel': "Search this page"
+        'audit.searchPlaceholder': "Actor, action, ID, or resource"
+        'audit.nodeLabel': "Source node"
+        'audit.allNodes': "All nodes"
+        'audit.actionLabel': "Action"
+        'audit.allActions': "All actions"
+        'audit.resultLabel': "Result"
+        'audit.allResults': "All results"
+        'audit.clearFilters': "Clear filters"
+        'audit.loading': "Loading…"
+        'audit.loadFailed': "Could not load audit records"
+        'audit.retry': "Retry"
+        'audit.noEntries': "No audit entries"
+        'audit.noEntriesHint': "No operations have been recorded in this scope."
+        'audit.noMatches': "No matching records"
+        'audit.noMatchesHint': "Clear or widen the filters for this page."
+        'audit.viewDetails': "View"
+        'audit.detailsTitle': "Audit evidence"
+        'audit.tableCaption': "Audit records with actor, action, scope, result, and freshness"
+        'audit.copyOperationId': "Copy operation ID"
+        'audit.copied': "Copied"
+        'audit.copyFailed': "Copy failed"
+        'audit.summary.label': "Audit summary"
+        'audit.summary.loaded': "Records on page"
+        'audit.summary.problems': "Problem results"
+        'audit.summary.actors': "Actors"
+        'audit.summary.dataIssues': "Data issues"
+        'audit.summary.sources': "{{count}} source nodes"
+        'audit.pagination.label': "Audit log pagination"
+        'audit.pagination.rowsPerPage': "Rows per page"
+        'audit.pagination.previous': "Previous page"
+        'audit.pagination.next': "Next page"
+        'audit.pagination.pages': "Pages"
+        'audit.pagination.goToPage': "Go to page {{page}}"
+        'audit.pagination.status': "Page {{page}} of {{total}}"
+        'audit.table.time': "Time"
+        'audit.table.user': "User"
+        'audit.table.action': "Action"
+        'audit.table.resource': "Resource"
+        'audit.table.scope': "Resource / source"
+        'audit.table.sourceNode': "Source node"
+        'audit.table.targetAgent': "Target agent"
+        'audit.table.result': "Result"
+        'audit.table.freshness': "Freshness"
+        'audit.table.details': "Details"
+        'audit.detail.timestamp': "Timestamp"
+        'audit.detail.actor': "Actor"
+        'audit.detail.action': "Action"
+        'audit.detail.resource': "Resource"
+        'audit.detail.sourceNode': "Source node"
+        'audit.detail.sourceAgent': "Source agent"
+        'audit.detail.targetAgent': "Target agent"
+        'audit.detail.sourceIp': "Source IP"
+        'audit.detail.auditId': "Audit ID"
+        'audit.detail.operationId': "Operation ID"
+        'audit.detail.metadata': "Metadata"
+      }
+      backup: {
+        'backup.title': "Backup"
+        'backup.subtitle': "Cluster policies cover admitted Agents. A local backup only snapshots this connected Agent. Peer copies live on Disaster replica."
+        'backup.staleBanner': "Some backup sources are unreachable. This is not an empty catalog."
+        'backup.noBackups': "No backups"
+        'backup.emptySnapshotsHint': "Create a local snapshot on this Agent, or start a cluster policy run."
+        'backup.create': "Create backup"
+        'backup.createHint': "This creates a snapshot on the currently connected Agent. It is not a cluster run."
+        'backup.createSuccess': "Local backup created"
+        'backup.createDiskFull': "Cannot create a local snapshot because disk usage is at or above 95%. Free disk space and try again."
+        'backup.restore': "Restore"
+        'backup.restoreConfirm': "Restore this snapshot?"
+        'backup.owner': "Owner"
+        'backup.expectedRevision': "Expected revision"
+        'backup.sink': "Destination"
+        'backup.sinkHint': "Each Agent writes its own FS directory or S3 profile. Peer is not a backup destination."
+        'backup.sinkFs': "Local filesystem"
+        'backup.sinkFsHint': "Writes to this Agent’s backup directory."
+        'backup.sinkS3': "Object storage (S3)"
+        'backup.sinkS3Hint': "Uploads with this Agent’s local S3 profile. Secrets are never shown."
+        'backup.delete': "Delete"
+        'backup.loading': "Loading…"
+        'backup.snapshotId': "Snapshot ID"
+        'backup.node': "Node"
+        'backup.processCount': "Processes"
+        'backup.sha256': "SHA-256"
+        'backup.freshness': "Freshness"
+        'backup.backupTime': "Backup time"
+        'backup.processIds': "Processes"
+        'backup.processIdsPlaceholder': "Leave empty for all local processes"
+        'backup.processScope': "What to back up"
+        'backup.allLocalProcesses': "All local processes"
+        'backup.allLocalProcessesHint': "Empty process list still means every process owned by this Agent."
+        'backup.selectedProcesses': "Selected processes"
+        'backup.selectedProcessesHint': "Choose one or more processes on this Agent."
+        'backup.searchProcesses': "Search processes"
+        'backup.selectedCount': "{{count}} selected"
+        'backup.selectAllVisible': "Select visible"
+        'backup.clearSelection': "Clear"
+        'backup.noLocalProcesses': "This Agent has no local processes yet."
+        'backup.noProcessMatch': "No processes match this search."
+        'backup.loadProcessesError': "Could not load local processes: {{error}}"
+        'backup.peerNodeIds': "Peer node IDs"
+        'backup.peerNodeIdsPlaceholder': "One node ID per line"
+        'backup.peerRequired': "Peer sink requires at least one node ID."
+        'backup.peerHint': "Peer replicas are managed on Disaster replica. Unreachable snapshot sources stay listed as STALE, not as an empty catalog."
+        'backup.cancel': "Cancel"
+        'backup.confirm': "Confirm restore"
+        'backup.restoreConflict': "Restore conflict: {{detail}}"
+        'backup.restoreFailed': "Restore failed: {{detail}}"
+        'backup.restoreSuccess': "Restore completed"
+        'backup.deleteConfirm': "Delete snapshot {{id}}?"
+        'backup.deleteSnapshotTitle': "Delete snapshot?"
+        'backup.deleteSnapshotMessage': "Delete snapshot {{id}}? The snapshot file is removed from this destination. This does not change running processes."
+        'backup.process': "Process"
+        'backup.snapshots': "Local snapshots"
+        'backup.snapshotsHint': "Snapshots known to this Agent, including S3 objects it can list."
+        'backup.policies': "Cluster policies"
+        'backup.policiesHint': "Leader-scheduled cluster runs. Each Agent still writes its own snapshot."
+        'backup.runs': "Cluster runs"
+        'backup.runsHint': "A run is one logical backup, not an atomic cluster snapshot. Click a row for per-Agent results."
+        'backup.noPolicies': "No cluster backup policies"
+        'backup.emptyPoliciesHint': "Create a policy to back up all admitted Agents on a schedule or on demand."
+        'backup.noRuns': "No cluster backup runs"
+        'backup.emptyRunsHint': "Start a policy run to capture every target Agent."
+        'backup.policiesUnreachable': "Cluster backup policies are unreachable. This is not an empty catalog."
+        'backup.runsUnreachable': "Cluster backup runs are unreachable. This is not an empty catalog."
+        'backup.createPolicy': "Create policy"
+        'backup.editPolicy': "Edit policy"
+        'backup.savePolicy': "Save policy"
+        'backup.deletePolicy': "Delete policy"
+        'backup.deletePolicyTitle': "Delete policy?"
+        'backup.deletePolicyConfirm': "Delete policy {{name}}?"
+        'backup.deletePolicyMessage': "Delete policy “{{name}}”? Existing snapshots are kept until retention removes them. In-flight runs keep the frozen policy revision."
+        'backup.basics': "Basics"
+        'backup.policyName': "Name"
+        'backup.enabled': "Enabled"
+        'backup.disabled': "Disabled"
+        'backup.nextRun': "Next run"
+        'backup.latestRun': "Latest run"
+        'backup.retention': "Retention"
+        'backup.retentionHint': "Applied per Agent and policy. A unique last copy is never deleted."
+        'backup.retentionSummary': "keep last {{last}}, {{days}} days"
+        'backup.retentionKeepLast': "Keep last"
+        'backup.retentionKeepDays': "Keep days"
+        'backup.retentionMaxBytes': "Max bytes"
+        'backup.schedule': "Schedule"
+        'backup.scheduleCron': "Cron"
+        'backup.scheduleHint': "Leave empty for manual runs only. Five-field cron, evaluated in the saved timezone."
+        'backup.timezone': "Timezone"
+        'backup.timezoneHint': "Cron and day-based retention use this timezone. New policies default to this browser."
+        'backup.timezoneSuggested': "Suggested"
+        'backup.timezoneAll': "All timezones"
+        'backup.timezoneBrowser': "This browser · {{zone}}"
+        'backup.targetSet': "Target set"
+        'backup.targetSelector': "Target selector"
+        'backup.targetSelectorHint': "The target set is frozen when a run starts. Offline Agents stay in the run as UNAVAILABLE."
+        'backup.targetAllAdmitted': "All admitted Agents"
+        'backup.targetAgentGroup': "Agent group"
+        'backup.targetExplicitNodes': "Explicit nodes"
+        'backup.targetNodeIds': "Target IDs"
+        'backup.targetNodeIdsPlaceholder': "One group or node ID per line"
+        'backup.destination': "Destination"
+        'backup.destinationProfile': "Destination profile"
+        'backup.profileHint': "Logical profile name only. Access keys stay in each Agent’s local config."
+        'backup.advanced': "Advanced"
+        'backup.timeoutSeconds': "Timeout (seconds)"
+        'backup.maxConcurrency': "Max concurrency"
+        'backup.unavailablePolicy': "Unavailable policy"
+        'backup.unavailableRecordContinue': "Record and continue"
+        'backup.unavailableFailFast': "Fail fast"
+        'backup.manualOnly': "Manual only"
+        'backup.fsHostLossWarning': "Cluster FS does not protect against host loss."
+        'backup.partialWarning': "This run is PARTIAL: some Agents succeeded and others did not. This is not a successful backup."
+        'backup.retryFailed': "Retry failed Agents"
+        'backup.startRun': "Start run"
+        'backup.runId': "Run ID"
+        'backup.targetCount': "Targets"
+        'backup.successCount': "Success"
+        'backup.failedCount': "Failed"
+        'backup.unavailableCount': "Unavailable"
+        'backup.started': "Started"
+        'backup.finished': "Finished"
+        'backup.destinationHealth': "Destination health"
+        'backup.destinationHealthHint': "Profile status from target Agents. Missing secrets are CONFIG_MISSING, never echoed."
+        'backup.endpointHost': "Endpoint host"
+        'backup.healthStatus': "Status"
+        'backup.bytes': "Bytes"
+        'backup.checksum': "Checksum"
+        'backup.errorSummary': "Error"
+        'backup.agentStatus': "Agent status"
+        'backup.runDetail': "Run detail"
+        'backup.requiredMarker': "*"
+        'backup.openRun': "Open run {{id}}"
+        'backup.createStoreCorrupted': "Cannot create a local snapshot: store file corrupted. Repair the Agent store and try again."
       }
       common: {
-        'metricsHistory.title': string
-        'metricsHistory.range24h': string
-        'metricsHistory.range7d': string
-        'metricsHistory.cpu': string
-        'metricsHistory.memory': string
-        'metricsHistory.disk': string
-        'metricsHistory.empty': string
-        'metricsHistory.stale': string
-        'metricsHistory.loading': string
-        'metricsHistory.summary': string
-        'logs.title': string
-        'logs.stream': string
-        'logs.instance': string
-        'logs.allInstances': string
-        'logs.stdout': string
-        'logs.stderr': string
-        'profile.title': string
-        'profile.subtitle': string
-        'profile.identity': string
-        'profile.identityDescription': string
-        'profile.username': string
-        'profile.userId': string
-        'profile.passwordTitle': string
-        'profile.passwordDescription': string
-        'profile.currentPassword': string
-        'profile.newPassword': string
-        'profile.confirmPassword': string
-        'profile.passwordHint': string
-        'profile.currentPasswordRequired': string
-        'profile.passwordTooShort': string
-        'profile.passwordSame': string
-        'profile.passwordMismatch': string
-        'profile.passwordChanged': string
-        'audit.title': string
-        'audit.eyebrow': string
-        'audit.notice': string
-        'audit.refresh': string
-        'audit.refreshing': string
-        'audit.lastRefresh': string
-        'audit.incompleteTitle': string
-        'audit.incompleteMessage': string
-        'audit.logTitle': string
-        'audit.logHint': string
-        'audit.resultCount': string
-        'audit.filters': string
-        'audit.resourceLabel': string
-        'audit.resourcePlaceholder': string
-        'audit.applyFilters': string
-        'audit.searchLabel': string
-        'audit.searchPlaceholder': string
-        'audit.nodeLabel': string
-        'audit.allNodes': string
-        'audit.actionLabel': string
-        'audit.allActions': string
-        'audit.resultLabel': string
-        'audit.allResults': string
-        'audit.clearFilters': string
-        'audit.loading': string
-        'audit.loadFailed': string
-        'audit.retry': string
-        'audit.noEntries': string
-        'audit.noEntriesHint': string
-        'audit.noMatches': string
-        'audit.noMatchesHint': string
-        'audit.viewDetails': string
-        'audit.detailsTitle': string
-        'audit.tableCaption': string
-        'audit.copyOperationId': string
-        'audit.copied': string
-        'audit.copyFailed': string
-        'audit.summary.label': string
-        'audit.summary.loaded': string
-        'audit.summary.problems': string
-        'audit.summary.actors': string
-        'audit.summary.dataIssues': string
-        'audit.summary.sources': string
-        'audit.pagination.label': string
-        'audit.pagination.rowsPerPage': string
-        'audit.pagination.previous': string
-        'audit.pagination.next': string
-        'audit.pagination.pages': string
-        'audit.pagination.goToPage': string
-        'audit.pagination.status': string
-        'audit.table.time': string
-        'audit.table.user': string
-        'audit.table.action': string
-        'audit.table.resource': string
-        'audit.table.scope': string
-        'audit.table.sourceNode': string
-        'audit.table.targetAgent': string
-        'audit.table.result': string
-        'audit.table.freshness': string
-        'audit.table.details': string
-        'audit.detail.timestamp': string
-        'audit.detail.actor': string
-        'audit.detail.action': string
-        'audit.detail.resource': string
-        'audit.detail.sourceNode': string
-        'audit.detail.sourceAgent': string
-        'audit.detail.targetAgent': string
-        'audit.detail.sourceIp': string
-        'audit.detail.auditId': string
-        'audit.detail.operationId': string
-        'audit.detail.metadata': string
-        'updates.title': string
-        'updates.eyebrow': string
-        'updates.subtitle': string
-        'updates.latest': string
-        'updates.latestUnknown': string
-        'updates.githubRelease': string
-        'updates.loading': string
-        'updates.empty': string
-        'updates.emptyHint': string
-        'updates.loadFailed': string
-        'updates.retry': string
-        'updates.refresh': string
-        'updates.platformUnknown': string
-        'updates.table.hostname': string
-        'updates.table.platform': string
-        'updates.table.version': string
-        'updates.table.freshness': string
-        'updates.table.updated': string
-        'updates.table.status': string
-        'updates.table.actions': string
-        'updates.apply': string
-        'updates.confirmTitle': string
-        'updates.confirmHostname': string
-        'updates.confirmPin': string
-        'updates.confirmNoRestart': string
-        'updates.confirmSelfWarning': string
-        'updates.confirm': string
-        'updates.applyFailed': string
-        'updates.overlayTitle': string
-        'updates.overlayBody': string
-        'updates.overlayTimeout': string
-        'updates.overlayRefresh': string
-        'updates.updatedJustNow': string
-        'updates.updatedSeconds': string
-        'updates.updatedMinutes': string
-        'updates.updatedUnknown': string
-        'updates.status.eligible': string
-        'updates.status.badgeLabel': string
-        'updates.skip.STALE': string
-        'updates.skip.UNKNOWN': string
-        'updates.skip.FAILED': string
-        'updates.skip.SUSPECT': string
-        'updates.skip.UNSUPPORTED': string
-        'updates.skip.MACOS': string
-        'updates.skip.DISABLED': string
-        'updates.skip.BUSY': string
-        'updates.skip.CURRENT': string
-        'updates.skip.UNAVAILABLE': string
-        'updates.skip.TIMEOUT': string
-        'updates.skip.CHECK_FAILED': string
-        'updates.skip.unknown': string
-        'updates.clusterUpdate': string
-        'updates.clusterUpdateDisabledNoEligible': string
-        'updates.clusterUpdateDisabledNoPin': string
-        'updates.clusterConfirmTitle': string
-        'updates.clusterConfirmPin': string
-        'updates.clusterConfirmWillUpdate': string
-        'updates.clusterConfirmSkipped': string
-        'updates.clusterConfirmSkipItem': string
-        'updates.clusterConfirmRaftWarning': string
-        'updates.clusterCreateFailed': string
-        'updates.jobs.title': string
-        'updates.jobs.localOnly': string
-        'updates.jobs.empty': string
-        'updates.jobs.emptyHint': string
-        'updates.jobs.loading': string
-        'updates.jobs.loadFailed': string
-        'updates.jobs.status': string
-        'updates.jobs.pin': string
-        'updates.jobs.counts': string
-        'updates.jobs.created': string
-        'updates.jobs.expand': string
-        'updates.jobs.collapse': string
-        'updates.jobs.cancelRemaining': string
-        'updates.jobs.retry': string
-        'updates.jobs.cancelFailed': string
-        'updates.jobs.retryFailed': string
-        'updates.jobs.targets': string
-        'updates.jobs.hostname': string
-        'updates.jobs.skipReason': string
-        'updates.jobs.error': string
-        'updates.jobs.countsSummary': string
-        'updates.jobs.statusLabel': string
-        'updates.jobs.targetStatusLabel': string
-        'updates.jobs.job.PENDING': string
-        'updates.jobs.job.RUNNING': string
-        'updates.jobs.job.COMPLETED': string
-        'updates.jobs.job.PARTIAL': string
-        'updates.jobs.job.FAILED': string
-        'updates.jobs.target.PENDING': string
-        'updates.jobs.target.RUNNING': string
-        'updates.jobs.target.SUCCESS': string
-        'updates.jobs.target.FAILED': string
-        'updates.jobs.target.TIMEOUT': string
-        'updates.jobs.target.CONFLICT': string
-        'updates.jobs.target.SKIPPED': string
-        'updates.jobs.target.CANCELLED': string
-        'processes.title': string
-        'processes.subtitle': string
-        'processes.showing': string
-        'processes.eyebrow': string
-        'processes.loading': string
-        'processes.noProcesses': string
-        'processes.emptyHint': string
-        'processes.emptyNone': string
-        'processes.emptyClear': string
-        'processes.search': string
-        'processes.searchPlaceholder': string
-        'processes.filterGroup': string
-        'processes.filterAllGroups': string
-        'processes.clearFilters': string
-        'processes.refresh': string
-        'processes.lastUpdated': string
-        'processes.updatedJustNow': string
-        'processes.updatedSeconds': string
-        'processes.updatedMinutes': string
-        'processes.restartRequired': string
-        'processes.selectAll': string
-        'processes.selectVisible': string
-        'processes.selectRow': string
-        'processes.openRow': string
-        'processes.desiredMismatch': string
-        'processes.sortAsc': string
-        'processes.sortDesc': string
-        'processes.stats.total': string
-        'processes.stats.running': string
-        'processes.stats.stopped': string
-        'processes.stats.unhealthy': string
-        'processes.stats.stale': string
-        'processes.table.name': string
-        'processes.table.owner': string
-        'processes.table.desired': string
-        'processes.table.observed': string
-        'processes.table.health': string
-        'processes.table.revisions': string
-        'processes.table.freshness': string
-        'processes.table.actions': string
-        'processes.actions.start': string
-        'processes.actions.stop': string
-        'processes.actions.restart': string
-        'processes.actions.forceStop': string
-        'processes.actions.delete': string
-        'processes.actions.busy': string
-        'processes.actions.disabledNoOwner': string
-        'processes.actions.disabledNoPermission': string
-        'processes.actions.disabledRemoteDelete': string
-        'processes.actions.disabledNotStopped': string
-        'processes.create.action': string
-        'processes.create.actionOnNode': string
-        'processes.create.title': string
-        'processes.create.hint': string
-        'processes.create.back': string
-        'processes.create.spec': string
-        'processes.create.submit': string
-        'processes.create.submitBusy': string
-        'processes.create.owners': string
-        'processes.create.ownersHint': string
-        'processes.create.ownersSelected': string
-        'processes.create.ownersLoading': string
-        'processes.create.ownersError': string
-        'processes.create.ownerDisabled': string
-        'processes.create.ownerUnknown': string
-        'processes.create.ownerNodeId': string
-        'processes.create.ownerProcesses': string
-        'processes.create.needOwner': string
-        'processes.create.noNodes': string
-        'processes.create.noPermission': string
-        'processes.create.commentHint': string
-        'processes.create.yamlHint': string
-        'processes.create.errorTitle': string
-        'processes.create.createdOne': string
-        'processes.create.partial': string
-        'processes.bulk.selected': string
-        'processes.bulk.clear': string
-        'processes.bulk.start': string
-        'processes.bulk.stop': string
-        'processes.bulk.restart': string
-        'processes.bulk.forceStop': string
-        'processes.confirm.stopTitle': string
-        'processes.confirm.stopMessage': string
-        'processes.confirm.bulkStopTitle': string
-        'processes.confirm.bulkStopMessage': string
-        'processes.confirm.forceStopTitle': string
-        'processes.confirm.forceStopMessage': string
-        'processes.confirm.bulkForceStopTitle': string
-        'processes.confirm.bulkForceStopMessage': string
-        'processes.confirm.confirmStop': string
-        'processes.confirm.confirmForceStop': string
-        'processes.confirm.deleteTitle': string
-        'processes.confirm.deleteMessage': string
-        'processes.confirm.confirmDelete': string
-        'processes.toast.startOne': string
-        'processes.toast.stopOne': string
-        'processes.toast.restartOne': string
-        'processes.toast.forceStopOne': string
-        'processes.toast.deleteOne': string
-        'processes.toast.startMany': string
-        'processes.toast.stopMany': string
-        'processes.toast.restartMany': string
-        'processes.toast.forceStopMany': string
-        'processes.toast.partial': string
-        'processes.toast.failed': string
-        'processes.toast.missingOwner': string
-        'processes.toast.noPermission': string
-        'nodes.title': string
-        'nodes.subtitle': string
-        'nodes.showing': string
-        'nodes.eyebrow': string
-        'nodes.loading': string
-        'nodes.noNodes': string
-        'nodes.emptyHint': string
-        'nodes.emptyNone': string
-        'nodes.emptyClear': string
-        'nodes.search': string
-        'nodes.searchPlaceholder': string
-        'nodes.clearFilters': string
-        'nodes.refresh': string
-        'nodes.lastUpdated': string
-        'nodes.updatedJustNow': string
-        'nodes.updatedSeconds': string
-        'nodes.updatedMinutes': string
-        'nodes.openRow': string
-        'nodes.staleBanner': string
-        'nodes.processesMore': string
-        'nodes.processCount': string
-        'nodes.diskPaused': string
-        'nodes.add.open': string
-        'nodes.add.title': string
-        'nodes.add.close': string
-        'nodes.add.intro': string
-        'nodes.add.seed': string
-        'nodes.add.selectSeed': string
-        'nodes.add.noSeeds': string
-        'nodes.add.nodesLoading': string
-        'nodes.add.nodesFailed': string
-        'nodes.add.cachedWarning': string
-        'nodes.add.refresh': string
-        'nodes.add.freshnessWarning': string
-        'nodes.add.duration': string
-        'nodes.add.durationHint': string
-        'nodes.add.unit': string
-        'nodes.add.units.seconds': string
-        'nodes.add.units.minutes': string
-        'nodes.add.units.hours': string
-        'nodes.add.units.days': string
-        'nodes.add.uses': string
-        'nodes.add.usesHint': string
-        'nodes.add.invalidDuration': string
-        'nodes.add.invalidUses': string
-        'nodes.add.generate': string
-        'nodes.add.regenerate': string
-        'nodes.add.generating': string
-        'nodes.add.permissionLost': string
-        'nodes.add.createFailed': string
-        'nodes.add.createTimeout': string
-        'nodes.add.tokenId': string
-        'nodes.add.expires': string
-        'nodes.add.remainingUses': string
-        'nodes.add.secretWarning': string
-        'nodes.add.executeOnNewNode': string
-        'nodes.add.commandLabel': string
-        'nodes.add.copy': string
-        'nodes.add.copied': string
-        'nodes.add.copyFailed': string
-        'nodes.add.customServerTitle': string
-        'nodes.add.customServerHint': string
-        'nodes.add.promoteTitle': string
-        'nodes.add.promoteCommandLabel': string
-        'nodes.add.promoteExplanation': string
-        'nodes.add.voterRecommendation': string
-        'nodes.add.parametersChanged': string
-        'nodes.add.seedInvalid': string
-        'nodes.add.closeTitle': string
-        'nodes.add.closeMessage': string
-        'nodes.add.closePendingMessage': string
-        'nodes.add.closeConfirm': string
-        'nodes.add.cancel': string
-        'nodes.stats.total': string
-        'nodes.stats.alive': string
-        'nodes.stats.suspect': string
-        'nodes.stats.failed': string
-        'nodes.stats.stale': string
-        'nodes.stats.left': string
-        'nodes.state.alive': string
-        'nodes.state.suspect': string
-        'nodes.state.failed': string
-        'nodes.state.left': string
-        'nodes.state.removed': string
-        'nodes.state.revoked': string
-        'nodes.state.unknown': string
-        'nodes.state.badgeLabel': string
-        'nodes.resources.cpu': string
-        'nodes.resources.memory': string
-        'nodes.resources.disk': string
-        'nodes.resources.unknown': string
-        'nodes.resources.meterLabel': string
-        'nodes.table.hostname': string
-        'nodes.table.nodeId': string
-        'nodes.table.state': string
-        'nodes.table.raftRole': string
-        'nodes.table.version': string
-        'nodes.table.resources': string
-        'nodes.table.processes': string
-        'nodes.table.freshness': string
-        'nodes.table.updated': string
-        'nodes.raftRole.leader': string
-        'nodes.raftRole.voter': string
-        'nodes.raftRole.nonVoter': string
-        'nodes.raftRole.notMember': string
-        'nodes.raftRole.unknown': string
-        'nodes.raftRole.badgeLabel': string
-        'nodeDetail.back': string
-        'nodeDetail.loading': string
-        'nodeDetail.removeAgent': string
-        'nodeDetail.node.title': string
-        'nodeDetail.node.hostname': string
-        'nodeDetail.node.nodeId': string
-        'nodeDetail.node.address': string
-        'nodeDetail.node.api': string
-        'nodeDetail.node.rpc': string
-        'nodeDetail.node.gossip': string
-        'nodeDetail.node.version': string
-        'nodeDetail.node.status': string
-        'nodeDetail.node.bootId': string
-        'nodeDetail.node.cpu': string
-        'nodeDetail.node.memory': string
-        'nodeDetail.node.disk': string
-        'nodeDetail.node.processCount': string
-        'nodeDetail.node.labels': string
-        'nodeDetail.historyPause.title': string
-        'nodeDetail.historyPause.description': string
-        'nodeDetail.processes.title': string
-        'nodeDetail.processes.noProcesses': string
-        'nodeDetail.processes.table.name': string
-        'nodeDetail.processes.table.desired': string
-        'nodeDetail.processes.table.observed': string
-        'nodeDetail.processes.table.health': string
-        'nodeDetail.processes.table.revisions': string
-        'nodeDetail.processes.table.freshness': string
-        'processConfig.loading': string
-        'processConfig.conflictBanner': string
-        'processConfig.logPathPending': string
-        'processConfig.editor.modeLabel': string
-        'processConfig.editor.mode.form': string
-        'processConfig.editor.mode.yaml': string
-        'processConfig.editor.section.identity': string
-        'processConfig.editor.section.execution': string
-        'processConfig.editor.section.runtime': string
-        'processConfig.editor.section.restart': string
-        'processConfig.editor.section.health': string
-        'processConfig.editor.section.logsResources': string
-        'processConfig.editor.section.environment': string
-        'processConfig.editor.section.dependencies': string
-        'processConfig.editor.field.processId': string
-        'processConfig.editor.field.name': string
-        'processConfig.editor.field.ownerAgentId': string
-        'processConfig.editor.field.group': string
-        'processConfig.editor.field.command': string
-        'processConfig.editor.field.args': string
-        'processConfig.editor.field.workingDirectory': string
-        'processConfig.editor.field.runAsUser': string
-        'processConfig.editor.field.environment': string
-        'processConfig.editor.field.instances': string
-        'processConfig.editor.field.autostart': string
-        'processConfig.editor.field.stopSignal': string
-        'processConfig.editor.field.killSignal': string
-        'processConfig.editor.field.stopTimeoutMs': string
-        'processConfig.editor.field.startupPriority': string
-        'processConfig.editor.field.restartMode': string
-        'processConfig.editor.field.maxRetries': string
-        'processConfig.editor.field.retryWindowMs': string
-        'processConfig.editor.field.initialMs': string
-        'processConfig.editor.field.maxMs': string
-        'processConfig.editor.field.multiplier': string
-        'processConfig.editor.field.healthType': string
-        'processConfig.editor.field.url': string
-        'processConfig.editor.field.method': string
-        'processConfig.editor.field.address': string
-        'processConfig.editor.field.healthCommand': string
-        'processConfig.editor.field.expectedStatus': string
-        'processConfig.editor.field.healthArgs': string
-        'processConfig.editor.field.initialDelayMs': string
-        'processConfig.editor.field.intervalMs': string
-        'processConfig.editor.field.timeoutMs': string
-        'processConfig.editor.field.failureThreshold': string
-        'processConfig.editor.field.successThreshold': string
-        'processConfig.editor.field.restartOnFailure': string
-        'processConfig.editor.field.restartCooldownMs': string
-        'processConfig.editor.field.logDirectory': string
-        'processConfig.editor.field.redirectStderr': string
-        'processConfig.editor.field.maxSize': string
-        'processConfig.editor.field.maxFiles': string
-        'processConfig.editor.field.maxAgeSeconds': string
-        'processConfig.editor.field.compress': string
-        'processConfig.editor.field.cpuQuotaMillis': string
-        'processConfig.editor.field.memoryBytes': string
-        'processConfig.editor.field.openFiles': string
-        'processConfig.editor.field.dependencies': string
-        'processConfig.editor.field.latestRevision': string
-        'processConfig.editor.unit.ms': string
-        'processConfig.editor.unit.seconds': string
-        'processConfig.editor.unit.bytes': string
-        'processConfig.editor.unit.millis': string
-        'processConfig.editor.option.restart.never': string
-        'processConfig.editor.option.restart.always': string
-        'processConfig.editor.option.restart.on-failure': string
-        'processConfig.editor.option.health.alive': string
-        'processConfig.editor.option.health.http': string
-        'processConfig.editor.option.health.tcp': string
-        'processConfig.editor.option.health.exec': string
-        'processConfig.editor.option.dependency.STARTED': string
-        'processConfig.editor.option.dependency.HEALTHY': string
-        'processConfig.editor.add.argument': string
-        'processConfig.editor.add.healthArgument': string
-        'processConfig.editor.add.environment': string
-        'processConfig.editor.add.dependency': string
-        'processConfig.editor.remove.argument': string
-        'processConfig.editor.remove.healthArgument': string
-        'processConfig.editor.remove.environment': string
-        'processConfig.editor.remove.dependency': string
-        'processConfig.editor.environmentKey': string
-        'processConfig.editor.environmentValue': string
-        'processConfig.editor.dependencyProcess': string
-        'processConfig.editor.dependencyCondition': string
-        'processConfig.editor.errorSummary': string
-        'processConfig.editor.validation.invalidName': string
-        'processConfig.editor.validation.invalidGroup': string
-        'processConfig.editor.validation.required': string
-        'processConfig.editor.validation.minimumOne': string
-        'processConfig.editor.validation.minimumZero': string
-        'processConfig.editor.validation.retryWindowRequired': string
-        'processConfig.editor.validation.multiplierMinimum': string
-        'processConfig.editor.validation.httpUrlRequired': string
-        'processConfig.editor.validation.tcpAddressRequired': string
-        'processConfig.editor.validation.execCommandRequired': string
-        'processConfig.editor.validation.duplicateEnvironmentKey': string
-        'processConfig.editor.validation.duplicateDependency': string
-        'processConfig.editor.validation.invalidInteger': string
-        'processConfig.editor.validation.int32OutOfRange': string
-        'processConfig.editor.validation.int64OutOfRange': string
-        'processConfig.editor.validation.invalidDecimal': string
-        'processConfig.editor.validation.invalidOption': string
-        'processConfig.editor.validation.invalidLogDirectory': string
-        'processConfig.config.title': string
-        'processConfig.config.reload': string
-        'processConfig.config.edit': string
-        'processConfig.config.editTitle': string
-        'processConfig.config.editHint': string
-        'processConfig.config.processId': string
-        'processConfig.config.latestRevision': string
-        'processConfig.config.revision': string
-        'processConfig.config.readOnlyNote': string
-        'processConfig.config.specLabel': string
-        'processConfig.config.commentLabel': string
-        'processConfig.config.save': string
-        'processConfig.config.saving': string
-        'processConfig.config.unsavedConfirm': string
-        'processConfig.config.invalidYaml': string
-        'processConfig.config.empty': string
-        'processConfig.config.enabled': string
-        'processConfig.config.disabled': string
-        'processConfig.config.name': string
-        'processConfig.config.group': string
-        'processConfig.config.owner': string
-        'processConfig.config.command': string
-        'processConfig.config.workingDirectory': string
-        'processConfig.config.runAsUser': string
-        'processConfig.config.instances': string
-        'processConfig.config.autostart': string
-        'processConfig.config.startupPriority': string
-        'processConfig.config.stopTimeout': string
-        'processConfig.config.milliseconds': string
-        'processConfig.config.stopSignal': string
-        'processConfig.config.killSignal': string
-        'processConfig.config.restartPolicy': string
-        'processConfig.config.healthCheck': string
-        'processConfig.config.logPolicy': string
-        'processConfig.config.resources': string
-        'processConfig.config.fullYaml': string
-        'processConfig.config.sections.identity': string
-        'processConfig.config.sections.execution': string
-        'processConfig.config.sections.runtime': string
-        'processConfig.config.sections.policies': string
-        'processConfig.config.sections.environment': string
-        'processConfig.config.sections.dependencies': string
-        'processConfig.history.title': string
-        'processConfig.history.loading': string
-        'processConfig.history.noRevisions': string
-        'processConfig.history.table.select': string
-        'processConfig.history.table.revision': string
-        'processConfig.history.table.operator': string
-        'processConfig.history.table.time': string
-        'processConfig.history.table.comment': string
-        'processConfig.history.table.rollback': string
-        'processConfig.history.diff.title': string
-        'processConfig.history.diff.loading': string
-        'processConfig.history.diff.empty': string
-        'processConfig.history.rollbackConfirm': string
-        'processDetail.back': string
-        'processDetail.loading': string
-        'processDetail.ownerNodeRequired': string
-        'processDetail.logPathPending': string
-        'processDetail.actions.start': string
-        'processDetail.actions.stop': string
-        'processDetail.actions.restart': string
-        'processDetail.actions.forceStop': string
-        'processDetail.actions.delete': string
-        'processDetail.tabs.overview': string
-        'processDetail.tabs.config': string
-        'processDetail.tabs.logs': string
-        'processDetail.process.title': string
-        'processDetail.process.name': string
-        'processDetail.process.processId': string
-        'processDetail.process.group': string
-        'processDetail.process.owner': string
-        'processDetail.process.instances': string
-        'processDetail.process.desired': string
-        'processDetail.process.observed': string
-        'processDetail.process.health': string
-        'processDetail.process.pid': string
-        'processDetail.process.uptime': string
-        'processDetail.process.restartCount': string
-        'processDetail.process.exitCode': string
-        'processDetail.process.lastError': string
-        'processDetail.process.activeRevision': string
-        'processDetail.process.latestRevision': string
-        'processDetail.process.cpu': string
-        'processDetail.process.memory': string
-        'processDetail.instances.title': string
-        'processDetail.instances.table.instance': string
-        'processDetail.instances.table.desired': string
-        'processDetail.instances.table.observed': string
-        'processDetail.instances.table.health': string
-        'processDetail.instances.table.pid': string
-        'processDetail.instances.table.uptime': string
-        'processDetail.instances.table.restarts': string
-        'processDetail.instances.table.exit': string
-        'processDetail.instances.table.lastError': string
-        'processDetail.instances.table.revision': string
-        'processDetail.instances.table.cpu': string
-        'processDetail.instances.table.memory': string
-        'processLogs.title': string
-        'processLogs.stream': string
-        'processLogs.instance': string
-        'processLogs.allInstances': string
-        'processLogs.stdout': string
-        'processLogs.stderr': string
-        'processLogs.tail': string
-        'processLogs.streamButton': string
-        'processLogs.stop': string
-        'processLogs.download': string
-        'processLogs.stderrMerged': string
-        'processLogs.stderrMergePending': string
-        'roles.title': string
-        'roles.loading': string
-        'roles.stats.roles': string
-        'roles.stats.bindings': string
-        'roles.actions.createRole': string
-        'roles.actions.grantRole': string
-        'roles.table.name': string
-        'roles.table.type': string
-        'roles.table.permissions': string
-        'roles.table.bindings': string
-        'roles.table.actions': string
-        'roles.type.builtin': string
-        'roles.type.custom': string
-        'roles.permissionsDialog.title': string
-        'roles.permissionsDialog.count': string
-        'roles.permissionsDialog.viewRole': string
-        'roles.permissionsDialog.empty': string
-        'roles.empty.title': string
-        'roles.empty.hint': string
-        'roles.error.title': string
-        'roles.error.retry': string
-        'roles.bindings.title': string
-        'roles.bindings.table.userName': string
-        'roles.bindings.table.role': string
-        'roles.bindings.table.scope': string
-        'roles.bindings.table.scopeId': string
-        'roles.bindings.table.actions': string
-        'roles.bindings.empty.title': string
-        'roles.bindings.empty.hint': string
-        'roles.createRole.title': string
-        'roles.createRole.name': string
-        'roles.createRole.permissions': string
-        'roles.createRole.search': string
-        'roles.createRole.searchPlaceholder': string
-        'roles.createRole.selectAll': string
-        'roles.createRole.clearSelection': string
-        'roles.createRole.selectedCount': string
-        'roles.createRole.noPermissionMatch': string
-        'roles.createRole.groups.cluster': string
-        'roles.createRole.groups.node': string
-        'roles.createRole.groups.process': string
-        'roles.createRole.groups.user': string
-        'roles.createRole.groups.role': string
-        'roles.createRole.groups.audit': string
-        'roles.createRole.groups.command': string
-        'roles.createRole.groups.batch': string
-        'roles.createRole.groups.alert': string
-        'roles.createRole.groups.backup': string
-        'roles.createRole.groups.replication': string
-        'roles.createRole.create': string
-        'roles.createRole.success': string
-        'roles.updateRole.title': string
-        'roles.updateRole.save': string
-        'roles.updateRole.success': string
-        'roles.deleteRole.title': string
-        'roles.deleteRole.message': string
-        'roles.deleteRole.confirm': string
-        'roles.deleteRole.success': string
-        'roles.revoke.action': string
-        'roles.revoke.title': string
-        'roles.revoke.message': string
-        'roles.revoke.confirm': string
-        'roles.revoke.success': string
-        'roles.builtinActionUnavailable': string
-        'roles.grant.title': string
-        'roles.grant.userId': string
-        'roles.grant.searchUsers': string
-        'roles.grant.searchPlaceholder': string
-        'roles.grant.selectUser': string
-        'roles.grant.selectedUser': string
-        'roles.grant.clearSelection': string
-        'roles.grant.userMeta': string
-        'roles.grant.noUsers': string
-        'roles.grant.role': string
-        'roles.grant.selectRole': string
-        'roles.grant.scope': string
-        'roles.grant.scopeId': string
-        'roles.grant.scopeIdPlaceholder.required': string
-        'roles.grant.scopeIdPlaceholder.optional': string
-        'roles.grant.grant': string
-        'roles.grant.success': string
-        'role.scopeCluster': string
-        'role.scopeAgent': string
-        'role.scopeAgentGroup': string
-        'role.scopeProcessGroup': string
-        'group.title': string
-        'group.loading': string
-        'group.noGroups': string
-        'group.create': string
-        'group.createGroup': string
-        'group.members': string
-        'group.name': string
-        'group.description': string
-        'group.addMember': string
-        'group.removeMember': string
-        'group.delete': string
-        'group.deleteConfirmTitle': string
-        'group.deleteConfirmMessage': string
-        'group.confirmDelete': string
-        'group.nodeId': string
-        'group.selectNode': string
-        'group.selectNodeToAdd': string
-        'group.nodeOption': string
-        'group.requiredMarker': string
-        'group.noAdmittedNodes': string
-        'group.clusterRequiredNotice': string
-        'group.createSuccess': string
-        'group.deleteSuccess': string
-        'group.addMemberSuccess': string
-        'group.removeMemberSuccess': string
-        'users.title': string
-        'users.loading': string
-        'users.noUsers': string
-        'users.table.username': string
-        'users.table.display': string
-        'users.table.email': string
-        'users.table.roles': string
-        'users.table.status': string
-        'users.table.lastLogin': string
-        'users.table.actions': string
-        'users.disable': string
-        'users.enable': string
-        'users.disableCurrentUser': string
-        'users.disableLastSuperAdmin': string
-        'users.disableConfirmTitle': string
-        'users.disableConfirmMessage': string
-        'users.disableConfirm': string
-        'users.disableSuccess': string
-        'users.enableSuccess': string
-        'users.roles.loading': string
-        'users.roles.unavailable': string
-        'users.roles.loadError': string
-        'users.createUser.title': string
-        'users.createUser.username': string
-        'users.createUser.password': string
-        'users.createUser.passwordHint': string
-        'users.createUser.display': string
-        'users.createUser.email': string
-        'users.createUser.create': string
-        'users.createUser.success': string
-        'users.bindRole.action': string
-        'users.bindRole.title': string
-        'users.bindRole.user': string
-        'users.bindRole.submit': string
-        'users.bindRole.success': string
-        'backup.title': string
-        'backup.subtitle': string
-        'backup.staleBanner': string
-        'backup.noBackups': string
-        'backup.emptySnapshotsHint': string
-        'backup.create': string
-        'backup.createHint': string
-        'backup.createSuccess': string
-        'backup.createDiskFull': string
-        'backup.restore': string
-        'backup.restoreConfirm': string
-        'backup.owner': string
-        'backup.expectedRevision': string
-        'backup.sink': string
-        'backup.sinkHint': string
-        'backup.sinkFs': string
-        'backup.sinkFsHint': string
-        'backup.sinkS3': string
-        'backup.sinkS3Hint': string
-        'backup.delete': string
-        'backup.loading': string
-        'backup.snapshotId': string
-        'backup.node': string
-        'backup.processCount': string
-        'backup.sha256': string
-        'backup.freshness': string
-        'backup.backupTime': string
-        'backup.processIds': string
-        'backup.processIdsPlaceholder': string
-        'backup.processScope': string
-        'backup.allLocalProcesses': string
-        'backup.allLocalProcessesHint': string
-        'backup.selectedProcesses': string
-        'backup.selectedProcessesHint': string
-        'backup.searchProcesses': string
-        'backup.selectedCount': string
-        'backup.selectAllVisible': string
-        'backup.clearSelection': string
-        'backup.noLocalProcesses': string
-        'backup.noProcessMatch': string
-        'backup.loadProcessesError': string
-        'backup.peerNodeIds': string
-        'backup.peerNodeIdsPlaceholder': string
-        'backup.peerRequired': string
-        'backup.peerHint': string
-        'backup.cancel': string
-        'backup.confirm': string
-        'backup.restoreConflict': string
-        'backup.restoreFailed': string
-        'backup.restoreSuccess': string
-        'backup.deleteConfirm': string
-        'backup.deleteSnapshotTitle': string
-        'backup.deleteSnapshotMessage': string
-        'backup.process': string
-        'backup.snapshots': string
-        'backup.snapshotsHint': string
-        'backup.policies': string
-        'backup.policiesHint': string
-        'backup.runs': string
-        'backup.runsHint': string
-        'backup.noPolicies': string
-        'backup.emptyPoliciesHint': string
-        'backup.noRuns': string
-        'backup.emptyRunsHint': string
-        'backup.policiesUnreachable': string
-        'backup.runsUnreachable': string
-        'backup.createPolicy': string
-        'backup.editPolicy': string
-        'backup.savePolicy': string
-        'backup.deletePolicy': string
-        'backup.deletePolicyTitle': string
-        'backup.deletePolicyConfirm': string
-        'backup.deletePolicyMessage': string
-        'backup.basics': string
-        'backup.policyName': string
-        'backup.enabled': string
-        'backup.disabled': string
-        'backup.nextRun': string
-        'backup.latestRun': string
-        'backup.retention': string
-        'backup.retentionHint': string
-        'backup.retentionSummary': string
-        'backup.retentionKeepLast': string
-        'backup.retentionKeepDays': string
-        'backup.retentionMaxBytes': string
-        'backup.schedule': string
-        'backup.scheduleCron': string
-        'backup.scheduleHint': string
-        'backup.timezone': string
-        'backup.timezoneHint': string
-        'backup.timezoneSuggested': string
-        'backup.timezoneAll': string
-        'backup.timezoneBrowser': string
-        'backup.targetSet': string
-        'backup.targetSelector': string
-        'backup.targetSelectorHint': string
-        'backup.targetAllAdmitted': string
-        'backup.targetAgentGroup': string
-        'backup.targetExplicitNodes': string
-        'backup.targetNodeIds': string
-        'backup.targetNodeIdsPlaceholder': string
-        'backup.destination': string
-        'backup.destinationProfile': string
-        'backup.profileHint': string
-        'backup.advanced': string
-        'backup.timeoutSeconds': string
-        'backup.maxConcurrency': string
-        'backup.unavailablePolicy': string
-        'backup.unavailableRecordContinue': string
-        'backup.unavailableFailFast': string
-        'backup.manualOnly': string
-        'backup.fsHostLossWarning': string
-        'backup.partialWarning': string
-        'backup.retryFailed': string
-        'backup.startRun': string
-        'backup.runId': string
-        'backup.targetCount': string
-        'backup.successCount': string
-        'backup.failedCount': string
-        'backup.unavailableCount': string
-        'backup.started': string
-        'backup.finished': string
-        'backup.destinationHealth': string
-        'backup.destinationHealthHint': string
-        'backup.endpointHost': string
-        'backup.healthStatus': string
-        'backup.bytes': string
-        'backup.checksum': string
-        'backup.errorSummary': string
-        'backup.agentStatus': string
-        'backup.runDetail': string
-        'backup.requiredMarker': string
-        'backup.openRun': string
-        'replica.overview': string
-        'replica.config': string
-        'replica.runs': string
-        'replica.recovery': string
-        'replica.routeCount': string
-        'replica.healthyCount': string
-        'replica.lagCount': string
-        'replica.failedCount': string
-        'replica.lastSuccess': string
-        'replica.recoverableCount': string
-        'replica.generate': string
-        'replica.preview': string
-        'replica.apply': string
-        'replica.replaceCurrent': string
-        'replica.replaceHint': string
-        'replica.topologyChanged': string
-        'replica.generationRules': string
-        'replica.routeTable': string
-        'replica.warnings': string
-        'replica.costEstimate': string
-        'replica.inboundLoad': string
-        'replica.n1Warning': string
-        'replica.offlineWarning': string
-        'replica.policyRevision': string
-        'replica.routeTopologyStale': string
-        'replica.routeTopologyUnknown': string
-        'replica.missingSources': string
-        'replica.extraSources': string
-        'replica.invalidRouteNodes': string
-        'replica.replicaFactor': string
-        'replica.trigger': string
-        'replica.schedule': string
-        'replica.scheduleCron': string
-        'replica.timezone': string
-        'replica.timezoneHint': string
-        'replica.timezoneSuggested': string
-        'replica.timezoneAll': string
-        'replica.timezoneBrowser': string
-        'replica.nextRun': string
-        'replica.manualOnly': string
-        'replica.scheduleDisabled': string
-        'replica.nextRunHint': string
-        'replica.retention': string
-        'replica.retentionSummary': string
-        'replica.concurrency': string
-        'replica.topologyConstraints': string
-        'replica.source': string
-        'replica.to': string
-        'replica.editSource': string
-        'replica.editTarget': string
-        'replica.targets': string
-        'replica.health': string
-        'replica.lag': string
-        'replica.freshness': string
-        'replica.backupTime': string
-        'replica.retryFailed': string
-        'replica.verify': string
-        'replica.restoreOwner': string
-        'replica.restore': string
-        'replica.restoreConfirm': string
-        'replica.restoreWarning': string
-        'replica.snapshot': string
-        'replica.owner': string
-        'replica.storageNodes': string
-        'replica.storageNode': string
-        'replica.automaticStorage': string
-        'replica.ownerCopy': string
-        'replica.peerCopy': string
-        'replica.process': string
-        'replica.snapshotRevision': string
-        'replica.expectedRevision': string
-        'replica.currentMissing': string
-        'replica.prepareRestoreFailed': string
-        'replica.ownerUnavailable': string
-        'replica.confirmRestore': string
-        'replica.restoreSuccess': string
-        'replica.restoreConflict': string
-        'replica.restoreFailed': string
-        'replica.restoredFrom': string
-        'replica.snapshotId': string
-        'replica.checksum': string
-        'replica.noRoutes': string
-        'replica.noRuns': string
-        'replica.noSnapshots': string
-        'replica.policiesUnreachable': string
-        'replica.runsUnreachable': string
-        'replica.snapshotsUnreachable': string
-        'replica.topologyUnreachable': string
-        'replica.staleBanner': string
-        'replica.partialWarning': string
-        'replica.loading': string
-        'replica.startRun': string
-        'replica.primaryRunId': string
-        'replica.runId': string
-        'replica.runDetail': string
-        'replica.status': string
-        'replica.bytes': string
-        'replica.errorSummary': string
-        'replica.applied': string
-        'replica.cancel': string
-        'replica.node': string
-        'replica.alive': string
-        'replica.admitted': string
-        'replica.host': string
-        'replica.rack': string
-        'replica.zone': string
-        'replica.none': string
-        'replica.restoreHint': string
-        'replica.verifyValid': string
-        'replica.verifyInvalid': string
-        'replica.sourceSelector': string
-        'replica.noTopologyLabels': string
-        'replica.insufficientCandidates': string
-        'app.name': string
-        'app.tagline': string
-        'nav.overview': string
-        'nav.cluster': string
-        'nav.nodes': string
-        'nav.processes': string
-        'nav.groups': string
-        'nav.batches': string
-        'nav.alerts': string
-        'nav.backup': string
-        'nav.disasterReplica': string
-        'nav.updates': string
-        'nav.users': string
-        'nav.roles': string
-        'nav.audit': string
-        'actions.start': string
-        'actions.stop': string
-        'actions.restart': string
-        'actions.delete': string
-        'actions.edit': string
-        'actions.save': string
-        'actions.cancel': string
-        'actions.confirm': string
-        'actions.close': string
-        'actions.logout': string
-        'actions.profile': string
-        'actions.language': string
-        'actions.accountMenu': string
-        'actions.signedIn': string
-        'actions.showPassword': string
-        'actions.hidePassword': string
-        'actions.saving': string
-        'actions.signIn': string
-        'actions.tail': string
-        'actions.stream': string
-        'actions.download': string
-        'actions.expand': string
-        'actions.collapse': string
-        'actions.menu': string
-        'status.live': string
-        'status.stale': string
-        'status.unknown': string
-        'common.loading': string
-        'common.error': string
-        'common.success': string
-        'common.noData': string
-        'login.title': string
-        'login.username': string
-        'login.password': string
-        'login.invalidCredentials': string
-        'login.rateLimited': string
-        'login.userLocked': string
-        'overview.title': string
-        'overview.loading': string
-        'overview.cluster': string
-        'overview.procMesh.title': string
-        'overview.procMesh.controlQuorum': string
-        'overview.procMesh.gossip': string
-        'overview.procMesh.rpc': string
-        'overview.procMesh.certExpiry': string
-        'overview.procMesh.caExpiry': string
-        'overview.procMesh.controlLeader': string
-        'overview.procMesh.healthy': string
-        'overview.procMesh.unhealthy': string
-        'overview.procMesh.versions': string
-        'overview.procMesh.updateAvailable': string
-        'overview.workload.title': string
-        'overview.workload.agentTotal': string
-        'overview.workload.alive': string
-        'overview.workload.suspect': string
-        'overview.workload.failed': string
-        'overview.workload.processTotal': string
-        'overview.workload.running': string
-        'overview.workload.unhealthy': string
-        'overview.workload.fatal': string
-        'overview.workload.cpu': string
-        'overview.workload.memory': string
-        'overview.workload.disk': string
-        'overview.recentBatches': string
-        'overview.recentBatchesHint': string
-        'overview.recentAlerts': string
-        'alert.title': string
-        'alert.eyebrow': string
-        'alert.staleBanner': string
-        'alert.summary': string
-        'alert.lastRefresh': string
-        'alert.dataIssues': string
-        'alert.inbox': string
-        'alert.inboxHint': string
-        'alert.resultCount': string
-        'alert.filters': string
-        'alert.stateFilter': string
-        'alert.search': string
-        'alert.searchPlaceholder': string
-        'alert.all': string
-        'alert.allNodes': string
-        'alert.allSeverities': string
-        'alert.allTypes': string
-        'alert.clearFilters': string
-        'alert.clearFiltersHint': string
-        'alert.noFilterResults': string
-        'alert.noAlertsHint': string
-        'alert.loadFailed': string
-        'alert.retry': string
-        'alert.refresh': string
-        'alert.alert': string
-        'alert.actions': string
-        'alert.view': string
-        'alert.details': string
-        'alert.loadingDetail': string
-        'alert.identity': string
-        'alert.sourceNode': string
-        'alert.copyFingerprint': string
-        'alert.copied': string
-        'alert.timeline': string
-        'alert.firstSeen': string
-        'alert.lastSeen': string
-        'alert.resolvedAt': string
-        'alert.notifiedAt': string
-        'alert.notificationError': string
-        'alert.payload': string
-        'alert.notAvailable': string
-        'alert.dataUnavailable': string
-        'alert.critical': string
-        'alert.warning': string
-        'alert.unknown': string
-        'alert.channels': string
-        'alert.policy': string
-        'alert.settings': string
-        'alert.settingsHint': string
-        'alert.channelsHint': string
-        'alert.noAlerts': string
-        'alert.firing': string
-        'alert.resolved': string
-        'alert.loading': string
-        'alert.fingerprint': string
-        'alert.type': string
-        'alert.severity': string
-        'alert.state': string
-        'alert.node': string
-        'alert.process': string
-        'alert.freshness': string
-        'alert.lastUpdated': string
-        'alert.name': string
-        'alert.enabled': string
-        'alert.disabled': string
-        'alert.config': string
-        'alert.save': string
-        'alert.saving': string
-        'alert.saveChannel': string
-        'alert.savePolicy': string
-        'alert.delete': string
-        'alert.createChannel': string
-        'alert.editChannel': string
-        'alert.testChannel': string
-        'alert.cancelEdit': string
-        'alert.channelFormHint': string
-        'alert.channelNameRequired': string
-        'alert.channelNameInvalid': string
-        'alert.channelSaved': string
-        'alert.channelDeleted': string
-        'alert.channelTestSent': string
-        'alert.policySaved': string
-        'alert.deleteChannel': string
-        'alert.deleteChannelTitle': string
-        'alert.deleteChannelMessage': string
-        'alert.noChannels': string
-        'alert.noChannelsHint': string
-        'alert.channelBuiltIn': string
-        'alert.configNotSet': string
-        'alert.channelTypes.WEB': string
-        'alert.channelTypes.WEBHOOK': string
-        'alert.channelTypes.EMAIL': string
-        'alert.channelTypes.WECOM': string
-        'alert.channelTypes.DINGTALK': string
-        'alert.channelTypes.SLACK': string
-        'alert.enabledHint': string
-        'alert.smtpHost': string
-        'alert.smtpPort': string
-        'alert.username': string
-        'alert.sender': string
-        'alert.recipients': string
-        'alert.recipientsPlaceholder': string
-        'alert.startTls': string
-        'alert.startTlsHint': string
-        'alert.webhookUrl': string
-        'alert.webhookUrlPlaceholder': string
-        'alert.password': string
-        'alert.signingSecret': string
-        'alert.secretPlaceholder': string
-        'alert.advancedConfig': string
-        'alert.configJson': string
-        'alert.configJsonHint': string
-        'alert.useAdvancedConfig': string
-        'alert.useAdvancedConfigHint': string
-        'alert.policyHint': string
-        'alert.dedupWindowSec': string
-        'alert.dedupWindowHint': string
-        'alert.notifyOnResolve': string
-        'alert.notifyOnResolveHint': string
-        'alert.cpuHighPercent': string
-        'alert.memoryHighPercent': string
-        'alert.diskHighPercent': string
-        'alert.highConsecutiveMins': string
-        'alert.thresholdHint': string
-        'alert.consecutiveHint': string
-        'alert.suspectTooLongSec': string
-        'alert.suspectHint': string
-        'alert.types.agentFailed': string
-        'alert.types.agentSuspectTooLong': string
-        'alert.types.processExit': string
-        'alert.types.processFatal': string
-        'alert.types.processCrashLoop': string
-        'alert.types.healthFailed': string
-        'alert.types.cpuHigh': string
-        'alert.types.memoryHigh': string
-        'alert.types.diskHigh': string
-        'alert.types.controlNoQuorum': string
-        'alert.types.localDbError': string
-        'alert.types.certExpiring': string
-        'alert.types.versionMismatch': string
-        'batch.title': string
-        'batch.localOnly': string
-        'batch.loading': string
-        'batch.noBatches': string
-        'batch.emptyTitle': string
-        'batch.emptyHint': string
-        'batch.create': string
-        'batch.createDescription': string
-        'batch.createSubmit': string
-        'batch.creating': string
-        'batch.createSuccess': string
-        'batch.type': string
-        'batch.typeHint': string
-        'batch.typeStart': string
-        'batch.typeStartHint': string
-        'batch.typeStop': string
-        'batch.typeStopHint': string
-        'batch.typeRestart': string
-        'batch.typeRestartHint': string
-        'batch.typeStopWarning': string
-        'batch.selectorHint': string
-        'batch.selectorProcessIdsHint': string
-        'batch.selectorProcessGroupHint': string
-        'batch.selectorAgentGroupHint': string
-        'batch.selectorValue': string
-        'batch.selectorValueRequired': string
-        'batch.searchProcesses': string
-        'batch.searchProcessGroups': string
-        'batch.searchAgentGroups': string
-        'batch.selectAllVisible': string
-        'batch.clearSelection': string
-        'batch.selectedCount': string
-        'batch.processMeta': string
-        'batch.processMetaWithGroup': string
-        'batch.groupProcessCount': string
-        'batch.agentGroupMembers': string
-        'batch.noProcesses': string
-        'batch.noProcessMatch': string
-        'batch.noProcessGroups': string
-        'batch.noProcessGroupMatch': string
-        'batch.noAgentGroups': string
-        'batch.noAgentGroupMatch': string
-        'batch.loadProcessesError': string
-        'batch.loadGroupsError': string
-        'batch.processGroupPlaceholder': string
-        'batch.agentGroupPlaceholder': string
-        'batch.requiredMarker': string
-        'batch.status': string
-        'batch.created': string
-        'batch.success': string
-        'batch.failed': string
-        'batch.timeout': string
-        'batch.denied': string
-        'batch.retryFailed': string
-        'batch.replayTimeout': string
-        'batch.export': string
-        'batch.back': string
-        'batch.targets': string
-        'batch.batchId': string
-        'batch.processId': string
-        'batch.processName': string
-        'batch.nodeId': string
-        'batch.error': string
-        'batch.selector': string
-        'batch.selectorProcessIds': string
-        'batch.selectorProcessGroup': string
-        'batch.selectorAgentGroup': string
-        'batch.processIdsPlaceholder': string
-        'batch.configUpdateCli': string
+        'app.name': "ProcMesh"
+        'app.tagline': "Distributed Process Management Platform"
+        'nav.overview': "Overview"
+        'nav.cluster': "Cluster"
+        'nav.nodes': "Nodes"
+        'nav.processes': "Processes"
+        'nav.groups': "Groups"
+        'nav.batches': "Batches"
+        'nav.alerts': "Alerts"
+        'nav.backup': "Backup"
+        'nav.disasterReplica': "Disaster replica"
+        'nav.updates': "Updates"
+        'nav.users': "Users"
+        'nav.roles': "Roles"
+        'nav.audit': "Audit"
+        'actions.start': "Start"
+        'actions.stop': "Stop"
+        'actions.restart': "Restart"
+        'actions.delete': "Delete"
+        'actions.edit': "Edit"
+        'actions.save': "Save"
+        'actions.cancel': "Cancel"
+        'actions.confirm': "Confirm"
+        'actions.close': "Close"
+        'actions.logout': "Logout"
+        'actions.profile': "Personal profile"
+        'actions.language': "Language"
+        'actions.accountMenu': "Account menu"
+        'actions.signedIn': "Signed in"
+        'actions.showPassword': "Show password"
+        'actions.hidePassword': "Hide password"
+        'actions.saving': "Saving..."
+        'actions.signIn': "Sign in"
+        'actions.tail': "Tail 100"
+        'actions.stream': "Stream"
+        'actions.download': "Download"
+        'actions.expand': "Expand sidebar"
+        'actions.collapse': "Collapse sidebar"
+        'actions.menu': "Open menu"
+        'status.live': "Live"
+        'status.stale': "Stale"
+        'status.unknown': "Unknown"
+        'common.loading': "Loading..."
+        'common.error': "Error"
+        'common.success': "Success"
+        'common.noData': "No data available"
+        'login.title': "ProcMesh"
+        'login.username': "Username"
+        'login.password': "Password"
+        'login.invalidCredentials': "invalid credentials"
+        'login.rateLimited': "login rate limited"
+        'login.userLocked': "user locked"
+        'overview.title': "Overview"
+        'overview.loading': "Loading…"
+        'overview.cluster': "Cluster"
+        'overview.procMesh.title': "ProcMesh"
+        'overview.procMesh.controlQuorum': "Control quorum"
+        'overview.procMesh.gossip': "Gossip"
+        'overview.procMesh.rpc': "RPC"
+        'overview.procMesh.certExpiry': "Cert expiry"
+        'overview.procMesh.caExpiry': "CA expiry"
+        'overview.procMesh.controlLeader': "Control leader"
+        'overview.procMesh.healthy': "healthy"
+        'overview.procMesh.unhealthy': "unhealthy"
+        'overview.procMesh.versions': "Versions"
+        'overview.procMesh.updateAvailable': "Update available"
+        'overview.procMesh.degradedBanner': "Agent DEGRADED — local store impaired; business processes are not stopped."
+        'overview.procMesh.quorum': "Quorum"
+        'overview.procMesh.noQuorum': "No quorum"
+        'overview.workload.title': "Workload"
+        'overview.workload.agentTotal': "Agent Total"
+        'overview.workload.alive': "Alive"
+        'overview.workload.suspect': "Suspect"
+        'overview.workload.failed': "Failed"
+        'overview.workload.processTotal': "Process Total"
+        'overview.workload.running': "Running"
+        'overview.workload.unhealthy': "Unhealthy"
+        'overview.workload.fatal': "Fatal"
+        'overview.workload.cpu': "CPU"
+        'overview.workload.memory': "Memory"
+        'overview.workload.disk': "Disk"
+        'overview.recentBatches': "Recent batches"
+        'overview.recentBatchesHint': "Only batches created on this entry agent."
+        'overview.recentAlerts': "Recent alerts"
+        'alert.title': "Alerts"
+        'alert.eyebrow': "Live alert center"
+        'alert.staleBanner': "Some nodes are unreachable. This is not an empty inbox."
+        'alert.summary': "Alert summary"
+        'alert.lastRefresh': "Last updated: {{age}}"
+        'alert.dataIssues': "Data issues"
+        'alert.inbox': "Alert inbox"
+        'alert.inboxHint': "{{count}} alerts in the current view, sorted by severity and recency."
+        'alert.resultCount': "{{count}} results"
+        'alert.filters': "Alert filters"
+        'alert.stateFilter': "State filter"
+        'alert.search': "Search alerts"
+        'alert.searchPlaceholder': "Search fingerprint, node, or process"
+        'alert.all': "All"
+        'alert.allNodes': "All nodes"
+        'alert.allSeverities': "All severities"
+        'alert.allTypes': "All types"
+        'alert.clearFilters': "Clear filters"
+        'alert.clearFiltersHint': "Widen the filters to see more alerts."
+        'alert.noFilterResults': "No matching alerts"
+        'alert.noAlertsHint': "There are no alerts that need attention right now."
+        'alert.loadFailed': "Could not load alerts"
+        'alert.retry': "Retry"
+        'alert.refresh': "Refresh"
+        'alert.alert': "Alert"
+        'alert.actions': "Actions"
+        'alert.view': "View"
+        'alert.details': "Alert details"
+        'alert.loadingDetail': "Loading alert details…"
+        'alert.identity': "Alert identity"
+        'alert.sourceNode': "Source node"
+        'alert.copyFingerprint': "Copy fingerprint"
+        'alert.copied': "Copied"
+        'alert.timeline': "Timeline"
+        'alert.firstSeen': "First seen"
+        'alert.lastSeen': "Last seen"
+        'alert.resolvedAt': "Resolved at"
+        'alert.notifiedAt': "Last notified"
+        'alert.notificationError': "Notification error"
+        'alert.payload': "Event payload"
+        'alert.notAvailable': "Not available"
+        'alert.dataUnavailable': "Data unavailable"
+        'alert.critical': "Critical"
+        'alert.warning': "Warning"
+        'alert.unknown': "Unknown"
+        'alert.channels': "Channels"
+        'alert.policy': "Policy"
+        'alert.settings': "Alert settings"
+        'alert.settingsHint': "Manage notification destinations and trigger thresholds."
+        'alert.channelsHint': "Enabled channels receive notifications when alerts fire."
+        'alert.noAlerts': "No alerts"
+        'alert.firing': "FIRING"
+        'alert.resolved': "RESOLVED"
+        'alert.loading': "Loading…"
+        'alert.fingerprint': "Fingerprint"
+        'alert.type': "Type"
+        'alert.severity': "Severity"
+        'alert.state': "State"
+        'alert.node': "Node"
+        'alert.process': "Process"
+        'alert.freshness': "Freshness"
+        'alert.lastUpdated': "Last updated"
+        'alert.name': "Name"
+        'alert.enabled': "Enabled"
+        'alert.disabled': "Disabled"
+        'alert.config': "Config"
+        'alert.save': "Save"
+        'alert.saving': "Saving…"
+        'alert.saveChannel': "Save channel"
+        'alert.savePolicy': "Save policy"
+        'alert.delete': "Delete"
+        'alert.createChannel': "Create channel"
+        'alert.editChannel': "Edit channel"
+        'alert.testChannel': "Send test"
+        'alert.cancelEdit': "Cancel edit"
+        'alert.channelFormHint': "Secrets are never shown again; leave them blank to keep the existing value."
+        'alert.channelNameRequired': "Enter a channel name."
+        'alert.channelNameInvalid': "Use 1–64 letters, numbers, dots, underscores, or hyphens."
+        'alert.channelSaved': "Notification channel saved."
+        'alert.channelDeleted': "Notification channel deleted."
+        'alert.channelTestSent': "Test message sent. Check the destination to confirm delivery."
+        'alert.policySaved': "Alert policy saved."
+        'alert.deleteChannel': "Delete channel {{name}}"
+        'alert.deleteChannelTitle': "Delete notification channel?"
+        'alert.deleteChannelMessage': "Alerts will stop being sent to “{{name}}”. This cannot be undone."
+        'alert.noChannels': "No channels"
+        'alert.noChannelsHint': "Create a channel so external systems can receive alerts."
+        'alert.channelBuiltIn': "Shown in the local inbox only"
+        'alert.configNotSet': "Not configured"
+        'alert.channelTypes.WEB': "Web inbox"
+        'alert.channelTypes.WEBHOOK': "Webhook"
+        'alert.channelTypes.EMAIL': "Email"
+        'alert.channelTypes.WECOM': "WeCom"
+        'alert.channelTypes.DINGTALK': "DingTalk"
+        'alert.channelTypes.SLACK': "Slack"
+        'alert.enabledHint': "Disabled channels stop external delivery but keep local alerts."
+        'alert.smtpHost': "SMTP host"
+        'alert.smtpPort': "SMTP port"
+        'alert.username': "Username"
+        'alert.sender': "From address"
+        'alert.recipients': "Recipients"
+        'alert.recipientsPlaceholder': "Separate multiple addresses with commas"
+        'alert.startTls': "Use STARTTLS"
+        'alert.startTlsHint': "Upgrade the SMTP connection to TLS."
+        'alert.webhookUrl': "Webhook URL"
+        'alert.webhookUrlPlaceholder': "https://…"
+        'alert.password': "SMTP password"
+        'alert.signingSecret': "Signing secret"
+        'alert.secretPlaceholder': "Leave blank to keep the existing secret"
+        'alert.advancedConfig': "Advanced JSON config"
+        'alert.configJson': "Config JSON"
+        'alert.configJsonHint': "Use this only for fields not covered above; JSON must be valid."
+        'alert.useAdvancedConfig': "Use advanced JSON as the final config"
+        'alert.useAdvancedConfigHint': "When enabled, the JSON above is submitted directly."
+        'alert.policyHint': "Threshold changes affect future alert evaluation; tune them to the node workload."
+        'alert.dedupWindowSec': "Dedup window (sec)"
+        'alert.dedupWindowHint': "The same fingerprint is notified at most once in this window."
+        'alert.notifyOnResolve': "Notify on resolve"
+        'alert.notifyOnResolveHint': "Send a notification when an alert recovers."
+        'alert.cpuHighPercent': "CPU high (%)"
+        'alert.memoryHighPercent': "Memory high (%)"
+        'alert.diskHighPercent': "Disk high (%)"
+        'alert.highConsecutiveMins': "High consecutive (min)"
+        'alert.thresholdHint': "Fires after exceeding this value for {{duration}} minutes."
+        'alert.consecutiveHint': "The resource must remain above the threshold."
+        'alert.suspectTooLongSec': "Suspect too long (sec)"
+        'alert.suspectHint': "Fires when a node remains suspect for this long."
+        'alert.types.agentFailed': "Agent failed"
+        'alert.types.agentSuspectTooLong': "Agent suspect too long"
+        'alert.types.processExit': "Process exited"
+        'alert.types.processFatal': "Process fatal"
+        'alert.types.processCrashLoop': "Process crash loop"
+        'alert.types.healthFailed': "Health check failed"
+        'alert.types.cpuHigh': "CPU high"
+        'alert.types.memoryHigh': "Memory high"
+        'alert.types.diskHigh': "Disk high"
+        'alert.types.controlNoQuorum': "Control plane has no quorum"
+        'alert.types.localDbError': "Local database error"
+        'alert.types.certExpiring': "Certificate expiring"
+        'alert.types.versionMismatch': "Version mismatch"
+        'batch.title': "Batches"
+        'batch.localOnly': "Only batches created on this entry agent are listed."
+        'batch.loading': "Loading…"
+        'batch.noBatches': "No batches"
+        'batch.emptyTitle': "No batches yet"
+        'batch.emptyHint': "Create a batch to start, stop, or restart many processes and track progress here."
+        'batch.create': "Create batch"
+        'batch.createDescription': "Run the same action on a set of processes. After create, you will open the batch detail to watch progress."
+        'batch.createSubmit': "Create batch"
+        'batch.creating': "Creating…"
+        'batch.createSuccess': "Batch created"
+        'batch.type': "Type"
+        'batch.typeHint': "Choose the action to run on every target."
+        'batch.typeStart': "Start"
+        'batch.typeStartHint': "Start matching processes"
+        'batch.typeStop': "Stop"
+        'batch.typeStopHint': "Stop matching processes"
+        'batch.typeRestart': "Restart"
+        'batch.typeRestartHint': "Restart matching processes"
+        'batch.typeStopWarning': "Stop sends STOP to the selected processes immediately."
+        'batch.selectorHint': "Choose how this batch finds its targets."
+        'batch.selectorProcessIdsHint': "Pick target processes from the list."
+        'batch.selectorProcessGroupHint': "Choose a process group. Every process in that group is targeted."
+        'batch.selectorAgentGroupHint': "Choose an agent group. Processes on its member nodes are targeted."
+        'batch.selectorValue': "Targets"
+        'batch.selectorValueRequired': "Select at least one target."
+        'batch.searchProcesses': "Search by name, ID, or node"
+        'batch.searchProcessGroups': "Search process groups"
+        'batch.searchAgentGroups': "Search agent groups"
+        'batch.selectAllVisible': "Select all visible"
+        'batch.clearSelection': "Clear selection"
+        'batch.selectedCount': "{{count}} processes selected"
+        'batch.processMeta': "{{node}} · {{status}}"
+        'batch.processMetaWithGroup': "{{group}} · {{node}} · {{status}}"
+        'batch.groupProcessCount': "{{count}} processes"
+        'batch.agentGroupMembers': "{{count}} nodes"
+        'batch.noProcesses': "No processes available"
+        'batch.noProcessMatch': "No matching processes"
+        'batch.noProcessGroups': "No process groups available"
+        'batch.noProcessGroupMatch': "No matching process groups"
+        'batch.noAgentGroups': "No agent groups available"
+        'batch.noAgentGroupMatch': "No matching agent groups"
+        'batch.loadProcessesError': "Could not load processes: {{error}}"
+        'batch.loadGroupsError': "Could not load agent groups: {{error}}"
+        'batch.processGroupPlaceholder': "e.g. web"
+        'batch.agentGroupPlaceholder': "e.g. agents-prod"
+        'batch.requiredMarker': "*"
+        'batch.status': "Status"
+        'batch.created': "Created"
+        'batch.success': "success"
+        'batch.failed': "failed"
+        'batch.timeout': "timeout"
+        'batch.denied': "denied"
+        'batch.retryFailed': "Retry Failed"
+        'batch.replayTimeout': "Replay Timeout"
+        'batch.export': "Export JSON"
+        'batch.back': "← Batches"
+        'batch.targets': "Targets"
+        'batch.batchId': "Batch ID"
+        'batch.processId': "Process ID"
+        'batch.processName': "Name"
+        'batch.nodeId': "Node"
+        'batch.error': "Error"
+        'batch.selector': "Selector"
+        'batch.selectorProcessIds': "Process IDs"
+        'batch.selectorProcessGroup': "Process group"
+        'batch.selectorAgentGroup': "Agent group ID"
+        'batch.processIdsPlaceholder': "e.g. proc-api, proc-worker — or one ID per line"
+        'batch.configUpdateCli': "CONFIG_UPDATE uses the CLI: procmesh batch create --type apply --file <spec.yaml>"
+        'language.loading': "Loading translations…"
+        'language.loadFailed': "Some translations could not be loaded. Available English text is shown. Retry to restore your language."
+        'language.retry': "Retry translations"
+        'relativeTime.unknown': "unknown"
+        'relativeTime.seconds': "{{count}}s ago"
+        'relativeTime.minutes': "{{count}}m ago"
+        'relativeTime.hours': "{{count}}h ago"
+        'relativeTime.days': "{{count}}d ago"
       }
       errors: {
-        'PROCESS_NOT_FOUND': string
-        'INVALID_CREDENTIALS': string
-        'LOGIN_RATE_LIMITED': string
-        'ACCOUNT_LOCKED': string
-        'LEADER_UNKNOWN': string
-        'LEADER_UNREACHABLE': string
-        'CONTROL_QUORUM_UNAVAILABLE': string
-        'SESSION_VISIBILITY_TIMEOUT': string
-        'LOGIN_FORWARD_HOP_LIMIT': string
-        'CONFLICT': string
-        'UNAVAILABLE': string
-        'DENIED': string
-        'TIMEOUT': string
-        'DUPLICATE_NODE_ID': string
-        'DEGRADED': string
-        'UNKNOWN_ERROR': string
+        'PROCESS_NOT_FOUND': "Process {{name}} not found"
+        'INVALID_CREDENTIALS': "Invalid username or password"
+        'LOGIN_RATE_LIMITED': "Too many login attempts. Try again later"
+        'ACCOUNT_LOCKED': "This account is temporarily locked"
+        'LEADER_UNKNOWN': "The current control leader is not known yet"
+        'LEADER_UNREACHABLE': "The current control leader cannot be reached"
+        'CONTROL_QUORUM_UNAVAILABLE': "The control quorum is unavailable"
+        'SESSION_VISIBILITY_TIMEOUT': "Login succeeded, but the session is not yet available on this agent"
+        'LOGIN_FORWARD_HOP_LIMIT': "Login forwarding was stopped because the route is stale"
+        'CONFLICT': "Configuration conflict: expected revision {{expected}}, got {{actual}}"
+        'UNAVAILABLE': "Target agent {{agent}} is unavailable"
+        'DENIED': "Permission denied: {{action}} requires {{permission}}"
+        'TIMEOUT': "Operation timed out after {{seconds}}s"
+        'DUPLICATE_NODE_ID': "Node ID {{nodeId}} already exists"
+        'DEGRADED': "Agent is in degraded mode: {{reason}}"
+        'UNKNOWN_ERROR': "An unexpected error occurred"
+        'NOT_FOUND': "The requested resource was not found"
+        'INVALID': "The request is invalid"
+        'RATE_LIMITED': "Too many requests. Try again later"
+        'INCOMPATIBLE_VERSION': "The agent version is incompatible"
+        'generic.PROCESS_NOT_FOUND': "The process was not found"
+        'generic.CONFLICT': "Configuration conflict. Refresh the configuration and try again"
+        'generic.UNAVAILABLE': "The target agent is unavailable"
+        'generic.DENIED': "Permission denied"
+        'generic.TIMEOUT': "The operation timed out"
+        'generic.DUPLICATE_NODE_ID': "The node ID already exists"
+        'generic.DEGRADED': "The agent is in degraded mode"
       }
-      features: {
-        'metricsHistory.title': string
-        'metricsHistory.range24h': string
-        'metricsHistory.range7d': string
-        'metricsHistory.cpu': string
-        'metricsHistory.memory': string
-        'metricsHistory.disk': string
-        'metricsHistory.empty': string
-        'metricsHistory.stale': string
-        'metricsHistory.loading': string
-        'metricsHistory.summary': string
-        'logs.title': string
-        'logs.stream': string
-        'logs.instance': string
-        'logs.allInstances': string
-        'logs.stdout': string
-        'logs.stderr': string
-        'profile.title': string
-        'profile.subtitle': string
-        'profile.identity': string
-        'profile.identityDescription': string
-        'profile.username': string
-        'profile.userId': string
-        'profile.passwordTitle': string
-        'profile.passwordDescription': string
-        'profile.currentPassword': string
-        'profile.newPassword': string
-        'profile.confirmPassword': string
-        'profile.passwordHint': string
-        'profile.currentPasswordRequired': string
-        'profile.passwordTooShort': string
-        'profile.passwordSame': string
-        'profile.passwordMismatch': string
-        'profile.passwordChanged': string
-        'audit.title': string
-        'audit.eyebrow': string
-        'audit.notice': string
-        'audit.refresh': string
-        'audit.refreshing': string
-        'audit.lastRefresh': string
-        'audit.incompleteTitle': string
-        'audit.incompleteMessage': string
-        'audit.logTitle': string
-        'audit.logHint': string
-        'audit.resultCount': string
-        'audit.filters': string
-        'audit.resourceLabel': string
-        'audit.resourcePlaceholder': string
-        'audit.applyFilters': string
-        'audit.searchLabel': string
-        'audit.searchPlaceholder': string
-        'audit.nodeLabel': string
-        'audit.allNodes': string
-        'audit.actionLabel': string
-        'audit.allActions': string
-        'audit.resultLabel': string
-        'audit.allResults': string
-        'audit.clearFilters': string
-        'audit.loading': string
-        'audit.loadFailed': string
-        'audit.retry': string
-        'audit.noEntries': string
-        'audit.noEntriesHint': string
-        'audit.noMatches': string
-        'audit.noMatchesHint': string
-        'audit.viewDetails': string
-        'audit.detailsTitle': string
-        'audit.tableCaption': string
-        'audit.copyOperationId': string
-        'audit.copied': string
-        'audit.copyFailed': string
-        'audit.summary.label': string
-        'audit.summary.loaded': string
-        'audit.summary.problems': string
-        'audit.summary.actors': string
-        'audit.summary.dataIssues': string
-        'audit.summary.sources': string
-        'audit.pagination.label': string
-        'audit.pagination.rowsPerPage': string
-        'audit.pagination.previous': string
-        'audit.pagination.next': string
-        'audit.pagination.pages': string
-        'audit.pagination.goToPage': string
-        'audit.pagination.status': string
-        'audit.table.time': string
-        'audit.table.user': string
-        'audit.table.action': string
-        'audit.table.resource': string
-        'audit.table.scope': string
-        'audit.table.sourceNode': string
-        'audit.table.targetAgent': string
-        'audit.table.result': string
-        'audit.table.freshness': string
-        'audit.table.details': string
-        'audit.detail.timestamp': string
-        'audit.detail.actor': string
-        'audit.detail.action': string
-        'audit.detail.resource': string
-        'audit.detail.sourceNode': string
-        'audit.detail.sourceAgent': string
-        'audit.detail.targetAgent': string
-        'audit.detail.sourceIp': string
-        'audit.detail.auditId': string
-        'audit.detail.operationId': string
-        'audit.detail.metadata': string
-        'updates.title': string
-        'updates.eyebrow': string
-        'updates.subtitle': string
-        'updates.latest': string
-        'updates.latestUnknown': string
-        'updates.githubRelease': string
-        'updates.loading': string
-        'updates.empty': string
-        'updates.emptyHint': string
-        'updates.loadFailed': string
-        'updates.retry': string
-        'updates.refresh': string
-        'updates.platformUnknown': string
-        'updates.table.hostname': string
-        'updates.table.platform': string
-        'updates.table.version': string
-        'updates.table.freshness': string
-        'updates.table.updated': string
-        'updates.table.status': string
-        'updates.table.actions': string
-        'updates.apply': string
-        'updates.confirmTitle': string
-        'updates.confirmHostname': string
-        'updates.confirmPin': string
-        'updates.confirmNoRestart': string
-        'updates.confirmSelfWarning': string
-        'updates.confirm': string
-        'updates.applyFailed': string
-        'updates.overlayTitle': string
-        'updates.overlayBody': string
-        'updates.overlayTimeout': string
-        'updates.overlayRefresh': string
-        'updates.updatedJustNow': string
-        'updates.updatedSeconds': string
-        'updates.updatedMinutes': string
-        'updates.updatedUnknown': string
-        'updates.status.eligible': string
-        'updates.status.badgeLabel': string
-        'updates.skip.STALE': string
-        'updates.skip.UNKNOWN': string
-        'updates.skip.FAILED': string
-        'updates.skip.SUSPECT': string
-        'updates.skip.UNSUPPORTED': string
-        'updates.skip.MACOS': string
-        'updates.skip.DISABLED': string
-        'updates.skip.BUSY': string
-        'updates.skip.CURRENT': string
-        'updates.skip.UNAVAILABLE': string
-        'updates.skip.TIMEOUT': string
-        'updates.skip.CHECK_FAILED': string
-        'updates.skip.unknown': string
-        'updates.clusterUpdate': string
-        'updates.clusterUpdateDisabledNoEligible': string
-        'updates.clusterUpdateDisabledNoPin': string
-        'updates.clusterConfirmTitle': string
-        'updates.clusterConfirmPin': string
-        'updates.clusterConfirmWillUpdate': string
-        'updates.clusterConfirmSkipped': string
-        'updates.clusterConfirmSkipItem': string
-        'updates.clusterConfirmRaftWarning': string
-        'updates.clusterCreateFailed': string
-        'updates.jobs.title': string
-        'updates.jobs.localOnly': string
-        'updates.jobs.empty': string
-        'updates.jobs.emptyHint': string
-        'updates.jobs.loading': string
-        'updates.jobs.loadFailed': string
-        'updates.jobs.status': string
-        'updates.jobs.pin': string
-        'updates.jobs.counts': string
-        'updates.jobs.created': string
-        'updates.jobs.expand': string
-        'updates.jobs.collapse': string
-        'updates.jobs.cancelRemaining': string
-        'updates.jobs.retry': string
-        'updates.jobs.cancelFailed': string
-        'updates.jobs.retryFailed': string
-        'updates.jobs.targets': string
-        'updates.jobs.hostname': string
-        'updates.jobs.skipReason': string
-        'updates.jobs.error': string
-        'updates.jobs.countsSummary': string
-        'updates.jobs.statusLabel': string
-        'updates.jobs.targetStatusLabel': string
-        'updates.jobs.job.PENDING': string
-        'updates.jobs.job.RUNNING': string
-        'updates.jobs.job.COMPLETED': string
-        'updates.jobs.job.PARTIAL': string
-        'updates.jobs.job.FAILED': string
-        'updates.jobs.target.PENDING': string
-        'updates.jobs.target.RUNNING': string
-        'updates.jobs.target.SUCCESS': string
-        'updates.jobs.target.FAILED': string
-        'updates.jobs.target.TIMEOUT': string
-        'updates.jobs.target.CONFLICT': string
-        'updates.jobs.target.SKIPPED': string
-        'updates.jobs.target.CANCELLED': string
-        'processes.title': string
-        'processes.subtitle': string
-        'processes.showing': string
-        'processes.eyebrow': string
-        'processes.loading': string
-        'processes.noProcesses': string
-        'processes.emptyHint': string
-        'processes.emptyNone': string
-        'processes.emptyClear': string
-        'processes.search': string
-        'processes.searchPlaceholder': string
-        'processes.filterGroup': string
-        'processes.filterAllGroups': string
-        'processes.clearFilters': string
-        'processes.refresh': string
-        'processes.lastUpdated': string
-        'processes.updatedJustNow': string
-        'processes.updatedSeconds': string
-        'processes.updatedMinutes': string
-        'processes.restartRequired': string
-        'processes.selectAll': string
-        'processes.selectVisible': string
-        'processes.selectRow': string
-        'processes.openRow': string
-        'processes.desiredMismatch': string
-        'processes.sortAsc': string
-        'processes.sortDesc': string
-        'processes.stats.total': string
-        'processes.stats.running': string
-        'processes.stats.stopped': string
-        'processes.stats.unhealthy': string
-        'processes.stats.stale': string
-        'processes.table.name': string
-        'processes.table.owner': string
-        'processes.table.desired': string
-        'processes.table.observed': string
-        'processes.table.health': string
-        'processes.table.revisions': string
-        'processes.table.freshness': string
-        'processes.table.actions': string
-        'processes.actions.start': string
-        'processes.actions.stop': string
-        'processes.actions.restart': string
-        'processes.actions.forceStop': string
-        'processes.actions.delete': string
-        'processes.actions.busy': string
-        'processes.actions.disabledNoOwner': string
-        'processes.actions.disabledNoPermission': string
-        'processes.actions.disabledRemoteDelete': string
-        'processes.actions.disabledNotStopped': string
-        'processes.create.action': string
-        'processes.create.actionOnNode': string
-        'processes.create.title': string
-        'processes.create.hint': string
-        'processes.create.back': string
-        'processes.create.spec': string
-        'processes.create.submit': string
-        'processes.create.submitBusy': string
-        'processes.create.owners': string
-        'processes.create.ownersHint': string
-        'processes.create.ownersSelected': string
-        'processes.create.ownersLoading': string
-        'processes.create.ownersError': string
-        'processes.create.ownerDisabled': string
-        'processes.create.ownerUnknown': string
-        'processes.create.ownerNodeId': string
-        'processes.create.ownerProcesses': string
-        'processes.create.needOwner': string
-        'processes.create.noNodes': string
-        'processes.create.noPermission': string
-        'processes.create.commentHint': string
-        'processes.create.yamlHint': string
-        'processes.create.errorTitle': string
-        'processes.create.createdOne': string
-        'processes.create.partial': string
-        'processes.bulk.selected': string
-        'processes.bulk.clear': string
-        'processes.bulk.start': string
-        'processes.bulk.stop': string
-        'processes.bulk.restart': string
-        'processes.bulk.forceStop': string
-        'processes.confirm.stopTitle': string
-        'processes.confirm.stopMessage': string
-        'processes.confirm.bulkStopTitle': string
-        'processes.confirm.bulkStopMessage': string
-        'processes.confirm.forceStopTitle': string
-        'processes.confirm.forceStopMessage': string
-        'processes.confirm.bulkForceStopTitle': string
-        'processes.confirm.bulkForceStopMessage': string
-        'processes.confirm.confirmStop': string
-        'processes.confirm.confirmForceStop': string
-        'processes.confirm.deleteTitle': string
-        'processes.confirm.deleteMessage': string
-        'processes.confirm.confirmDelete': string
-        'processes.toast.startOne': string
-        'processes.toast.stopOne': string
-        'processes.toast.restartOne': string
-        'processes.toast.forceStopOne': string
-        'processes.toast.deleteOne': string
-        'processes.toast.startMany': string
-        'processes.toast.stopMany': string
-        'processes.toast.restartMany': string
-        'processes.toast.forceStopMany': string
-        'processes.toast.partial': string
-        'processes.toast.failed': string
-        'processes.toast.missingOwner': string
-        'processes.toast.noPermission': string
-        'nodes.title': string
-        'nodes.subtitle': string
-        'nodes.showing': string
-        'nodes.eyebrow': string
-        'nodes.loading': string
-        'nodes.noNodes': string
-        'nodes.emptyHint': string
-        'nodes.emptyNone': string
-        'nodes.emptyClear': string
-        'nodes.search': string
-        'nodes.searchPlaceholder': string
-        'nodes.clearFilters': string
-        'nodes.refresh': string
-        'nodes.lastUpdated': string
-        'nodes.updatedJustNow': string
-        'nodes.updatedSeconds': string
-        'nodes.updatedMinutes': string
-        'nodes.openRow': string
-        'nodes.staleBanner': string
-        'nodes.processesMore': string
-        'nodes.processCount': string
-        'nodes.diskPaused': string
-        'nodes.add.open': string
-        'nodes.add.title': string
-        'nodes.add.close': string
-        'nodes.add.intro': string
-        'nodes.add.seed': string
-        'nodes.add.selectSeed': string
-        'nodes.add.noSeeds': string
-        'nodes.add.nodesLoading': string
-        'nodes.add.nodesFailed': string
-        'nodes.add.cachedWarning': string
-        'nodes.add.refresh': string
-        'nodes.add.freshnessWarning': string
-        'nodes.add.duration': string
-        'nodes.add.durationHint': string
-        'nodes.add.unit': string
-        'nodes.add.units.seconds': string
-        'nodes.add.units.minutes': string
-        'nodes.add.units.hours': string
-        'nodes.add.units.days': string
-        'nodes.add.uses': string
-        'nodes.add.usesHint': string
-        'nodes.add.invalidDuration': string
-        'nodes.add.invalidUses': string
-        'nodes.add.generate': string
-        'nodes.add.regenerate': string
-        'nodes.add.generating': string
-        'nodes.add.permissionLost': string
-        'nodes.add.createFailed': string
-        'nodes.add.createTimeout': string
-        'nodes.add.tokenId': string
-        'nodes.add.expires': string
-        'nodes.add.remainingUses': string
-        'nodes.add.secretWarning': string
-        'nodes.add.executeOnNewNode': string
-        'nodes.add.commandLabel': string
-        'nodes.add.copy': string
-        'nodes.add.copied': string
-        'nodes.add.copyFailed': string
-        'nodes.add.customServerTitle': string
-        'nodes.add.customServerHint': string
-        'nodes.add.promoteTitle': string
-        'nodes.add.promoteCommandLabel': string
-        'nodes.add.promoteExplanation': string
-        'nodes.add.voterRecommendation': string
-        'nodes.add.parametersChanged': string
-        'nodes.add.seedInvalid': string
-        'nodes.add.closeTitle': string
-        'nodes.add.closeMessage': string
-        'nodes.add.closePendingMessage': string
-        'nodes.add.closeConfirm': string
-        'nodes.add.cancel': string
-        'nodes.stats.total': string
-        'nodes.stats.alive': string
-        'nodes.stats.suspect': string
-        'nodes.stats.failed': string
-        'nodes.stats.stale': string
-        'nodes.stats.left': string
-        'nodes.state.alive': string
-        'nodes.state.suspect': string
-        'nodes.state.failed': string
-        'nodes.state.left': string
-        'nodes.state.removed': string
-        'nodes.state.revoked': string
-        'nodes.state.unknown': string
-        'nodes.state.badgeLabel': string
-        'nodes.resources.cpu': string
-        'nodes.resources.memory': string
-        'nodes.resources.disk': string
-        'nodes.resources.unknown': string
-        'nodes.resources.meterLabel': string
-        'nodes.table.hostname': string
-        'nodes.table.nodeId': string
-        'nodes.table.state': string
-        'nodes.table.raftRole': string
-        'nodes.table.version': string
-        'nodes.table.resources': string
-        'nodes.table.processes': string
-        'nodes.table.freshness': string
-        'nodes.table.updated': string
-        'nodes.raftRole.leader': string
-        'nodes.raftRole.voter': string
-        'nodes.raftRole.nonVoter': string
-        'nodes.raftRole.notMember': string
-        'nodes.raftRole.unknown': string
-        'nodes.raftRole.badgeLabel': string
-        'nodeDetail.back': string
-        'nodeDetail.loading': string
-        'nodeDetail.removeAgent': string
-        'nodeDetail.node.title': string
-        'nodeDetail.node.hostname': string
-        'nodeDetail.node.nodeId': string
-        'nodeDetail.node.address': string
-        'nodeDetail.node.api': string
-        'nodeDetail.node.rpc': string
-        'nodeDetail.node.gossip': string
-        'nodeDetail.node.version': string
-        'nodeDetail.node.status': string
-        'nodeDetail.node.bootId': string
-        'nodeDetail.node.cpu': string
-        'nodeDetail.node.memory': string
-        'nodeDetail.node.disk': string
-        'nodeDetail.node.processCount': string
-        'nodeDetail.node.labels': string
-        'nodeDetail.historyPause.title': string
-        'nodeDetail.historyPause.description': string
-        'nodeDetail.processes.title': string
-        'nodeDetail.processes.noProcesses': string
-        'nodeDetail.processes.table.name': string
-        'nodeDetail.processes.table.desired': string
-        'nodeDetail.processes.table.observed': string
-        'nodeDetail.processes.table.health': string
-        'nodeDetail.processes.table.revisions': string
-        'nodeDetail.processes.table.freshness': string
-        'processConfig.loading': string
-        'processConfig.conflictBanner': string
-        'processConfig.logPathPending': string
-        'processConfig.editor.modeLabel': string
-        'processConfig.editor.mode.form': string
-        'processConfig.editor.mode.yaml': string
-        'processConfig.editor.section.identity': string
-        'processConfig.editor.section.execution': string
-        'processConfig.editor.section.runtime': string
-        'processConfig.editor.section.restart': string
-        'processConfig.editor.section.health': string
-        'processConfig.editor.section.logsResources': string
-        'processConfig.editor.section.environment': string
-        'processConfig.editor.section.dependencies': string
-        'processConfig.editor.field.processId': string
-        'processConfig.editor.field.name': string
-        'processConfig.editor.field.ownerAgentId': string
-        'processConfig.editor.field.group': string
-        'processConfig.editor.field.command': string
-        'processConfig.editor.field.args': string
-        'processConfig.editor.field.workingDirectory': string
-        'processConfig.editor.field.runAsUser': string
-        'processConfig.editor.field.environment': string
-        'processConfig.editor.field.instances': string
-        'processConfig.editor.field.autostart': string
-        'processConfig.editor.field.stopSignal': string
-        'processConfig.editor.field.killSignal': string
-        'processConfig.editor.field.stopTimeoutMs': string
-        'processConfig.editor.field.startupPriority': string
-        'processConfig.editor.field.restartMode': string
-        'processConfig.editor.field.maxRetries': string
-        'processConfig.editor.field.retryWindowMs': string
-        'processConfig.editor.field.initialMs': string
-        'processConfig.editor.field.maxMs': string
-        'processConfig.editor.field.multiplier': string
-        'processConfig.editor.field.healthType': string
-        'processConfig.editor.field.url': string
-        'processConfig.editor.field.method': string
-        'processConfig.editor.field.address': string
-        'processConfig.editor.field.healthCommand': string
-        'processConfig.editor.field.expectedStatus': string
-        'processConfig.editor.field.healthArgs': string
-        'processConfig.editor.field.initialDelayMs': string
-        'processConfig.editor.field.intervalMs': string
-        'processConfig.editor.field.timeoutMs': string
-        'processConfig.editor.field.failureThreshold': string
-        'processConfig.editor.field.successThreshold': string
-        'processConfig.editor.field.restartOnFailure': string
-        'processConfig.editor.field.restartCooldownMs': string
-        'processConfig.editor.field.logDirectory': string
-        'processConfig.editor.field.redirectStderr': string
-        'processConfig.editor.field.maxSize': string
-        'processConfig.editor.field.maxFiles': string
-        'processConfig.editor.field.maxAgeSeconds': string
-        'processConfig.editor.field.compress': string
-        'processConfig.editor.field.cpuQuotaMillis': string
-        'processConfig.editor.field.memoryBytes': string
-        'processConfig.editor.field.openFiles': string
-        'processConfig.editor.field.dependencies': string
-        'processConfig.editor.field.latestRevision': string
-        'processConfig.editor.unit.ms': string
-        'processConfig.editor.unit.seconds': string
-        'processConfig.editor.unit.bytes': string
-        'processConfig.editor.unit.millis': string
-        'processConfig.editor.option.restart.never': string
-        'processConfig.editor.option.restart.always': string
-        'processConfig.editor.option.restart.on-failure': string
-        'processConfig.editor.option.health.alive': string
-        'processConfig.editor.option.health.http': string
-        'processConfig.editor.option.health.tcp': string
-        'processConfig.editor.option.health.exec': string
-        'processConfig.editor.option.dependency.STARTED': string
-        'processConfig.editor.option.dependency.HEALTHY': string
-        'processConfig.editor.add.argument': string
-        'processConfig.editor.add.healthArgument': string
-        'processConfig.editor.add.environment': string
-        'processConfig.editor.add.dependency': string
-        'processConfig.editor.remove.argument': string
-        'processConfig.editor.remove.healthArgument': string
-        'processConfig.editor.remove.environment': string
-        'processConfig.editor.remove.dependency': string
-        'processConfig.editor.environmentKey': string
-        'processConfig.editor.environmentValue': string
-        'processConfig.editor.dependencyProcess': string
-        'processConfig.editor.dependencyCondition': string
-        'processConfig.editor.errorSummary': string
-        'processConfig.editor.validation.invalidName': string
-        'processConfig.editor.validation.invalidGroup': string
-        'processConfig.editor.validation.required': string
-        'processConfig.editor.validation.minimumOne': string
-        'processConfig.editor.validation.minimumZero': string
-        'processConfig.editor.validation.retryWindowRequired': string
-        'processConfig.editor.validation.multiplierMinimum': string
-        'processConfig.editor.validation.httpUrlRequired': string
-        'processConfig.editor.validation.tcpAddressRequired': string
-        'processConfig.editor.validation.execCommandRequired': string
-        'processConfig.editor.validation.duplicateEnvironmentKey': string
-        'processConfig.editor.validation.duplicateDependency': string
-        'processConfig.editor.validation.invalidInteger': string
-        'processConfig.editor.validation.int32OutOfRange': string
-        'processConfig.editor.validation.int64OutOfRange': string
-        'processConfig.editor.validation.invalidDecimal': string
-        'processConfig.editor.validation.invalidOption': string
-        'processConfig.editor.validation.invalidLogDirectory': string
-        'processConfig.config.title': string
-        'processConfig.config.reload': string
-        'processConfig.config.edit': string
-        'processConfig.config.editTitle': string
-        'processConfig.config.editHint': string
-        'processConfig.config.processId': string
-        'processConfig.config.latestRevision': string
-        'processConfig.config.revision': string
-        'processConfig.config.readOnlyNote': string
-        'processConfig.config.specLabel': string
-        'processConfig.config.commentLabel': string
-        'processConfig.config.save': string
-        'processConfig.config.saving': string
-        'processConfig.config.unsavedConfirm': string
-        'processConfig.config.invalidYaml': string
-        'processConfig.config.empty': string
-        'processConfig.config.enabled': string
-        'processConfig.config.disabled': string
-        'processConfig.config.name': string
-        'processConfig.config.group': string
-        'processConfig.config.owner': string
-        'processConfig.config.command': string
-        'processConfig.config.workingDirectory': string
-        'processConfig.config.runAsUser': string
-        'processConfig.config.instances': string
-        'processConfig.config.autostart': string
-        'processConfig.config.startupPriority': string
-        'processConfig.config.stopTimeout': string
-        'processConfig.config.milliseconds': string
-        'processConfig.config.stopSignal': string
-        'processConfig.config.killSignal': string
-        'processConfig.config.restartPolicy': string
-        'processConfig.config.healthCheck': string
-        'processConfig.config.logPolicy': string
-        'processConfig.config.resources': string
-        'processConfig.config.fullYaml': string
-        'processConfig.config.sections.identity': string
-        'processConfig.config.sections.execution': string
-        'processConfig.config.sections.runtime': string
-        'processConfig.config.sections.policies': string
-        'processConfig.config.sections.environment': string
-        'processConfig.config.sections.dependencies': string
-        'processConfig.history.title': string
-        'processConfig.history.loading': string
-        'processConfig.history.noRevisions': string
-        'processConfig.history.table.select': string
-        'processConfig.history.table.revision': string
-        'processConfig.history.table.operator': string
-        'processConfig.history.table.time': string
-        'processConfig.history.table.comment': string
-        'processConfig.history.table.rollback': string
-        'processConfig.history.diff.title': string
-        'processConfig.history.diff.loading': string
-        'processConfig.history.diff.empty': string
-        'processConfig.history.rollbackConfirm': string
-        'processDetail.back': string
-        'processDetail.loading': string
-        'processDetail.ownerNodeRequired': string
-        'processDetail.logPathPending': string
-        'processDetail.actions.start': string
-        'processDetail.actions.stop': string
-        'processDetail.actions.restart': string
-        'processDetail.actions.forceStop': string
-        'processDetail.actions.delete': string
-        'processDetail.tabs.overview': string
-        'processDetail.tabs.config': string
-        'processDetail.tabs.logs': string
-        'processDetail.process.title': string
-        'processDetail.process.name': string
-        'processDetail.process.processId': string
-        'processDetail.process.group': string
-        'processDetail.process.owner': string
-        'processDetail.process.instances': string
-        'processDetail.process.desired': string
-        'processDetail.process.observed': string
-        'processDetail.process.health': string
-        'processDetail.process.pid': string
-        'processDetail.process.uptime': string
-        'processDetail.process.restartCount': string
-        'processDetail.process.exitCode': string
-        'processDetail.process.lastError': string
-        'processDetail.process.activeRevision': string
-        'processDetail.process.latestRevision': string
-        'processDetail.process.cpu': string
-        'processDetail.process.memory': string
-        'processDetail.instances.title': string
-        'processDetail.instances.table.instance': string
-        'processDetail.instances.table.desired': string
-        'processDetail.instances.table.observed': string
-        'processDetail.instances.table.health': string
-        'processDetail.instances.table.pid': string
-        'processDetail.instances.table.uptime': string
-        'processDetail.instances.table.restarts': string
-        'processDetail.instances.table.exit': string
-        'processDetail.instances.table.lastError': string
-        'processDetail.instances.table.revision': string
-        'processDetail.instances.table.cpu': string
-        'processDetail.instances.table.memory': string
-        'processLogs.title': string
-        'processLogs.stream': string
-        'processLogs.instance': string
-        'processLogs.allInstances': string
-        'processLogs.stdout': string
-        'processLogs.stderr': string
-        'processLogs.tail': string
-        'processLogs.streamButton': string
-        'processLogs.stop': string
-        'processLogs.download': string
-        'processLogs.stderrMerged': string
-        'processLogs.stderrMergePending': string
-        'roles.title': string
-        'roles.loading': string
-        'roles.stats.roles': string
-        'roles.stats.bindings': string
-        'roles.actions.createRole': string
-        'roles.actions.grantRole': string
-        'roles.table.name': string
-        'roles.table.type': string
-        'roles.table.permissions': string
-        'roles.table.bindings': string
-        'roles.table.actions': string
-        'roles.type.builtin': string
-        'roles.type.custom': string
-        'roles.permissionsDialog.title': string
-        'roles.permissionsDialog.count': string
-        'roles.permissionsDialog.viewRole': string
-        'roles.permissionsDialog.empty': string
-        'roles.empty.title': string
-        'roles.empty.hint': string
-        'roles.error.title': string
-        'roles.error.retry': string
-        'roles.bindings.title': string
-        'roles.bindings.table.userName': string
-        'roles.bindings.table.role': string
-        'roles.bindings.table.scope': string
-        'roles.bindings.table.scopeId': string
-        'roles.bindings.table.actions': string
-        'roles.bindings.empty.title': string
-        'roles.bindings.empty.hint': string
-        'roles.createRole.title': string
-        'roles.createRole.name': string
-        'roles.createRole.permissions': string
-        'roles.createRole.search': string
-        'roles.createRole.searchPlaceholder': string
-        'roles.createRole.selectAll': string
-        'roles.createRole.clearSelection': string
-        'roles.createRole.selectedCount': string
-        'roles.createRole.noPermissionMatch': string
-        'roles.createRole.groups.cluster': string
-        'roles.createRole.groups.node': string
-        'roles.createRole.groups.process': string
-        'roles.createRole.groups.user': string
-        'roles.createRole.groups.role': string
-        'roles.createRole.groups.audit': string
-        'roles.createRole.groups.command': string
-        'roles.createRole.groups.batch': string
-        'roles.createRole.groups.alert': string
-        'roles.createRole.groups.backup': string
-        'roles.createRole.groups.replication': string
-        'roles.createRole.create': string
-        'roles.createRole.success': string
-        'roles.updateRole.title': string
-        'roles.updateRole.save': string
-        'roles.updateRole.success': string
-        'roles.deleteRole.title': string
-        'roles.deleteRole.message': string
-        'roles.deleteRole.confirm': string
-        'roles.deleteRole.success': string
-        'roles.revoke.action': string
-        'roles.revoke.title': string
-        'roles.revoke.message': string
-        'roles.revoke.confirm': string
-        'roles.revoke.success': string
-        'roles.builtinActionUnavailable': string
-        'roles.grant.title': string
-        'roles.grant.userId': string
-        'roles.grant.searchUsers': string
-        'roles.grant.searchPlaceholder': string
-        'roles.grant.selectUser': string
-        'roles.grant.selectedUser': string
-        'roles.grant.clearSelection': string
-        'roles.grant.userMeta': string
-        'roles.grant.noUsers': string
-        'roles.grant.role': string
-        'roles.grant.selectRole': string
-        'roles.grant.scope': string
-        'roles.grant.scopeId': string
-        'roles.grant.scopeIdPlaceholder.required': string
-        'roles.grant.scopeIdPlaceholder.optional': string
-        'roles.grant.grant': string
-        'roles.grant.success': string
-        'role.scopeCluster': string
-        'role.scopeAgent': string
-        'role.scopeAgentGroup': string
-        'role.scopeProcessGroup': string
-        'group.title': string
-        'group.loading': string
-        'group.noGroups': string
-        'group.create': string
-        'group.createGroup': string
-        'group.members': string
-        'group.name': string
-        'group.description': string
-        'group.addMember': string
-        'group.removeMember': string
-        'group.delete': string
-        'group.deleteConfirmTitle': string
-        'group.deleteConfirmMessage': string
-        'group.confirmDelete': string
-        'group.nodeId': string
-        'group.selectNode': string
-        'group.selectNodeToAdd': string
-        'group.nodeOption': string
-        'group.requiredMarker': string
-        'group.noAdmittedNodes': string
-        'group.clusterRequiredNotice': string
-        'group.createSuccess': string
-        'group.deleteSuccess': string
-        'group.addMemberSuccess': string
-        'group.removeMemberSuccess': string
-        'users.title': string
-        'users.loading': string
-        'users.noUsers': string
-        'users.table.username': string
-        'users.table.display': string
-        'users.table.email': string
-        'users.table.roles': string
-        'users.table.status': string
-        'users.table.lastLogin': string
-        'users.table.actions': string
-        'users.disable': string
-        'users.enable': string
-        'users.disableCurrentUser': string
-        'users.disableLastSuperAdmin': string
-        'users.disableConfirmTitle': string
-        'users.disableConfirmMessage': string
-        'users.disableConfirm': string
-        'users.disableSuccess': string
-        'users.enableSuccess': string
-        'users.roles.loading': string
-        'users.roles.unavailable': string
-        'users.roles.loadError': string
-        'users.createUser.title': string
-        'users.createUser.username': string
-        'users.createUser.password': string
-        'users.createUser.passwordHint': string
-        'users.createUser.display': string
-        'users.createUser.email': string
-        'users.createUser.create': string
-        'users.createUser.success': string
-        'users.bindRole.action': string
-        'users.bindRole.title': string
-        'users.bindRole.user': string
-        'users.bindRole.submit': string
-        'users.bindRole.success': string
-        'backup.title': string
-        'backup.subtitle': string
-        'backup.staleBanner': string
-        'backup.noBackups': string
-        'backup.emptySnapshotsHint': string
-        'backup.create': string
-        'backup.createHint': string
-        'backup.createSuccess': string
-        'backup.createDiskFull': string
-        'backup.restore': string
-        'backup.restoreConfirm': string
-        'backup.owner': string
-        'backup.expectedRevision': string
-        'backup.sink': string
-        'backup.sinkHint': string
-        'backup.sinkFs': string
-        'backup.sinkFsHint': string
-        'backup.sinkS3': string
-        'backup.sinkS3Hint': string
-        'backup.delete': string
-        'backup.loading': string
-        'backup.snapshotId': string
-        'backup.node': string
-        'backup.processCount': string
-        'backup.sha256': string
-        'backup.freshness': string
-        'backup.backupTime': string
-        'backup.processIds': string
-        'backup.processIdsPlaceholder': string
-        'backup.processScope': string
-        'backup.allLocalProcesses': string
-        'backup.allLocalProcessesHint': string
-        'backup.selectedProcesses': string
-        'backup.selectedProcessesHint': string
-        'backup.searchProcesses': string
-        'backup.selectedCount': string
-        'backup.selectAllVisible': string
-        'backup.clearSelection': string
-        'backup.noLocalProcesses': string
-        'backup.noProcessMatch': string
-        'backup.loadProcessesError': string
-        'backup.peerNodeIds': string
-        'backup.peerNodeIdsPlaceholder': string
-        'backup.peerRequired': string
-        'backup.peerHint': string
-        'backup.cancel': string
-        'backup.confirm': string
-        'backup.restoreConflict': string
-        'backup.restoreFailed': string
-        'backup.restoreSuccess': string
-        'backup.deleteConfirm': string
-        'backup.deleteSnapshotTitle': string
-        'backup.deleteSnapshotMessage': string
-        'backup.process': string
-        'backup.snapshots': string
-        'backup.snapshotsHint': string
-        'backup.policies': string
-        'backup.policiesHint': string
-        'backup.runs': string
-        'backup.runsHint': string
-        'backup.noPolicies': string
-        'backup.emptyPoliciesHint': string
-        'backup.noRuns': string
-        'backup.emptyRunsHint': string
-        'backup.policiesUnreachable': string
-        'backup.runsUnreachable': string
-        'backup.createPolicy': string
-        'backup.editPolicy': string
-        'backup.savePolicy': string
-        'backup.deletePolicy': string
-        'backup.deletePolicyTitle': string
-        'backup.deletePolicyConfirm': string
-        'backup.deletePolicyMessage': string
-        'backup.basics': string
-        'backup.policyName': string
-        'backup.enabled': string
-        'backup.disabled': string
-        'backup.nextRun': string
-        'backup.latestRun': string
-        'backup.retention': string
-        'backup.retentionHint': string
-        'backup.retentionSummary': string
-        'backup.retentionKeepLast': string
-        'backup.retentionKeepDays': string
-        'backup.retentionMaxBytes': string
-        'backup.schedule': string
-        'backup.scheduleCron': string
-        'backup.scheduleHint': string
-        'backup.timezone': string
-        'backup.timezoneHint': string
-        'backup.timezoneSuggested': string
-        'backup.timezoneAll': string
-        'backup.timezoneBrowser': string
-        'backup.targetSet': string
-        'backup.targetSelector': string
-        'backup.targetSelectorHint': string
-        'backup.targetAllAdmitted': string
-        'backup.targetAgentGroup': string
-        'backup.targetExplicitNodes': string
-        'backup.targetNodeIds': string
-        'backup.targetNodeIdsPlaceholder': string
-        'backup.destination': string
-        'backup.destinationProfile': string
-        'backup.profileHint': string
-        'backup.advanced': string
-        'backup.timeoutSeconds': string
-        'backup.maxConcurrency': string
-        'backup.unavailablePolicy': string
-        'backup.unavailableRecordContinue': string
-        'backup.unavailableFailFast': string
-        'backup.manualOnly': string
-        'backup.fsHostLossWarning': string
-        'backup.partialWarning': string
-        'backup.retryFailed': string
-        'backup.startRun': string
-        'backup.runId': string
-        'backup.targetCount': string
-        'backup.successCount': string
-        'backup.failedCount': string
-        'backup.unavailableCount': string
-        'backup.started': string
-        'backup.finished': string
-        'backup.destinationHealth': string
-        'backup.destinationHealthHint': string
-        'backup.endpointHost': string
-        'backup.healthStatus': string
-        'backup.bytes': string
-        'backup.checksum': string
-        'backup.errorSummary': string
-        'backup.agentStatus': string
-        'backup.runDetail': string
-        'backup.requiredMarker': string
-        'backup.openRun': string
-        'replica.overview': string
-        'replica.config': string
-        'replica.runs': string
-        'replica.recovery': string
-        'replica.routeCount': string
-        'replica.healthyCount': string
-        'replica.lagCount': string
-        'replica.failedCount': string
-        'replica.lastSuccess': string
-        'replica.recoverableCount': string
-        'replica.generate': string
-        'replica.preview': string
-        'replica.apply': string
-        'replica.replaceCurrent': string
-        'replica.replaceHint': string
-        'replica.topologyChanged': string
-        'replica.generationRules': string
-        'replica.routeTable': string
-        'replica.warnings': string
-        'replica.costEstimate': string
-        'replica.inboundLoad': string
-        'replica.n1Warning': string
-        'replica.offlineWarning': string
-        'replica.policyRevision': string
-        'replica.routeTopologyStale': string
-        'replica.routeTopologyUnknown': string
-        'replica.missingSources': string
-        'replica.extraSources': string
-        'replica.invalidRouteNodes': string
-        'replica.replicaFactor': string
-        'replica.trigger': string
-        'replica.schedule': string
-        'replica.scheduleCron': string
-        'replica.timezone': string
-        'replica.timezoneHint': string
-        'replica.timezoneSuggested': string
-        'replica.timezoneAll': string
-        'replica.timezoneBrowser': string
-        'replica.nextRun': string
-        'replica.manualOnly': string
-        'replica.scheduleDisabled': string
-        'replica.nextRunHint': string
-        'replica.retention': string
-        'replica.retentionSummary': string
-        'replica.concurrency': string
-        'replica.topologyConstraints': string
-        'replica.source': string
-        'replica.to': string
-        'replica.editSource': string
-        'replica.editTarget': string
-        'replica.targets': string
-        'replica.health': string
-        'replica.lag': string
-        'replica.freshness': string
-        'replica.backupTime': string
-        'replica.retryFailed': string
-        'replica.verify': string
-        'replica.restoreOwner': string
-        'replica.restore': string
-        'replica.restoreConfirm': string
-        'replica.restoreWarning': string
-        'replica.snapshot': string
-        'replica.owner': string
-        'replica.storageNodes': string
-        'replica.storageNode': string
-        'replica.automaticStorage': string
-        'replica.ownerCopy': string
-        'replica.peerCopy': string
-        'replica.process': string
-        'replica.snapshotRevision': string
-        'replica.expectedRevision': string
-        'replica.currentMissing': string
-        'replica.prepareRestoreFailed': string
-        'replica.ownerUnavailable': string
-        'replica.confirmRestore': string
-        'replica.restoreSuccess': string
-        'replica.restoreConflict': string
-        'replica.restoreFailed': string
-        'replica.restoredFrom': string
-        'replica.snapshotId': string
-        'replica.checksum': string
-        'replica.noRoutes': string
-        'replica.noRuns': string
-        'replica.noSnapshots': string
-        'replica.policiesUnreachable': string
-        'replica.runsUnreachable': string
-        'replica.snapshotsUnreachable': string
-        'replica.topologyUnreachable': string
-        'replica.staleBanner': string
-        'replica.partialWarning': string
-        'replica.loading': string
-        'replica.startRun': string
-        'replica.primaryRunId': string
-        'replica.runId': string
-        'replica.runDetail': string
-        'replica.status': string
-        'replica.bytes': string
-        'replica.errorSummary': string
-        'replica.applied': string
-        'replica.cancel': string
-        'replica.node': string
-        'replica.alive': string
-        'replica.admitted': string
-        'replica.host': string
-        'replica.rack': string
-        'replica.zone': string
-        'replica.none': string
-        'replica.restoreHint': string
-        'replica.verifyValid': string
-        'replica.verifyInvalid': string
-        'replica.sourceSelector': string
-        'replica.noTopologyLabels': string
-        'replica.insufficientCandidates': string
+      groups: {
+        'group.title': "Groups"
+        'group.loading': "Loading…"
+        'group.noGroups': "No groups"
+        'group.create': "Create"
+        'group.createGroup': "Create Group"
+        'group.members': "Members"
+        'group.name': "Name"
+        'group.description': "Description"
+        'group.addMember': "Add member"
+        'group.removeMember': "Remove member"
+        'group.delete': "Delete"
+        'group.deleteConfirmTitle': "Delete group?"
+        'group.deleteConfirmMessage': "Delete group “{{name}}”? This action cannot be undone."
+        'group.confirmDelete': "Delete group"
+        'group.nodeId': "Node ID"
+        'group.selectNode': "Select node"
+        'group.selectNodeToAdd': "Select a node to add"
+        'group.nodeOption': "{{name}} ({{state}})"
+        'group.requiredMarker': "*"
+        'group.noAdmittedNodes': "No admitted nodes available. Only nodes that have completed the cluster admission process can be added to groups."
+        'group.clusterRequiredNotice': "Agent Groups require an initialized cluster. Nodes must join via <code>cluster init</code> or <code>cluster join</code> to be added to groups. Standalone nodes are not admitted members."
+        'group.createSuccess': "Group created successfully"
+        'group.deleteSuccess': "Group deleted successfully"
+        'group.addMemberSuccess': "Member added successfully"
+        'group.removeMemberSuccess': "Member removed successfully"
+        'group.removeMemberLabel': "Remove {{nodeId}}"
+      }
+      metrics: {
+        'metricsHistory.title': "History"
+        'metricsHistory.range24h': "24h"
+        'metricsHistory.range7d': "7d"
+        'metricsHistory.cpu': "CPU %"
+        'metricsHistory.memory': "Memory"
+        'metricsHistory.disk': "Disk %"
+        'metricsHistory.empty': "No samples in this range"
+        'metricsHistory.stale': "History unavailable (STALE). Live gossip summary is not a chart."
+        'metricsHistory.loading': "Loading history…"
+        'metricsHistory.summary': "{{title}} last {{last}}, range {{min}} to {{max}}"
+      }
+      nodes: {
+        'nodes.title': "Nodes"
+        'nodes.subtitle': "{{count}} active nodes"
+        'nodes.showing': "Showing {{shown}} of {{total}}"
+        'nodes.eyebrow': "Cluster members"
+        'nodes.loading': "Loading…"
+        'nodes.noNodes': "No nodes"
+        'nodes.emptyHint': "No nodes match the current filters."
+        'nodes.emptyNone': "No agents have joined this cluster yet."
+        'nodes.emptyClear': "Clear filters"
+        'nodes.search': "Search"
+        'nodes.searchPlaceholder': "Search hostname or node ID"
+        'nodes.clearFilters': "Clear filters"
+        'nodes.refresh': "Refresh"
+        'nodes.lastUpdated': "Updated {{age}}"
+        'nodes.updatedJustNow': "just now"
+        'nodes.updatedSeconds': "{{count}}s ago"
+        'nodes.updatedMinutes': "{{count}}m ago"
+        'nodes.openRow': "Open {{name}}"
+        'nodes.staleBanner': "Some node data is STALE. Do not treat it as live health."
+        'nodes.processesMore': "+{{count}} more"
+        'nodes.processCount': "{{count}} processes"
+        'nodes.diskPaused': "History writes paused"
+        'nodes.add.open': "Add node"
+        'nodes.add.title': "Add node"
+        'nodes.add.close': "Close"
+        'nodes.add.intro': "Create a join token and run the generated command on the new node you want to add. This page does not run the command for you."
+        'nodes.add.seed': "Seed node"
+        'nodes.add.selectSeed': "Select an existing node"
+        'nodes.add.noSeeds': "No eligible seed nodes are available. An existing node must be ALIVE and have an API address."
+        'nodes.add.nodesLoading': "Loading seed nodes..."
+        'nodes.add.nodesFailed': "Could not load seed nodes: {{detail}}"
+        'nodes.add.cachedWarning': "The latest refresh failed. These candidates may be outdated: {{detail}}"
+        'nodes.add.refresh': "Retry"
+        'nodes.add.freshnessWarning': "{{freshness}} data is not live. Verify this seed is reachable before using it."
+        'nodes.add.duration': "Valid for"
+        'nodes.add.durationHint': "Choose a positive whole number. The default is 1 hour."
+        'nodes.add.unit': "Duration unit"
+        'nodes.add.units.seconds': "seconds"
+        'nodes.add.units.minutes': "minutes"
+        'nodes.add.units.hours': "hours"
+        'nodes.add.units.days': "days"
+        'nodes.add.uses': "Maximum uses"
+        'nodes.add.usesHint': "Choose how many new nodes may use this token. The default is 1."
+        'nodes.add.invalidDuration': "Enter a positive whole duration within the supported range."
+        'nodes.add.invalidUses': "Enter a positive whole number no greater than 2147483647."
+        'nodes.add.generate': "Generate join command"
+        'nodes.add.regenerate': "Generate a new token"
+        'nodes.add.generating': "Generating..."
+        'nodes.add.permissionLost': "You no longer have node.manage permission to create join tokens. Code: {{code}}."
+        'nodes.add.createFailed': "Could not create the join token: {{detail}}"
+        'nodes.add.createTimeout': "The request timed out and may have issued a valid token. Retrying creates another token, so an additional valid token may remain."
+        'nodes.add.tokenId': "Token ID"
+        'nodes.add.expires': "Expires"
+        'nodes.add.remainingUses': "Remaining uses"
+        'nodes.add.secretWarning': "This token is shown only once. Store the command securely before closing."
+        'nodes.add.executeOnNewNode': "Run this command on the new node"
+        'nodes.add.commandLabel': "Join command"
+        'nodes.add.copy': "Copy command"
+        'nodes.add.copied': "Command copied"
+        'nodes.add.copyFailed': "Copy failed. Select the command and copy it manually."
+        'nodes.add.customServerTitle': "When the new node uses a non-default local API address"
+        'nodes.add.customServerHint': "--server points to the new node's own API address. --seed points to the selected existing cluster node's API address."
+        'nodes.add.promoteTitle': "Optional: promote the new node to a Raft voter"
+        'nodes.add.promoteCommandLabel': "Promote command"
+        'nodes.add.promoteExplanation': "New nodes join as non-voters and can still run processes. After the node appears on the Nodes page, replace <NEW_NODE_ID> with its node ID and run this command from an authenticated management terminal. If the command shows <LEADER_API>, replace it with the current Raft leader's API address."
+        'nodes.add.voterRecommendation': "Keep 3 or 5 Raft voters. Promote only when expanding the control-plane quorum, and avoid maintaining an even voter count."
+        'nodes.add.parametersChanged': "These settings differ from the issued token. The old token may still be valid; generate a new token to apply them."
+        'nodes.add.seedInvalid': "The selected seed is no longer eligible. Select another ALIVE node with an API address before copying."
+        'nodes.add.closeTitle': "Close and lose the plaintext token?"
+        'nodes.add.closeMessage': "The plaintext token and command cannot be viewed again after closing, but the issued token remains valid."
+        'nodes.add.closePendingMessage': "The request may still complete after closing. Its plaintext token cannot be recovered, but it may remain valid."
+        'nodes.add.closeConfirm': "Close drawer"
+        'nodes.add.cancel': "Keep open"
+        'nodes.stats.total': "Active"
+        'nodes.stats.alive': "Alive"
+        'nodes.stats.suspect': "Suspect"
+        'nodes.stats.failed': "Failed"
+        'nodes.stats.stale': "Stale"
+        'nodes.stats.left': "Left"
+        'nodes.state.alive': "Alive"
+        'nodes.state.suspect': "Suspect"
+        'nodes.state.failed': "Failed"
+        'nodes.state.left': "Left"
+        'nodes.state.removed': "Removed"
+        'nodes.state.revoked': "Revoked"
+        'nodes.state.unknown': "Unknown"
+        'nodes.state.badgeLabel': "Node state: {{state}}"
+        'nodes.resources.cpu': "CPU"
+        'nodes.resources.memory': "Memory"
+        'nodes.resources.disk': "Disk"
+        'nodes.resources.unknown': "unknown"
+        'nodes.resources.meterLabel': "{{name}} {{value}}"
+        'nodes.table.hostname': "Hostname"
+        'nodes.table.nodeId': "Node ID"
+        'nodes.table.state': "State"
+        'nodes.table.raftRole': "Raft role"
+        'nodes.table.version': "Version"
+        'nodes.table.resources': "Resources"
+        'nodes.table.processes': "Processes"
+        'nodes.table.freshness': "Freshness"
+        'nodes.table.updated': "Updated"
+        'nodes.raftRole.leader': "Leader"
+        'nodes.raftRole.voter': "Voter"
+        'nodes.raftRole.nonVoter': "Non-voter"
+        'nodes.raftRole.notMember': "Not member"
+        'nodes.raftRole.unknown': "Unknown"
+        'nodes.raftRole.badgeLabel': "Raft role: {{role}}"
+        'nodeDetail.back': "← Nodes"
+        'nodeDetail.loading': "Loading…"
+        'nodeDetail.removeAgent': "Remove Agent"
+        'nodeDetail.node.title': "Node"
+        'nodeDetail.node.hostname': "Hostname"
+        'nodeDetail.node.nodeId': "Node ID"
+        'nodeDetail.node.address': "Address"
+        'nodeDetail.node.api': "API"
+        'nodeDetail.node.rpc': "RPC"
+        'nodeDetail.node.gossip': "Gossip"
+        'nodeDetail.node.version': "Version"
+        'nodeDetail.node.status': "Status"
+        'nodeDetail.node.bootId': "Boot ID"
+        'nodeDetail.node.cpu': "CPU"
+        'nodeDetail.node.memory': "Memory"
+        'nodeDetail.node.disk': "Disk"
+        'nodeDetail.node.processCount': "Process Count"
+        'nodeDetail.node.labels': "Labels"
+        'nodeDetail.historyPause.title': "History metric writes paused"
+        'nodeDetail.historyPause.description': "Disk usage is {{current}}%, above this node's configured emergency threshold of {{threshold}}%. ProcMesh paused history metric writes to protect data. Free space to {{threshold}}% or below to resume automatically. Charts only show data from before the pause; the gap is not backfilled."
+        'nodeDetail.processes.title': "Processes"
+        'nodeDetail.processes.noProcesses': "No processes"
+        'nodeDetail.processes.table.name': "Name"
+        'nodeDetail.processes.table.desired': "Desired"
+        'nodeDetail.processes.table.observed': "Observed"
+        'nodeDetail.processes.table.health': "Health"
+        'nodeDetail.processes.table.revisions': "Revisions"
+        'nodeDetail.processes.table.freshness': "Freshness"
+        'nodeDetail.removeConfirm': "Remove node and revoke its certificate?"
       }
       process: {
-        'desiredState.RUNNING': string
-        'desiredState.STOPPED': string
-        'observedState.STOPPED': string
-        'observedState.STARTING': string
-        'observedState.RUNNING': string
-        'observedState.STOPPING': string
-        'observedState.EXITED': string
-        'observedState.BACKOFF': string
-        'observedState.FATAL': string
-        'observedState.UNKNOWN': string
-        'healthState.HEALTHY': string
-        'healthState.UNHEALTHY': string
-        'healthState.UNKNOWN': string
-        'labels.name': string
-        'labels.state': string
-        'labels.health': string
-        'labels.uptime': string
-        'labels.restarts': string
-        'labels.pid': string
-        'labels.cpu': string
-        'labels.memory': string
+        'desiredState.RUNNING': "Running"
+        'desiredState.STOPPED': "Stopped"
+        'observedState.STOPPED': "Stopped"
+        'observedState.STARTING': "Starting"
+        'observedState.RUNNING': "Running"
+        'observedState.STOPPING': "Stopping"
+        'observedState.EXITED': "Exited"
+        'observedState.BACKOFF': "Backoff"
+        'observedState.FATAL': "Fatal"
+        'observedState.UNKNOWN': "Unknown"
+        'healthState.HEALTHY': "Healthy"
+        'healthState.UNHEALTHY': "Unhealthy"
+        'healthState.UNKNOWN': "Unknown"
+        'labels.name': "Name"
+        'labels.state': "State"
+        'labels.health': "Health"
+        'labels.uptime': "Uptime"
+        'labels.restarts': "Restarts"
+        'labels.pid': "PID"
+        'labels.cpu': "CPU"
+        'labels.memory': "Memory"
+      }
+      processConfig: {
+        'processConfig.loading': "Loading…"
+        'processConfig.conflictBanner': "409 Conflict — reload and retry"
+        'processConfig.logPathPending': "Log path will apply after restart"
+        'processConfig.editor.modeLabel': "Editor mode"
+        'processConfig.editor.mode.form': "Form"
+        'processConfig.editor.mode.yaml': "YAML"
+        'processConfig.editor.section.identity': "Identity"
+        'processConfig.editor.section.execution': "Execution"
+        'processConfig.editor.section.runtime': "Runtime"
+        'processConfig.editor.section.restart': "Restart policy"
+        'processConfig.editor.section.health': "Health check"
+        'processConfig.editor.section.logsResources': "Logs and resources"
+        'processConfig.editor.section.environment': "Environment"
+        'processConfig.editor.section.dependencies': "Dependencies"
+        'processConfig.editor.field.processId': "Process ID"
+        'processConfig.editor.field.name': "Name"
+        'processConfig.editor.field.ownerAgentId': "Owner agent"
+        'processConfig.editor.field.group': "Process group"
+        'processConfig.editor.field.command': "Command"
+        'processConfig.editor.field.args': "Arguments"
+        'processConfig.editor.field.workingDirectory': "Working directory"
+        'processConfig.editor.field.runAsUser': "Run as user"
+        'processConfig.editor.field.environment': "Environment"
+        'processConfig.editor.field.instances': "Instances"
+        'processConfig.editor.field.autostart': "Autostart"
+        'processConfig.editor.field.stopSignal': "Stop signal"
+        'processConfig.editor.field.killSignal': "Kill signal"
+        'processConfig.editor.field.stopTimeoutMs': "Stop timeout"
+        'processConfig.editor.field.startupPriority': "Startup priority"
+        'processConfig.editor.field.restartMode': "Restart mode"
+        'processConfig.editor.field.maxRetries': "Maximum retries"
+        'processConfig.editor.field.retryWindowMs': "Retry window"
+        'processConfig.editor.field.initialMs': "Initial backoff"
+        'processConfig.editor.field.maxMs': "Maximum backoff"
+        'processConfig.editor.field.multiplier': "Backoff multiplier"
+        'processConfig.editor.field.healthType': "Health check type"
+        'processConfig.editor.field.url': "URL"
+        'processConfig.editor.field.method': "HTTP method"
+        'processConfig.editor.field.address': "Address"
+        'processConfig.editor.field.healthCommand': "Health check command"
+        'processConfig.editor.field.expectedStatus': "Expected HTTP status"
+        'processConfig.editor.field.healthArgs': "Health check arguments"
+        'processConfig.editor.field.initialDelayMs': "Initial delay"
+        'processConfig.editor.field.intervalMs': "Interval"
+        'processConfig.editor.field.timeoutMs': "Timeout"
+        'processConfig.editor.field.failureThreshold': "Failure threshold"
+        'processConfig.editor.field.successThreshold': "Success threshold"
+        'processConfig.editor.field.restartOnFailure': "Restart on failure"
+        'processConfig.editor.field.restartCooldownMs': "Restart cooldown"
+        'processConfig.editor.field.logDirectory': "Log directory"
+        'processConfig.editor.field.redirectStderr': "Redirect stderr to stdout"
+        'processConfig.editor.field.maxSize': "Maximum log size"
+        'processConfig.editor.field.maxFiles': "Maximum log files"
+        'processConfig.editor.field.maxAgeSeconds': "Maximum log age"
+        'processConfig.editor.field.compress': "Compress logs"
+        'processConfig.editor.field.cpuQuotaMillis': "CPU quota"
+        'processConfig.editor.field.memoryBytes': "Memory limit"
+        'processConfig.editor.field.openFiles': "Open file limit"
+        'processConfig.editor.field.dependencies': "Dependencies"
+        'processConfig.editor.field.latestRevision': "Latest revision"
+        'processConfig.editor.unit.ms': "milliseconds"
+        'processConfig.editor.unit.seconds': "seconds"
+        'processConfig.editor.unit.bytes': "bytes"
+        'processConfig.editor.unit.millis': "millis"
+        'processConfig.editor.option.restart.never': "Never"
+        'processConfig.editor.option.restart.always': "Always"
+        'processConfig.editor.option.restart.on-failure': "On failure"
+        'processConfig.editor.option.health.alive': "Alive"
+        'processConfig.editor.option.health.http': "HTTP"
+        'processConfig.editor.option.health.tcp': "TCP"
+        'processConfig.editor.option.health.exec': "Exec"
+        'processConfig.editor.option.dependency.STARTED': "Started"
+        'processConfig.editor.option.dependency.HEALTHY': "Healthy"
+        'processConfig.editor.add.argument': "Add argument"
+        'processConfig.editor.add.healthArgument': "Add health argument"
+        'processConfig.editor.add.environment': "Add environment variable"
+        'processConfig.editor.add.dependency': "Add dependency"
+        'processConfig.editor.remove.argument': "Remove argument {{number}}"
+        'processConfig.editor.remove.healthArgument': "Remove health argument {{number}}"
+        'processConfig.editor.remove.environment': "Remove environment variable {{number}}"
+        'processConfig.editor.remove.dependency': "Remove dependency {{number}}"
+        'processConfig.editor.environmentKey': "Key"
+        'processConfig.editor.environmentValue': "Value"
+        'processConfig.editor.dependencyProcess': "Process name"
+        'processConfig.editor.dependencyCondition': "Condition"
+        'processConfig.editor.errorSummary': "Fix the following fields"
+        'processConfig.editor.validation.invalidName': "Use 1–63 characters, starting with a letter; only letters, numbers, underscores, and hyphens are allowed."
+        'processConfig.editor.validation.invalidGroup': "Use 1–64 letters, numbers, periods, underscores, or hyphens for the group."
+        'processConfig.editor.validation.required': "Enter a value for this required field."
+        'processConfig.editor.validation.minimumOne': "Enter an integer greater than or equal to 1."
+        'processConfig.editor.validation.minimumZero': "Enter an integer greater than or equal to 0."
+        'processConfig.editor.validation.retryWindowRequired': "Enter a retry window greater than 0 when maximum retries is greater than 0."
+        'processConfig.editor.validation.multiplierMinimum': "Enter 0 to disable backoff growth, or a multiplier greater than or equal to 1."
+        'processConfig.editor.validation.httpUrlRequired': "Enter an HTTP or HTTPS URL for an HTTP health check."
+        'processConfig.editor.validation.tcpAddressRequired': "Enter a host and port for a TCP health check."
+        'processConfig.editor.validation.execCommandRequired': "Enter a command for an exec health check."
+        'processConfig.editor.validation.duplicateEnvironmentKey': "Use each environment variable key only once."
+        'processConfig.editor.validation.duplicateDependency': "Use each dependency process name only once."
+        'processConfig.editor.validation.invalidInteger': "Enter a whole number using base-10 digits."
+        'processConfig.editor.validation.int32OutOfRange': "Enter an integer from -2,147,483,648 to 2,147,483,647."
+        'processConfig.editor.validation.int64OutOfRange': "Enter an integer from -9,223,372,036,854,775,808 to 9,223,372,036,854,775,807."
+        'processConfig.editor.validation.invalidDecimal': "Enter a finite decimal number."
+        'processConfig.editor.validation.invalidOption': "Select one of the available options."
+        'processConfig.editor.validation.invalidLogDirectory': "Log directory must be an absolute path"
+        'processConfig.config.title': "Config"
+        'processConfig.config.reload': "Reload"
+        'processConfig.config.edit': "Edit config"
+        'processConfig.config.editTitle': "Edit process config"
+        'processConfig.config.editHint': "Edit the ProcessSpec in the form or as YAML. Process ID and latest revision remain read-only when saved."
+        'processConfig.config.processId': "Process ID"
+        'processConfig.config.latestRevision': "Latest Revision"
+        'processConfig.config.revision': "Revision {{revision}}"
+        'processConfig.config.readOnlyNote': "process_id and latest_revision are read-only."
+        'processConfig.config.specLabel': "ProcessSpec YAML"
+        'processConfig.config.commentLabel': "Comment"
+        'processConfig.config.save': "Save changes"
+        'processConfig.config.saving': "Saving…"
+        'processConfig.config.unsavedConfirm': "Discard your unsaved configuration changes?"
+        'processConfig.config.invalidYaml': "Enter valid YAML."
+        'processConfig.config.empty': "Not configured"
+        'processConfig.config.enabled': "Enabled"
+        'processConfig.config.disabled': "Disabled"
+        'processConfig.config.name': "Name"
+        'processConfig.config.group': "Process group"
+        'processConfig.config.owner': "Owner agent"
+        'processConfig.config.command': "Command and arguments"
+        'processConfig.config.workingDirectory': "Working directory"
+        'processConfig.config.runAsUser': "Run as user"
+        'processConfig.config.instances': "Instances"
+        'processConfig.config.autostart': "Autostart"
+        'processConfig.config.startupPriority': "Startup priority"
+        'processConfig.config.stopTimeout': "Stop timeout"
+        'processConfig.config.milliseconds': "{{value}} ms"
+        'processConfig.config.stopSignal': "Stop signal"
+        'processConfig.config.killSignal': "Kill signal"
+        'processConfig.config.restartPolicy': "Restart policy"
+        'processConfig.config.healthCheck': "Health check"
+        'processConfig.config.logPolicy': "Log policy"
+        'processConfig.config.resources': "Resource limits"
+        'processConfig.config.fullYaml': "View full YAML"
+        'processConfig.config.sections.identity': "Identity"
+        'processConfig.config.sections.execution': "Execution"
+        'processConfig.config.sections.runtime': "Runtime"
+        'processConfig.config.sections.policies': "Policies and limits"
+        'processConfig.config.sections.environment': "Environment variables"
+        'processConfig.config.sections.dependencies': "Dependencies"
+        'processConfig.history.title': "History"
+        'processConfig.history.loading': "Loading history…"
+        'processConfig.history.noRevisions': "No revisions"
+        'processConfig.history.table.select': "Select"
+        'processConfig.history.table.revision': "Revision"
+        'processConfig.history.table.operator': "Operator"
+        'processConfig.history.table.time': "Time"
+        'processConfig.history.table.comment': "Comment"
+        'processConfig.history.table.rollback': "Rollback"
+        'processConfig.history.diff.title': "Diff"
+        'processConfig.history.diff.loading': "Loading diff…"
+        'processConfig.history.diff.empty': "(empty)"
+        'processConfig.history.rollbackConfirm': "Rollback to revision {revision}? This writes a new revision."
+      }
+      processDetail: {
+        'processDetail.back': "← Processes"
+        'processDetail.loading': "Loading…"
+        'processDetail.ownerNodeRequired': "Owner node is required."
+        'processDetail.logPathPending': "Log path will apply after restart"
+        'processDetail.actions.start': "Start"
+        'processDetail.actions.stop': "Stop"
+        'processDetail.actions.restart': "Restart"
+        'processDetail.actions.forceStop': "Force Stop"
+        'processDetail.actions.delete': "Delete"
+        'processDetail.tabs.overview': "Overview"
+        'processDetail.tabs.config': "Config"
+        'processDetail.tabs.logs': "Logs"
+        'processDetail.process.title': "Process"
+        'processDetail.process.name': "Name"
+        'processDetail.process.processId': "Process ID"
+        'processDetail.process.group': "Process group"
+        'processDetail.process.owner': "Owner"
+        'processDetail.process.instances': "Instances"
+        'processDetail.process.desired': "Desired"
+        'processDetail.process.observed': "Observed"
+        'processDetail.process.health': "Health"
+        'processDetail.process.pid': "PID"
+        'processDetail.process.uptime': "Uptime"
+        'processDetail.process.restartCount': "Restart Count"
+        'processDetail.process.exitCode': "Exit Code"
+        'processDetail.process.lastError': "Last Error"
+        'processDetail.process.activeRevision': "Active Revision"
+        'processDetail.process.latestRevision': "Latest Revision"
+        'processDetail.process.cpu': "CPU"
+        'processDetail.process.memory': "Memory"
+        'processDetail.instances.title': "Instances"
+        'processDetail.instances.table.instance': "Instance"
+        'processDetail.instances.table.desired': "Desired"
+        'processDetail.instances.table.observed': "Observed"
+        'processDetail.instances.table.health': "Health"
+        'processDetail.instances.table.pid': "PID"
+        'processDetail.instances.table.uptime': "Uptime"
+        'processDetail.instances.table.restarts': "Restarts"
+        'processDetail.instances.table.exit': "Exit"
+        'processDetail.instances.table.lastError': "Last Error"
+        'processDetail.instances.table.revision': "Revision"
+        'processDetail.instances.table.cpu': "CPU"
+        'processDetail.instances.table.memory': "Memory"
+        'processDetail.restartRequired': "Configuration changed. Restart required."
+      }
+      processLogs: {
+        'logs.title': "Logs"
+        'logs.stream': "Stream"
+        'logs.instance': "Instance"
+        'logs.allInstances': "All instances"
+        'logs.stdout': "stdout"
+        'logs.stderr': "stderr"
+        'processLogs.title': "Logs"
+        'processLogs.stream': "Stream"
+        'processLogs.instance': "Instance"
+        'processLogs.allInstances': "All instances"
+        'processLogs.stdout': "stdout"
+        'processLogs.stderr': "stderr"
+        'processLogs.tail': "Tail 100"
+        'processLogs.streamButton': "Stream"
+        'processLogs.stop': "Stop"
+        'processLogs.download': "Download"
+        'processLogs.stderrMerged': "stderr is merged into stdout"
+        'processLogs.stderrMergePending': "stderr will merge into stdout after restart"
+      }
+      processes: {
+        'processes.title': "Processes"
+        'processes.subtitle': "{{count}} total"
+        'processes.showing': "Showing {{shown}} of {{total}}"
+        'processes.eyebrow': "Cluster processes"
+        'processes.loading': "Loading…"
+        'processes.noProcesses': "No processes"
+        'processes.emptyHint': "No processes match the current filters."
+        'processes.emptyNone': "No processes have been reported by this cluster yet."
+        'processes.emptyClear': "Clear filters"
+        'processes.search': "Search"
+        'processes.searchPlaceholder': "Search name, owner, or group"
+        'processes.filterGroup': "Group"
+        'processes.filterAllGroups': "All groups"
+        'processes.clearFilters': "Clear filters"
+        'processes.refresh': "Refresh"
+        'processes.lastUpdated': "Updated {{age}}"
+        'processes.updatedJustNow': "just now"
+        'processes.updatedSeconds': "{{count}}s ago"
+        'processes.updatedMinutes': "{{count}}m ago"
+        'processes.restartRequired': "Restart required"
+        'processes.selectAll': "Select all visible processes"
+        'processes.selectVisible': "Select visible"
+        'processes.selectRow': "Select {{name}}"
+        'processes.openRow': "Open {{name}}"
+        'processes.desiredMismatch': "Desired {{state}}"
+        'processes.sortAsc': "Sort {{column}} ascending"
+        'processes.sortDesc': "Sort {{column}} descending"
+        'processes.stats.total': "Total"
+        'processes.stats.running': "Running"
+        'processes.stats.stopped': "Stopped"
+        'processes.stats.unhealthy': "Unhealthy"
+        'processes.stats.stale': "Stale"
+        'processes.table.name': "Name"
+        'processes.table.owner': "Owner"
+        'processes.table.desired': "Desired"
+        'processes.table.observed': "Status"
+        'processes.table.health': "Health"
+        'processes.table.revisions': "Rev"
+        'processes.table.freshness': "Freshness"
+        'processes.table.actions': "Actions"
+        'processes.actions.start': "Start"
+        'processes.actions.stop': "Stop"
+        'processes.actions.restart': "Restart"
+        'processes.actions.forceStop': "Force stop"
+        'processes.actions.delete': "Delete"
+        'processes.actions.busy': "An action is already running"
+        'processes.actions.disabledNoOwner': "This process has no owner node"
+        'processes.actions.disabledNoPermission': "You do not have permission for this action"
+        'processes.actions.disabledRemoteDelete': "This node does not allow remote process deletion"
+        'processes.actions.disabledNotStopped': "Stop the process before deleting it"
+        'processes.create.action': "New process"
+        'processes.create.actionOnNode': "Create process on this node"
+        'processes.create.title': "Create process"
+        'processes.create.hint': "Select one or more owner nodes, then submit the spec. Each selected node gets its own process."
+        'processes.create.back': "Processes"
+        'processes.create.spec': "Process spec"
+        'processes.create.submit': "Create"
+        'processes.create.submitBusy': "Creating…"
+        'processes.create.owners': "Owner nodes"
+        'processes.create.ownersHint': "Nodes that disable remote create stay visible but cannot be selected."
+        'processes.create.ownersSelected': "{{count}} selected"
+        'processes.create.ownersLoading': "Loading nodes…"
+        'processes.create.ownersError': "Could not load nodes: {{detail}}"
+        'processes.create.ownerDisabled': "This node does not allow remote process creation"
+        'processes.create.ownerUnknown': "Node flags are stale or unknown"
+        'processes.create.ownerNodeId': "Node ID"
+        'processes.create.ownerProcesses': "{{count}} processes"
+        'processes.create.needOwner': "Select at least one owner node."
+        'processes.create.noNodes': "No nodes available."
+        'processes.create.noPermission': "You do not have permission to create processes."
+        'processes.create.commentHint': "Optional note stored with this create operation."
+        'processes.create.yamlHint': "Syntax errors block switching back to Form. Incomplete specs can still be edited as a form."
+        'processes.create.errorTitle': "Could not create the process"
+        'processes.create.createdOne': "Created {{name}}"
+        'processes.create.partial': "Created {{success}} of {{total}}: {{detail}}"
+        'processes.bulk.selected': "{{count}} selected"
+        'processes.bulk.clear': "Clear selection"
+        'processes.bulk.start': "Start"
+        'processes.bulk.stop': "Stop"
+        'processes.bulk.restart': "Restart"
+        'processes.bulk.forceStop': "Force stop"
+        'processes.confirm.stopTitle': "Stop process?"
+        'processes.confirm.stopMessage': "Stop “{{name}}”? The process will be asked to exit using its stop policy."
+        'processes.confirm.bulkStopTitle': "Stop selected processes?"
+        'processes.confirm.bulkStopMessage': "Stop {{count}} selected processes? Each process will be asked to exit using its stop policy."
+        'processes.confirm.forceStopTitle': "Force stop process?"
+        'processes.confirm.forceStopMessage': "Force stop “{{name}}”? This sends a kill signal immediately and may interrupt in-flight work."
+        'processes.confirm.bulkForceStopTitle': "Force stop selected processes?"
+        'processes.confirm.bulkForceStopMessage': "Force stop {{count}} selected processes? Each target receives a kill signal immediately."
+        'processes.confirm.confirmStop': "Stop"
+        'processes.confirm.confirmForceStop': "Force stop"
+        'processes.confirm.deleteTitle': "Delete process?"
+        'processes.confirm.deleteMessage': "Delete “{{name}}”? This removes the process spec from the owner node."
+        'processes.confirm.confirmDelete': "Delete"
+        'processes.toast.startOne': "Started {{name}}"
+        'processes.toast.stopOne': "Stopped {{name}}"
+        'processes.toast.restartOne': "Restarted {{name}}"
+        'processes.toast.forceStopOne': "Force-stopped {{name}}"
+        'processes.toast.deleteOne': "Deleted {{name}}"
+        'processes.toast.startMany': "Started {{count}} processes"
+        'processes.toast.stopMany': "Stopped {{count}} processes"
+        'processes.toast.restartMany': "Restarted {{count}} processes"
+        'processes.toast.forceStopMany': "Force-stopped {{count}} processes"
+        'processes.toast.partial': "{{success}} of {{total}} succeeded. {{detail}}"
+        'processes.toast.failed': "Action failed: {{detail}}"
+        'processes.toast.missingOwner': "{{name}} has no owner node"
+        'processes.toast.noPermission': "You do not have permission for this action"
+      }
+      profile: {
+        'profile.title': "Personal profile"
+        'profile.subtitle': "Manage your account and sign-in security."
+        'profile.identity': "Account"
+        'profile.identityDescription': "Your signed-in ProcMesh identity."
+        'profile.username': "Username"
+        'profile.userId': "User ID"
+        'profile.passwordTitle': "Change password"
+        'profile.passwordDescription': "Confirm your current password before choosing a new one."
+        'profile.currentPassword': "Current password"
+        'profile.newPassword': "New password"
+        'profile.confirmPassword': "Confirm new password"
+        'profile.passwordHint': "Use at least 10 characters."
+        'profile.currentPasswordRequired': "Enter your current password."
+        'profile.passwordTooShort': "Password must be at least 10 characters."
+        'profile.passwordSame': "New password must be different from the current password."
+        'profile.passwordMismatch': "Passwords do not match."
+        'profile.passwordChanged': "Password updated."
+      }
+      replica: {
+        'replica.overview': "Overview"
+        'replica.config': "Replica config"
+        'replica.runs': "Runs and recovery"
+        'replica.recovery': "Recoverable snapshots"
+        'replica.routeCount': "Routes"
+        'replica.healthyCount': "Healthy"
+        'replica.lagCount': "Lag"
+        'replica.failedCount': "Failed"
+        'replica.lastSuccess': "Last successful replication"
+        'replica.recoverableCount': "Recoverable snapshots"
+        'replica.generate': "Generate cluster replica config"
+        'replica.preview': "Preview replica config"
+        'replica.apply': "Apply draft"
+        'replica.replaceCurrent': "Replace current configuration"
+        'replica.replaceHint': "Existing routes will not be overwritten unless you choose replace."
+        'replica.topologyChanged': "The cluster topology changed while you were editing. The preview was refreshed; review it and confirm replacement again."
+        'replica.generationRules': "Generation rules"
+        'replica.routeTable': "Route table"
+        'replica.warnings': "Failure-domain warnings"
+        'replica.costEstimate': "Cost estimate"
+        'replica.inboundLoad': "Inbound load"
+        'replica.n1Warning': "Single-node cluster: no replica target is available."
+        'replica.offlineWarning': "Admitted node {{id}} is offline and remains in topology."
+        'replica.policyRevision': "Policy revision"
+        'replica.routeTopologyStale': "Saved replica routes are out of date. Generate and review a replacement configuration."
+        'replica.routeTopologyUnknown': "These saved routes predate topology tracking. Generate and review the configuration to establish a current baseline."
+        'replica.missingSources': "Uncovered source nodes: {{nodes}}."
+        'replica.extraSources': "Sources no longer selected: {{nodes}}."
+        'replica.invalidRouteNodes': "Routes reference nodes that are no longer admitted: {{nodes}}."
+        'replica.replicaFactor': "Replica factor"
+        'replica.trigger': "Trigger"
+        'replica.schedule': "Schedule"
+        'replica.scheduleCron': "Cron"
+        'replica.timezone': "Timezone"
+        'replica.timezoneHint': "Cron and day-based retention use this timezone. New policies default to this browser."
+        'replica.timezoneSuggested': "Suggested"
+        'replica.timezoneAll': "All timezones"
+        'replica.timezoneBrowser': "This browser · {{zone}}"
+        'replica.nextRun': "Next run"
+        'replica.manualOnly': "Manual only"
+        'replica.scheduleDisabled': "Schedule disabled"
+        'replica.nextRunHint': "Applying the policy does not back up immediately. The next cron fire will. Use Start run to back up now."
+        'replica.retention': "Retention"
+        'replica.retentionSummary': "keep last {{last}}, {{days}} days"
+        'replica.concurrency': "Concurrency"
+        'replica.topologyConstraints': "Topology constraints"
+        'replica.source': "Source"
+        'replica.to': "to"
+        'replica.editSource': "Source node"
+        'replica.editTarget': "Target node {{index}}"
+        'replica.targets': "Targets"
+        'replica.health': "Health"
+        'replica.lag': "Lag"
+        'replica.freshness': "Freshness"
+        'replica.backupTime': "Backup time"
+        'replica.retryFailed': "Retry failed routes"
+        'replica.verify': "Verify checksum"
+        'replica.restoreOwner': "Restore on Owner"
+        'replica.restore': "Restore"
+        'replica.restoreConfirm': "Restore recoverable snapshot"
+        'replica.restoreWarning': "The selected snapshot will replace process specs on the Owner using CAS."
+        'replica.snapshot': "Snapshot"
+        'replica.owner': "Owner"
+        'replica.storageNodes': "Stored on"
+        'replica.storageNode': "Restore source"
+        'replica.automaticStorage': "Automatic"
+        'replica.ownerCopy': "Owner copy"
+        'replica.peerCopy': "Peer copy"
+        'replica.process': "Process"
+        'replica.snapshotRevision': "Snapshot revision"
+        'replica.expectedRevision': "Expected revision"
+        'replica.currentMissing': "Not currently present"
+        'replica.prepareRestoreFailed': "Cannot prepare restore: {{detail}}"
+        'replica.ownerUnavailable': "Owner is unavailable. Restore cannot run until the Owner is reachable."
+        'replica.confirmRestore': "Confirm restore"
+        'replica.restoreSuccess': "Restore completed"
+        'replica.restoreConflict': "Restore conflict: {{detail}}"
+        'replica.restoreFailed': "Restore failed: {{detail}}"
+        'replica.restoredFrom': "Restored from {{node}}"
+        'replica.snapshotId': "Snapshot ID"
+        'replica.checksum': "Checksum"
+        'replica.noRoutes': "No replica routes"
+        'replica.noRuns': "No replication runs"
+        'replica.noSnapshots': "No recoverable snapshots"
+        'replica.policiesUnreachable': "Replica policies are unreachable. This is not an empty catalog."
+        'replica.runsUnreachable': "Replication runs are unreachable. This is not an empty catalog."
+        'replica.snapshotsUnreachable': "Recoverable snapshots are unreachable. This is not an empty catalog."
+        'replica.topologyUnreachable': "Replica topology is unreachable. This is not an empty catalog."
+        'replica.staleBanner': "Some replica sources are unreachable. This is not an empty catalog."
+        'replica.partialWarning': "This run is PARTIAL: some routes succeeded and others did not. This is not a successful replication."
+        'replica.loading': "Loading…"
+        'replica.startRun': "Capture and replicate now"
+        'replica.primaryRunId': "Primary backup run ID"
+        'replica.runId': "Run ID"
+        'replica.runDetail': "Run detail"
+        'replica.status': "Status"
+        'replica.bytes': "Bytes"
+        'replica.errorSummary': "Error"
+        'replica.applied': "Applied policy revision {{revision}}"
+        'replica.cancel': "Cancel"
+        'replica.node': "Node"
+        'replica.alive': "Alive"
+        'replica.admitted': "Admitted"
+        'replica.host': "Host"
+        'replica.rack': "Rack"
+        'replica.zone': "Zone"
+        'replica.none': "None"
+        'replica.restoreHint': "Restore always runs on the source Owner. If its local copy is missing, the Owner verifies and fetches a Peer copy before applying CAS."
+        'replica.verifyValid': "Replica checksum matches"
+        'replica.verifyInvalid': "Replica checksum mismatch"
+        'replica.sourceSelector': "Source selector"
+        'replica.noTopologyLabels': "Nodes have no topology labels; anti-affinity is limited."
+        'replica.insufficientCandidates': "Not enough admitted nodes to satisfy the replica factor."
+      }
+      roles: {
+        'roles.title': "Roles"
+        'roles.loading': "Loading…"
+        'roles.stats.roles': "Roles"
+        'roles.stats.bindings': "Bindings"
+        'roles.actions.createRole': "Create role"
+        'roles.actions.grantRole': "Grant to user"
+        'roles.table.name': "Name"
+        'roles.table.type': "Type"
+        'roles.table.permissions': "Permissions"
+        'roles.table.bindings': "Bindings"
+        'roles.table.actions': "Actions"
+        'roles.type.builtin': "Built-in"
+        'roles.type.custom': "Custom"
+        'roles.permissionsDialog.title': "Permissions for {{name}}"
+        'roles.permissionsDialog.count': "Permissions: {{count}}"
+        'roles.permissionsDialog.viewRole': "View permissions for {{name}}"
+        'roles.permissionsDialog.empty': "No permissions assigned"
+        'roles.empty.title': "No roles yet"
+        'roles.empty.hint': "Create a role to bundle permissions, then grant it to a user."
+        'roles.error.title': "Could not load roles"
+        'roles.error.retry': "Retry"
+        'roles.bindings.title': "Bindings"
+        'roles.bindings.table.userName': "User name"
+        'roles.bindings.table.role': "Role"
+        'roles.bindings.table.scope': "Scope"
+        'roles.bindings.table.scopeId': "Scope ID"
+        'roles.bindings.table.actions': "Actions"
+        'roles.bindings.empty.title': "No bindings yet"
+        'roles.bindings.empty.hint': "Grant a role to a user to see it here."
+        'roles.createRole.title': "Create role"
+        'roles.createRole.name': "Name"
+        'roles.createRole.permissions': "Permissions"
+        'roles.createRole.search': "Search permissions"
+        'roles.createRole.searchPlaceholder': "Filter by permission name"
+        'roles.createRole.selectAll': "Select all"
+        'roles.createRole.clearSelection': "Clear selection"
+        'roles.createRole.selectedCount': "{{count}} permissions selected"
+        'roles.createRole.noPermissionMatch': "No matching permissions"
+        'roles.createRole.groups.cluster': "Cluster"
+        'roles.createRole.groups.node': "Node"
+        'roles.createRole.groups.process': "Process"
+        'roles.createRole.groups.user': "User"
+        'roles.createRole.groups.role': "Role"
+        'roles.createRole.groups.audit': "Audit"
+        'roles.createRole.groups.command': "Command"
+        'roles.createRole.groups.batch': "Batch"
+        'roles.createRole.groups.alert': "Alert"
+        'roles.createRole.groups.backup': "Backup"
+        'roles.createRole.groups.replication': "Replication"
+        'roles.createRole.create': "Create"
+        'roles.createRole.success': "Role created"
+        'roles.updateRole.title': "Edit role"
+        'roles.updateRole.save': "Save changes"
+        'roles.updateRole.success': "Role updated"
+        'roles.deleteRole.title': "Delete role?"
+        'roles.deleteRole.message': "Delete role “{{name}}”? This action cannot be undone."
+        'roles.deleteRole.confirm': "Delete role"
+        'roles.deleteRole.success': "Role deleted"
+        'roles.revoke.action': "Unbind"
+        'roles.revoke.title': "Remove binding?"
+        'roles.revoke.message': "Remove {{role}} from user {{userId}}?"
+        'roles.revoke.confirm': "Remove binding"
+        'roles.revoke.success': "Binding removed"
+        'roles.builtinActionUnavailable': "Built-in roles and their bindings cannot be changed"
+        'roles.grant.title': "Grant role to user"
+        'roles.grant.userId': "User ID"
+        'roles.grant.searchUsers': "Select user"
+        'roles.grant.searchPlaceholder': "Search username, display name, email, or user ID"
+        'roles.grant.selectUser': "Select a user to grant"
+        'roles.grant.selectedUser': "Selected user"
+        'roles.grant.clearSelection': "Clear selected user"
+        'roles.grant.userMeta': "{{username}} · {{userId}}"
+        'roles.grant.noUsers': "No matching users"
+        'roles.grant.role': "Role"
+        'roles.grant.selectRole': "Select role"
+        'roles.grant.scope': "Scope"
+        'roles.grant.scopeId': "Scope ID"
+        'roles.grant.scopeIdPlaceholder.required': "required"
+        'roles.grant.scopeIdPlaceholder.optional': "optional"
+        'roles.grant.grant': "Grant role"
+        'roles.grant.success': "Role granted"
+        'role.scopeCluster': "Entire cluster"
+        'role.scopeAgent': "Specific agent"
+        'role.scopeAgentGroup': "Agent group"
+        'role.scopeProcessGroup': "Process group"
+      }
+      updates: {
+        'updates.title': "Updates"
+        'updates.eyebrow': "Agent updates"
+        'updates.subtitle': "{{count}} nodes"
+        'updates.latest': "Latest pin: {{tag}}"
+        'updates.latestUnknown': "Latest pin unavailable"
+        'updates.githubRelease': "View {{tag}} on GitHub"
+        'updates.loading': "Loading node update status…"
+        'updates.empty': "No nodes"
+        'updates.emptyHint': "Join agents to this cluster to see update eligibility."
+        'updates.loadFailed': "Could not load update status"
+        'updates.retry': "Retry"
+        'updates.refresh': "Refresh"
+        'updates.platformUnknown': "Unknown platform"
+        'updates.table.hostname': "Hostname"
+        'updates.table.platform': "OS / Arch"
+        'updates.table.version': "Version"
+        'updates.table.freshness': "Freshness"
+        'updates.table.updated': "Updated"
+        'updates.table.status': "Status"
+        'updates.table.actions': "Actions"
+        'updates.apply': "Update"
+        'updates.confirmTitle': "Update this node?"
+        'updates.confirmHostname': "Hostname"
+        'updates.confirmPin': "Version pin"
+        'updates.confirmNoRestart': "This update will not restart business processes."
+        'updates.confirmSelfWarning': "You are updating the entry node that serves this Web UI. The browser session will drop while the Agent restarts."
+        'updates.confirm': "Update"
+        'updates.applyFailed': "Could not apply the update"
+        'updates.overlayTitle': "Updating this Agent"
+        'updates.overlayBody': "Waiting for this Agent to come back at {{tag}}. Stay on this page; the Web session may drop."
+        'updates.overlayTimeout': "Timed out waiting for this Agent to reach {{tag}}."
+        'updates.overlayRefresh': "Refresh now"
+        'updates.updatedJustNow': "just now"
+        'updates.updatedSeconds': "{{count}}s ago"
+        'updates.updatedMinutes': "{{count}}m ago"
+        'updates.updatedUnknown': "unknown"
+        'updates.status.eligible': "Eligible"
+        'updates.status.badgeLabel': "Update status: {{status}}"
+        'updates.skip.STALE': "Stale — not probed"
+        'updates.skip.UNKNOWN': "Unknown freshness — not probed"
+        'updates.skip.FAILED': "Node failed — skipped"
+        'updates.skip.SUSPECT': "Node suspect — skipped"
+        'updates.skip.UNSUPPORTED': "Agent does not support in-app update"
+        'updates.skip.MACOS': "macOS is not supported"
+        'updates.skip.DISABLED': "Updates disabled on this node"
+        'updates.skip.BUSY': "Update already in progress"
+        'updates.skip.CURRENT': "Already at latest"
+        'updates.skip.UNAVAILABLE': "Peer unreachable"
+        'updates.skip.TIMEOUT': "Probe timed out"
+        'updates.skip.CHECK_FAILED': "Latest version check failed"
+        'updates.skip.unknown': "Not eligible"
+        'updates.clusterUpdate': "Update cluster"
+        'updates.clusterUpdateDisabledNoEligible': "No eligible nodes to update."
+        'updates.clusterUpdateDisabledNoPin': "Latest pin is unavailable."
+        'updates.clusterConfirmTitle': "Update the cluster?"
+        'updates.clusterConfirmPin': "Pinned release: {{repository}} {{tag}}"
+        'updates.clusterConfirmWillUpdate': "Nodes that will update"
+        'updates.clusterConfirmSkipped': "Nodes that will be skipped"
+        'updates.clusterConfirmSkipItem': "{{hostname}}: {{reason}}"
+        'updates.clusterConfirmRaftWarning': "Fewer than 3 Raft voters. Control-plane writes may be unavailable while voters restart."
+        'updates.clusterCreateFailed': "Could not start the cluster update"
+        'updates.jobs.title': "Update jobs"
+        'updates.jobs.localOnly': "Only jobs created on this entry agent are listed."
+        'updates.jobs.empty': "No update jobs"
+        'updates.jobs.emptyHint': "Start a cluster update to roll out a pinned Agent release."
+        'updates.jobs.loading': "Loading update jobs…"
+        'updates.jobs.loadFailed': "Could not load update jobs"
+        'updates.jobs.status': "Status"
+        'updates.jobs.pin': "Pin"
+        'updates.jobs.counts': "Counts"
+        'updates.jobs.created': "Created"
+        'updates.jobs.expand': "Show targets"
+        'updates.jobs.collapse': "Hide targets"
+        'updates.jobs.cancelRemaining': "Cancel remaining"
+        'updates.jobs.retry': "Retry job"
+        'updates.jobs.cancelFailed': "Could not cancel remaining targets"
+        'updates.jobs.retryFailed': "Could not retry the update job"
+        'updates.jobs.targets': "Targets"
+        'updates.jobs.hostname': "Hostname"
+        'updates.jobs.skipReason': "Skip reason"
+        'updates.jobs.error': "Error"
+        'updates.jobs.countsSummary': "{{success}} succeeded, {{failed}} failed, {{timeout}} timed out, {{conflict}} conflicted, {{skipped}} skipped, {{cancelled}} cancelled"
+        'updates.jobs.statusLabel': "Job status: {{status}}"
+        'updates.jobs.targetStatusLabel': "Target status: {{status}}"
+        'updates.jobs.job.PENDING': "Pending"
+        'updates.jobs.job.RUNNING': "Running"
+        'updates.jobs.job.COMPLETED': "Completed"
+        'updates.jobs.job.PARTIAL': "Partial"
+        'updates.jobs.job.FAILED': "Failed"
+        'updates.jobs.target.PENDING': "Pending"
+        'updates.jobs.target.RUNNING': "Running"
+        'updates.jobs.target.SUCCESS': "Succeeded"
+        'updates.jobs.target.FAILED': "Failed"
+        'updates.jobs.target.TIMEOUT': "Timed out"
+        'updates.jobs.target.CONFLICT': "Conflict"
+        'updates.jobs.target.SKIPPED': "Skipped"
+        'updates.jobs.target.CANCELLED': "Cancelled"
+      }
+      users: {
+        'users.title': "Users"
+        'users.loading': "Loading…"
+        'users.noUsers': "No users"
+        'users.table.username': "Username"
+        'users.table.display': "Display"
+        'users.table.email': "Email"
+        'users.table.roles': "Roles"
+        'users.table.status': "Status"
+        'users.table.lastLogin': "Last login"
+        'users.table.actions': "Actions"
+        'users.disable': "Disable"
+        'users.enable': "Enable"
+        'users.disableCurrentUser': "You cannot disable your current account"
+        'users.disableLastSuperAdmin': "You cannot disable the last active super admin"
+        'users.disableConfirmTitle': "Disable user?"
+        'users.disableConfirmMessage': "Disable {{name}}? Their sessions and API tokens will stop working."
+        'users.disableConfirm': "Disable user"
+        'users.disableSuccess': "User disabled"
+        'users.enableSuccess': "User enabled. Previous sessions and API tokens remain revoked."
+        'users.roles.loading': "Loading roles…"
+        'users.roles.unavailable': "Role data unavailable"
+        'users.roles.loadError': "Could not load role data: {{error}}"
+        'users.createUser.title': "Create user"
+        'users.createUser.username': "Username"
+        'users.createUser.password': "Password"
+        'users.createUser.passwordHint': "At least 10 characters"
+        'users.createUser.display': "Display"
+        'users.createUser.email': "Email"
+        'users.createUser.create': "Create user"
+        'users.createUser.success': "User created"
+        'users.bindRole.action': "Bind role"
+        'users.bindRole.title': "Bind role to user"
+        'users.bindRole.user': "Selected user"
+        'users.bindRole.submit': "Bind role"
+        'users.bindRole.success': "Role bound"
       }
     }
   }

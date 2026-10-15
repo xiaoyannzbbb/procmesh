@@ -1,13 +1,15 @@
 <template>
-  <div class="language-switcher" :class="[{ collapsed }, `variant-${variant}`]">
+  <div class="language-switcher" :class="[{ collapsed }, `variant-${variant}`]" :aria-busy="languageState.pending">
     <button
       v-for="lang in languages"
       :key="lang.code"
+      type="button"
       :class="{ active: currentLanguage === lang.code }"
-      @click="setLanguage(lang.code)"
+      @click="setLanguage(normalizeLanguage(lang.code))"
       :data-testid="`lang-${lang.code}`"
       :title="lang.name"
       :aria-label="lang.name"
+      :aria-pressed="currentLanguage === lang.code"
     >
       <span class="lang-code">{{ lang.code.toUpperCase() }}</span>
       <span class="lang-name">{{ lang.name }}</span>
@@ -18,6 +20,7 @@
 
 <script setup lang="ts">
 import { useI18n } from '../lib/useI18n'
+import { languages, normalizeLanguage } from '../lib/language'
 import { Check } from 'lucide-vue-next'
 import { computed } from 'vue'
 
@@ -28,13 +31,9 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), { variant: 'segmented' })
 
-const { currentLanguage, setLanguage } = useI18n()
+const { currentLanguage, setLanguage, languageState } = useI18n()
 const isMenuVariant = computed(() => props.variant === 'menu')
 
-const languages = [
-  { code: 'en', name: 'English' },
-  { code: 'zh', name: '中文' }
-] as const
 </script>
 
 <style scoped>
@@ -98,7 +97,7 @@ const languages = [
   font-weight: 500;
   cursor: pointer;
   min-height: 44px;
-  transition: all 0.2s;
+  transition: background-color 0.2s, color 0.2s;
   white-space: nowrap;
 }
 

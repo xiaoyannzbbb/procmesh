@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useErrorHandler } from "../lib/useErrorHandler";
+
 import { useMutation, useQuery, useQueryClient } from "@tanstack/vue-query";
 import { Layers, LoaderCircle, Play, Plus, RotateCw, Square } from "lucide-vue-next";
 import { computed, ref } from "vue";
@@ -10,12 +12,12 @@ import { newOperationId } from "../lib/opid";
 import { useBatchClient } from "../lib/rpc/batch";
 import { session } from "../lib/session";
 import { useI18n } from "../lib/useI18n";
-import { formatRemoteError } from "./processView";
 
 type BatchType = "START" | "STOP" | "RESTART";
 type SelectorKind = "processIds" | "processGroup" | "agentGroupId";
 
 const { t } = useI18n();
+const { formatError } = useErrorHandler();
 const route = useRoute();
 const router = useRouter();
 
@@ -79,7 +81,7 @@ const errorText = computed(() => {
   if (!err) {
     return "";
   }
-  return formatRemoteError(err);
+  return formatError(err);
 });
 
 const listPending = computed(() => listQuery.isPending.value && !listQuery.data.value);
@@ -226,7 +228,7 @@ const createMut = useMutation({
     }
   },
   onError: (err: unknown) => {
-    const errorMsg = formatRemoteError(err);
+    const errorMsg = formatError(err);
     actionError.value = errorMsg;
     showToastNotification(errorMsg, "error");
   },
@@ -240,7 +242,7 @@ const retryMut = useMutation({
     }),
   onSuccess: () => queryClient.invalidateQueries({ queryKey: ["batches"] }),
   onError: (err: unknown) => {
-    actionError.value = formatRemoteError(err);
+    actionError.value = formatError(err);
   },
 });
 
@@ -252,7 +254,7 @@ const replayMut = useMutation({
     }),
   onSuccess: () => queryClient.invalidateQueries({ queryKey: ["batches"] }),
   onError: (err: unknown) => {
-    actionError.value = formatRemoteError(err);
+    actionError.value = formatError(err);
   },
 });
 
@@ -272,7 +274,7 @@ const exportMut = useMutation({
     URL.revokeObjectURL(url);
   },
   onError: (err: unknown) => {
-    actionError.value = formatRemoteError(err);
+    actionError.value = formatError(err);
   },
 });
 

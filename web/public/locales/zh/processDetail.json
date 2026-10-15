@@ -1,0 +1,58 @@
+{
+  "processDetail": {
+    "back": "← 进程",
+    "loading": "加载中…",
+    "ownerNodeRequired": "需要所有者节点。",
+    "logPathPending": "日志路径将在重启后生效",
+    "actions": {
+      "start": "启动",
+      "stop": "停止",
+      "restart": "重启",
+      "forceStop": "强制停止",
+      "delete": "删除"
+    },
+    "tabs": {
+      "overview": "概览",
+      "config": "配置",
+      "logs": "日志"
+    },
+    "process": {
+      "title": "进程",
+      "name": "名称",
+      "processId": "进程ID",
+      "group": "进程分组",
+      "owner": "所有者",
+      "instances": "实例",
+      "desired": "期望状态",
+      "observed": "观察状态",
+      "health": "健康状态",
+      "pid": "PID",
+      "uptime": "运行时间",
+      "restartCount": "重启次数",
+      "exitCode": "退出码",
+      "lastError": "最近错误",
+      "activeRevision": "活动版本",
+      "latestRevision": "最新版本",
+      "cpu": "CPU",
+      "memory": "内存"
+    },
+    "instances": {
+      "title": "实例",
+      "table": {
+        "instance": "实例",
+        "desired": "期望状态",
+        "observed": "观察状态",
+        "health": "健康状态",
+        "pid": "PID",
+        "uptime": "运行时间",
+        "restarts": "重启",
+        "exit": "退出",
+        "lastError": "最近错误",
+        "revision": "版本",
+        "cpu": "CPU",
+        "memory": "内存"
+      }
+    },
+    "restartRequired": "配置已更改，需要重启进程。"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "users": {
+    "title": "用户",
+    "loading": "加载中…",
+    "noUsers": "无用户",
+    "table": {
+      "username": "用户名",
+      "display": "显示名称",
+      "email": "邮箱",
+      "roles": "角色",
+      "status": "状态",
+      "lastLogin": "最后登录",
+      "actions": "操作"
+    },
+    "disable": "禁用",
+    "enable": "启用",
+    "disableCurrentUser": "不能禁用当前登录账户",
+    "disableLastSuperAdmin": "不能禁用最后一个有效的超级管理员",
+    "disableConfirmTitle": "禁用用户？",
+    "disableConfirmMessage": "确定禁用 {{name}} 吗？该用户的会话和 API Token 将停止工作。",
+    "disableConfirm": "禁用用户",
+    "disableSuccess": "用户已禁用",
+    "enableSuccess": "用户已启用，之前的会话和 API Token 仍保持失效。",
+    "roles": {
+      "loading": "正在加载角色…",
+      "unavailable": "角色数据不可用",
+      "loadError": "角色数据加载失败：{{error}}"
+    },
+    "createUser": {
+      "title": "创建用户",
+      "username": "用户名",
+      "password": "密码",
+      "passwordHint": "至少 10 个字符",
+      "display": "显示名称",
+      "email": "邮箱",
+      "create": "创建用户",
+      "success": "用户创建成功"
+    },
+    "bindRole": {
+      "action": "绑定角色",
+      "title": "给用户绑定角色",
+      "user": "当前用户",
+      "submit": "确认绑定",
+      "success": "角色绑定成功"
+    }
+  }
+}

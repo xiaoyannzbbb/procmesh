@@ -1,5 +1,36 @@
 # i18n Implementation Summary
 
+Current behavior (2026-10-14, PROC-1): login supports English / 简体中文 before
+authentication, with session-safe persistence and HTML language synchronization.
+English core fallback resources are bundled; Chinese core and business resources
+load through HTTP. Business copy is split across page namespaces; `features` is
+removed. Failed loads have visible fallback/retry behavior, and unavailable
+business bundles withhold the page instead of displaying raw keys.
+
+Error formatting checks missing interpolation parameters and uses localized
+parameter-free messages for the actual ConnectRPC codes. Generated literal types
+check keys and parameters during compilation. Current runtime and validation
+details are maintained in [I18N_GUIDE.md](../web/docs/I18N_GUIDE.md).
+
+Continuation verification found and fixed separate language controllers for the
+router's original i18next instance and the Vue plugin's proxy. They now share
+failure/loading state and current-page dependencies. Two regression tests first
+reproduced the missing retry UI and missing business-resource switch request.
+
+Final checks passed: 571 Web tests, lint, translation completeness (2 languages,
+18 namespaces), TypeScript/build and unchanged bundle budgets, plus 17 embedded
+Web Go tests. Existing-browser checks covered login language/error updates,
+refresh and navigation persistence, 375px login layout, core/business resource
+failure and retry, and current-page-only locale requests on a temporary Agent.
+The full Playwright suite remains unverified because its Chromium launch is
+blocked by the macOS sandbox; these browser checks do not replace that suite.
+
+The remainder is the historical 2026-08-16 implementation report. Its counts,
+performance figures, and inline-only resource claims describe that version,
+not the current HTTP loading architecture.
+
+## Historical report
+
 **Date Completed:** 2026-08-16  
 **Scope:** V1.0 Post-P5 Enhancement  
 **Languages:** English (default), Simplified Chinese

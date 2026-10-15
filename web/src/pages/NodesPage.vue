@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useErrorHandler } from "../lib/useErrorHandler";
+
 /* eslint-disable i18next/no-literal-string -- Template enums, data-* hooks, and comparison literals are not visible copy. */
 import { useQuery, useQueryClient } from "@tanstack/vue-query";
 import { Crown, LoaderCircle, RefreshCw, Search, Server, TriangleAlert, UserPlus, X } from "lucide-vue-next";
@@ -21,7 +23,6 @@ import {
   type RaftRole,
   type ResourceView,
 } from "./clusterView";
-import { formatRemoteError } from "./processView";
 
 type StatusFilter = "all" | "alive" | "suspect" | "failed" | "stale" | "left";
 type ResourceKey = "cpu" | "memory" | "disk";
@@ -30,7 +31,8 @@ const STATUS_FILTERS: StatusFilter[] = ["all", "alive", "suspect", "failed", "st
 const POLL_MS = 5000;
 const MAX_PROCESS_CHIPS = 4;
 
-const { t } = useI18n();
+const { t } = useI18n(["nodes"]);
+const { formatError } = useErrorHandler();
 const { translateObservedState } = useProcessState();
 const route = useRoute();
 const router = useRouter();
@@ -121,12 +123,12 @@ const errorText = computed(() => {
   if (!err) {
     return "";
   }
-  return formatRemoteError(err);
+  return formatError(err);
 });
 
 const drawerErrorText = computed(() => {
   const err = query.error.value;
-  return err ? formatRemoteError(err) : "";
+  return err ? formatError(err) : "";
 });
 
 const staleBanner = computed(() => stats.value.stale > 0);

@@ -25,7 +25,7 @@ describe('i18n type safety', () => {
     )
 
     for (const key of leafKeys(commonEn)) {
-      expect(typeContent).toContain(`'${key}': string`)
+      expect(typeContent).toContain(`'${key}': ${JSON.stringify(key.split('.').reduce<unknown>((value, part) => (value as Record<string, unknown>)[part], commonEn))}`)
     }
   })
 

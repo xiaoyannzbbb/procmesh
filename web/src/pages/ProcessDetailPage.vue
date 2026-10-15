@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useErrorHandler } from "../lib/useErrorHandler";
+
 import { useMutation, useQuery, useQueryClient } from "@tanstack/vue-query";
 import { computed, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -23,14 +25,15 @@ import { useI18n } from "../lib/useI18n";
 import { mapNode } from "./clusterView";
 import {
   flattenClusterProcesses,
-  formatRemoteError,
+
   mapProcessDetail,
   rowsFromProcessViews,
 } from "./processView";
 import ProcessConfigPanel from "./ProcessConfigPanel.vue";
 import ProcessLogsPanel from "./ProcessLogsPanel.vue";
 
-const { t } = useI18n();
+const { t, formatMetricText } = useI18n(["metrics", "processDetail", "processes"]);
+const { formatError } = useErrorHandler();
 
 const POLL_MS = 5000;
 const HISTORY_POLL_MS = 60_000;
@@ -155,13 +158,13 @@ const errorText = computed(() => {
     return actionError.value;
   }
   if (processQuery.error.value) {
-    return formatRemoteError(processQuery.error.value);
+    return formatError(processQuery.error.value);
   }
   if (!ownerNodeId.value && nodesQuery.isFetched.value && processesQuery.isFetched.value && !processQuery.data.value) {
     return t("processDetail.ownerNodeRequired");
   }
   if (nodesQuery.error.value && processesQuery.error.value && !processQuery.data.value) {
-    return formatRemoteError(nodesQuery.error.value);
+    return formatError(nodesQuery.error.value);
   }
   return "";
 });
@@ -170,7 +173,7 @@ const metricsNote = computed(() => {
   if (!metricsQuery.error.value) {
     return "";
   }
-  return formatRemoteError(metricsQuery.error.value);
+  return formatError(metricsQuery.error.value);
 });
 
 function mutationMeta() {
@@ -196,7 +199,7 @@ async function invalidateProcess(): Promise<void> {
 }
 
 function onActionError(err: unknown): void {
-  actionError.value = formatRemoteError(err);
+  actionError.value = formatError(err);
 }
 
 const startMut = useMutation({
@@ -287,7 +290,7 @@ async function run(mut: { mutateAsync: () => Promise<unknown> }): Promise<void> 
     <template v-else-if="detail">
       <p v-if="errorText" class="error" role="alert">{{ errorText }}</p>
       <div v-if="detail.showRestartBanner" class="banner restart" role="status">
-        {{ detail.restartBanner }}
+        {{ t('processDetail.restartRequired') }}
       </div>
       <div v-if="detail.logPathPending" class="banner" role="status">
         {{ t("processDetail.logPathPending") }}
@@ -423,14 +426,14 @@ async function run(mut: { mutateAsync: () => Promise<unknown> }): Promise<void> 
           <div>
             <dt>{{ t("processDetail.process.cpu") }}</dt>
             <dd>
-              {{ detail.cpu }}
+              {{ formatMetricText(detail.cpu) }}
               <span v-if="detail.cpuNote || metricsNote" class="muted note">{{ detail.cpuNote || metricsNote }}</span>
             </dd>
           </div>
           <div>
             <dt>{{ t("processDetail.process.memory") }}</dt>
             <dd>
-              {{ detail.memory }}
+              {{ formatMetricText(detail.memory) }}
               <span v-if="detail.memoryNote || metricsNote" class="muted note">{{ detail.memoryNote || metricsNote }}</span>
             </dd>
           </div>
@@ -478,11 +481,11 @@ async function run(mut: { mutateAsync: () => Promise<unknown> }): Promise<void> 
               <td class="error-text">{{ inst.lastError || "—" }}</td>
               <td>{{ inst.activeRevision }}</td>
               <td>
-                {{ inst.cpu }}
+                {{ formatMetricText(inst.cpu) }}
                 <span v-if="inst.cpuNote" class="muted note">{{ inst.cpuNote }}</span>
               </td>
               <td>
-                {{ inst.memory }}
+                {{ formatMetricText(inst.memory) }}
                 <span v-if="inst.memoryNote" class="muted note">{{ inst.memoryNote }}</span>
               </td>
             </tr>

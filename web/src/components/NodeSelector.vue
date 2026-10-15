@@ -5,7 +5,7 @@ import { useNodeClient } from "../lib/rpc/cluster";
 import { useI18n } from "../lib/useI18n";
 import { mapNode } from "../pages/clusterView";
 
-const { t } = useI18n();
+const { t } = useI18n(["groups", "nodes"]);
 
 const props = defineProps<{
   modelValue?: string;

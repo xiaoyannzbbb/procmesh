@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useErrorHandler } from "../lib/useErrorHandler";
+
 import { create, toJson } from "@bufbuild/protobuf";
 import { useQuery, useQueryClient } from "@tanstack/vue-query";
 import { computed, nextTick, ref, watch, type ComponentPublicInstance } from "vue";
@@ -24,9 +26,9 @@ import {
   type ProcessConfigFormState,
   type ProcessConfigIssue,
 } from "./processConfigForm";
-import { formatRemoteError } from "./processView";
 
-const { t } = useI18n();
+const { t } = useI18n(["processConfig"]);
+const { formatError } = useErrorHandler();
 
 const CONFLICT_BANNER = computed(() => t("processConfig.conflictBanner"));
 const SECTION_IDS = {
@@ -252,10 +254,10 @@ const errorText = computed(() => {
     return actionError.value;
   }
   if (configQuery.error.value) {
-    return formatRemoteError(configQuery.error.value);
+    return formatError(configQuery.error.value);
   }
   if (historyQuery.error.value) {
-    return formatRemoteError(historyQuery.error.value);
+    return formatError(historyQuery.error.value);
   }
   return "";
 });
@@ -515,7 +517,7 @@ async function onSave(): Promise<void> {
       conflictText.value = CONFLICT_BANNER.value;
       return;
     }
-    actionError.value = formatRemoteError(err);
+    actionError.value = formatError(err);
   } finally {
     if (ownsVisibleMutation(target)) {
       saving.value = false;
@@ -561,7 +563,7 @@ async function onRollback(toRevision: bigint | number): Promise<void> {
       conflictText.value = CONFLICT_BANNER.value;
       return;
     }
-    actionError.value = formatRemoteError(err);
+    actionError.value = formatError(err);
   } finally {
     if (ownsVisibleMutation(target)) {
       saving.value = false;
@@ -876,7 +878,7 @@ async function onRollback(toRevision: bigint | number): Promise<void> {
         <h3>{{ t("processConfig.history.diff.title") }} {{ selected.slice().sort((a, b) => Number(a) - Number(b)).join(" → ") }}</h3>
         <p v-if="diffPending" class="muted">{{ t("processConfig.history.diff.loading") }}</p>
         <p v-else-if="diffError" class="error" role="alert">
-          {{ formatRemoteError(diffError) }}
+          {{ formatError(diffError) }}
         </p>
         <pre v-else class="diff">{{ diffText || t("processConfig.history.diff.empty") }}</pre>
       </div>

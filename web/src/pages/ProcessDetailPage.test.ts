@@ -9,6 +9,8 @@ import I18NextVue from "i18next-vue";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createRouter, createMemoryHistory } from "vue-router";
 import ProcessDetailPage from "./ProcessDetailPage.vue";
+import zhDetail from '../../public/locales/zh/processDetail.json';
+import zhCommon from '../../public/locales/zh/common.json';
 
 const GOSSIP_CPU = 73;
 
@@ -179,6 +181,20 @@ afterEach(() => {
   while (mounted.length) {
     mounted.pop()?.unmount();
   }
+});
+
+describe('ProcessDetailPage pending configuration i18n', () => {
+  it('explains a revision mismatch in Chinese while preserving the runtime revisions', async () => {
+    i18n.addResourceBundle('zh', 'processDetail', zhDetail);
+    i18n.addResourceBundle('zh', 'common', zhCommon);
+    await i18n.changeLanguage('zh');
+    const process = sampleProcess();
+    process.spec.latestRevision = 2;
+    const wrapper = await mountProcessDetailPage(process);
+    expect(wrapper.text()).toContain('配置已更改，需要重启进程。');
+    expect(process.spec.latestRevision).toBe(2);
+    expect(process.instances[0].activeRevision).toBe(1);
+  });
 });
 
 describe("ProcessDetailPage i18n", () => {

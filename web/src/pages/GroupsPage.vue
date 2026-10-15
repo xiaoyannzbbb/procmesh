@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useErrorHandler } from "../lib/useErrorHandler";
+
 import { useMutation, useQuery, useQueryClient } from "@tanstack/vue-query";
 import { computed, ref } from "vue";
 import { Info, Plus } from "lucide-vue-next";
@@ -10,9 +12,9 @@ import { newOperationId } from "../lib/opid";
 import { useGroupClient } from "../lib/rpc/access";
 import { session } from "../lib/session";
 import { useI18n } from "../lib/useI18n";
-import { formatRemoteError } from "./processView";
 
-const { t } = useI18n();
+const { t } = useI18n(["groups"]);
+const { formatError } = useErrorHandler();
 
 const POLL_MS = 5000;
 const client = useGroupClient();
@@ -54,7 +56,7 @@ const errorText = computed(() => {
   if (!err) {
     return "";
   }
-  return formatRemoteError(err);
+  return formatError(err);
 });
 
 const createReady = computed(() => name.value.trim().length > 0);
@@ -87,7 +89,7 @@ const createMut = useMutation({
     showToastNotification(t("group.createSuccess", { name: name.value }), "success");
   },
   onError: (err: unknown) => {
-    const errorMsg = formatRemoteError(err);
+    const errorMsg = formatError(err);
     showToastNotification(errorMsg, "error");
     actionError.value = errorMsg;
   },
@@ -104,7 +106,7 @@ const deleteMut = useMutation({
     showToastNotification(t("group.deleteSuccess"), "success");
   },
   onError: (err: unknown) => {
-    showToastNotification(formatRemoteError(err), "error");
+    showToastNotification(formatError(err), "error");
   },
 });
 
@@ -121,7 +123,7 @@ const addMemberMut = useMutation({
     showToastNotification(t("group.addMemberSuccess"), "success");
   },
   onError: (err: unknown) => {
-    showToastNotification(formatRemoteError(err), "error");
+    showToastNotification(formatError(err), "error");
   },
 });
 
@@ -137,7 +139,7 @@ const removeMemberMut = useMutation({
     showToastNotification(t("group.removeMemberSuccess"), "success");
   },
   onError: (err: unknown) => {
-    showToastNotification(formatRemoteError(err), "error");
+    showToastNotification(formatError(err), "error");
   },
 });
 
@@ -273,7 +275,7 @@ async function onRemoveMember(groupId: string, nodeId: string): Promise<void> {
                       type="button"
                       class="member-remove"
                       :disabled="acting"
-                      :aria-label="`Remove ${nodeId}`"
+                      :aria-label="t('group.removeMemberLabel', { nodeId })"
                       @click="onRemoveMember(group.groupId, nodeId)"
                     >
                       ×

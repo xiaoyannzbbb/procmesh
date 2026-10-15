@@ -7,6 +7,9 @@ import I18NextVue from "i18next-vue";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { defineComponent, h } from "vue";
 import NodeDetailPage from "./NodeDetailPage.vue";
+import zhNodes from '../../public/locales/zh/nodes.json';
+import zhCommon from '../../public/locales/zh/common.json';
+import { session } from '../lib/session';
 
 const Blank = defineComponent({ setup: () => () => h("div") });
 
@@ -154,12 +157,25 @@ async function mountNodeDetailPage(
 }
 
 afterEach(() => {
+  session.value = null;
+  vi.restoreAllMocks();
   while (mounted.length) {
     mounted.pop()?.unmount();
   }
 });
 
 describe("NodeDetailPage i18n", () => {
+  it('asks for node removal in Chinese and preserves the cancellation', async () => {
+    i18n.addResourceBundle('zh', 'nodes', zhNodes);
+    i18n.addResourceBundle('zh', 'common', zhCommon);
+    await i18n.changeLanguage('zh');
+    session.value = { userId: 'admin', username: 'admin', csrfToken: '', permissions: ['node.remove'] };
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    const wrapper = await mountNodeDetailPage(sampleNode());
+    await wrapper.get('button.btn-danger').trigger('click');
+    expect(confirm).toHaveBeenCalledWith('移除节点并吊销其证书？');
+    expect(wrapper.get('h1').text()).toBe('agent-a');
+  });
   it("should render in English", async () => {
     await i18n.changeLanguage("en");
     await i18n.addResourceBundle("en", "common", {

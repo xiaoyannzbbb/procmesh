@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useErrorHandler } from "../lib/useErrorHandler";
+
 import { useMutation, useQuery, useQueryClient } from "@tanstack/vue-query";
 import { computed, ref } from "vue";
 import { AlertCircle, Pencil, Plus, Search, ShieldCheck, Trash2, Unlink, UserPlus } from "lucide-vue-next";
@@ -12,9 +14,9 @@ import { newOperationId } from "../lib/opid";
 import { useRoleClient, useUserClient } from "../lib/rpc/access";
 import { session } from "../lib/session";
 import { useI18n } from "../lib/useI18n";
-import { formatRemoteError } from "./processView";
 
-const { t } = useI18n();
+const { t } = useI18n(["roles"]);
+const { formatError } = useErrorHandler();
 
 const POLL_MS = 5000;
 const SKELETON_ROWS = 5;
@@ -103,7 +105,7 @@ const bindings = computed(() => query.data.value?.bindings ?? []);
 const usersById = computed(() => new Map(
   (usersQuery.data.value?.users ?? []).map((user) => [user.userId, user]),
 ));
-const errorText = computed(() => query.error.value ? formatRemoteError(query.error.value) : "");
+const errorText = computed(() => query.error.value ? formatError(query.error.value) : "");
 const createReady = computed(() => roleName.value.trim().length > 0);
 const roleDrawerTitle = computed(() => editingRoleId.value
   ? t("roles.updateRole.title")
@@ -340,7 +342,7 @@ const createMut = useMutation({
     notify(t("roles.createRole.success"), "success");
   },
   onError: (error: unknown) => {
-    actionError.value = formatRemoteError(error);
+    actionError.value = formatError(error);
   },
 });
 
@@ -359,7 +361,7 @@ const updateMut = useMutation({
     notify(t("roles.updateRole.success"), "success");
   },
   onError: (error: unknown) => {
-    actionError.value = formatRemoteError(error);
+    actionError.value = formatError(error);
   },
 });
 
@@ -374,7 +376,7 @@ const deleteMut = useMutation({
     notify(t("roles.deleteRole.success"), "success");
   },
   onError: (error: unknown) => {
-    notify(formatRemoteError(error), "error");
+    notify(formatError(error), "error");
   },
 });
 
@@ -393,7 +395,7 @@ const grantMut = useMutation({
     notify(t("roles.grant.success"), "success");
   },
   onError: (error: unknown) => {
-    actionError.value = formatRemoteError(error);
+    actionError.value = formatError(error);
   },
 });
 
@@ -411,7 +413,7 @@ const revokeMut = useMutation({
     notify(t("roles.revoke.success"), "success");
   },
   onError: (error: unknown) => {
-    notify(formatRemoteError(error), "error");
+    notify(formatError(error), "error");
   },
 });
 

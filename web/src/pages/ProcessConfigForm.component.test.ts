@@ -5,9 +5,11 @@ import I18NextVue from "i18next-vue";
 import { nextTick } from "vue";
 import { beforeEach, describe, expect, it } from "vitest";
 import enCommon from "../../public/locales/en/common.json";
-import enFeatures from "../../public/locales/en/features.json";
+import enProcessConfig from "../../public/locales/en/processConfig.json";
+import enProcesses from "../../public/locales/en/processes.json";
 import zhCommon from "../../public/locales/zh/common.json";
-import zhFeatures from "../../public/locales/zh/features.json";
+import zhProcessConfig from "../../public/locales/zh/processConfig.json";
+import zhProcesses from "../../public/locales/zh/processes.json";
 import { ProcessSpecSchema } from "../gen/procmesh/v1/process_types_pb";
 import {
   processConfigFormToSpec,
@@ -184,16 +186,16 @@ describe("ProcessConfigForm translations", () => {
     const resourceI18n = i18next.createInstance();
     await resourceI18n.init({
       defaultNS: "common",
-      fallbackNS: ["features"],
+      fallbackNS: ["common"],
       fallbackLng: false,
       resources: {
-        en: { common: enCommon, features: enFeatures },
-        zh: { common: zhCommon, features: zhFeatures },
+        en: { common: enCommon, processConfig: enProcessConfig, processes: enProcesses },
+        zh: { common: zhCommon, processConfig: zhProcessConfig, processes: zhProcesses },
       },
     });
 
     for (const language of ["en", "zh"] as const) {
-      const translate = resourceI18n.getFixedT(language, "common") as unknown as (key: string) => string;
+      const translate = resourceI18n.getFixedT(language, "processConfig") as unknown as (key: string) => string;
       for (const key of processConfigTranslationKeys()) {
         const translated = translate(key);
         expect(translated, `${language} is missing ${key}`).not.toBe(key);

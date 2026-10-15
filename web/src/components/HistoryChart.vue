@@ -13,7 +13,7 @@ import {
 import { useI18n } from "../lib/useI18n";
 import FreshnessBadge from "./FreshnessBadge.vue";
 
-const { t } = useI18n();
+const { t } = useI18n(["metrics"]);
 
 const props = withDefaults(
   defineProps<{

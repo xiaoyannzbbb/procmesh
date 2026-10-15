@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useErrorHandler } from "../lib/useErrorHandler";
+
 import { useQuery } from "@tanstack/vue-query";
 import { Search, X } from "lucide-vue-next";
 import { computed, ref } from "vue";
@@ -9,7 +11,7 @@ import { useI18n } from "../lib/useI18n";
 import { mapNode } from "../pages/clusterView";
 import {
   flattenClusterProcesses,
-  formatRemoteError,
+
   mergeProcessRows,
   rowsFromProcessViews,
   type ClusterProcessRow,
@@ -34,6 +36,7 @@ const emit = defineEmits<{
 
 const POLL_MS = 5000;
 const { t } = useI18n();
+const { formatError } = useErrorHandler();
 const processes = useProcessClient();
 const nodes = useNodeClient();
 const groups = useGroupClient();
@@ -151,13 +154,13 @@ const processesPending = computed(
 
 const processesError = computed(() => {
   const err = processesQuery.error.value ?? nodesQuery.error.value;
-  return err ? formatRemoteError(err) : "";
+  return err ? formatError(err) : "";
 });
 
 const groupsPending = computed(() => groupsQuery.isPending.value && !groupsQuery.data.value);
 const groupsError = computed(() => {
   const err = groupsQuery.error.value;
-  return err ? formatRemoteError(err) : "";
+  return err ? formatError(err) : "";
 });
 
 const searchPlaceholder = computed(() => {

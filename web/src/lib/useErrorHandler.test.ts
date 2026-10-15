@@ -116,7 +116,7 @@ describe('useErrorHandler', () => {
     expect(wrapper.vm.message).toBe('未找到进程 nginx')
   })
 
-  it('should fallback to raw message for unstructured errors', () => {
+  it('should localize unstructured errors without exposing diagnostics', () => {
     const Component = defineComponent({
       setup() {
         const { formatError } = useErrorHandler()
@@ -132,7 +132,7 @@ describe('useErrorHandler', () => {
       },
     })
 
-    expect(wrapper.vm.message).toBe('Network connection failed')
+    expect(wrapper.vm.message).toBe('发生未知错误')
   })
 
   it('should handle non-Error objects', () => {
@@ -153,7 +153,7 @@ describe('useErrorHandler', () => {
       },
     })
 
-    expect(wrapper.vm.stringMessage).toBe('String error')
-    expect(wrapper.vm.nullMessage).toBe('null')
+    expect(wrapper.vm.stringMessage).toBe('发生未知错误')
+    expect(wrapper.vm.nullMessage).toBe('发生未知错误')
   })
 })

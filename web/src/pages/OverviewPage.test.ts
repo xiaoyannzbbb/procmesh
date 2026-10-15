@@ -1,3 +1,4 @@
+import enCommon from "../../public/locales/en/common.json";
 import { VueQueryPlugin, QueryClient } from "@tanstack/vue-query";
 import { flushPromises, mount } from "@vue/test-utils";
 import i18next from "i18next";
@@ -15,12 +16,16 @@ beforeEach(async () => {
     resources: {
       en: {
         common: {
+          relativeTime: enCommon.relativeTime,
           status: { live: "LIVE", stale: "STALE", unknown: "UNKNOWN" },
           overview: {
             title: "Overview",
             loading: "Loading…",
             cluster: "Cluster",
             procMesh: {
+              quorum: enCommon.overview.procMesh.quorum,
+              noQuorum: enCommon.overview.procMesh.noQuorum,
+              degradedBanner: enCommon.overview.procMesh.degradedBanner,
               title: "ProcMesh",
               controlQuorum: "Control quorum",
               gossip: "Gossip",
@@ -341,7 +346,7 @@ describe("OverviewPage", () => {
     expect(wrapper.find('[data-testid="recent-alerts"]').exists()).toBe(true);
     expect(wrapper.text()).toContain("Recent alerts");
     expect(wrapper.find(".alert-stale-banner").exists()).toBe(true);
-    expect(wrapper.text()).toContain("alerts unavailable");
+    expect(wrapper.text()).toContain("An unexpected error occurred");
     expect(wrapper.text()).not.toContain("No alerts");
   });
 

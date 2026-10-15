@@ -16,6 +16,7 @@ const backupI18n = {
   staleBanner: "Some backup sources are unreachable. This is not an empty catalog.",
   noBackups: "No backups",
   create: "Create backup",
+  createStoreCorrupted: "Cannot create a local snapshot: store file corrupted. Repair the Agent store and try again.",
   createDiskFull:
     "Cannot create a local snapshot because disk usage is at or above 95%. Free disk space and try again.",
   restore: "Restore",

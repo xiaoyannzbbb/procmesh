@@ -1,0 +1,58 @@
+{
+  "processDetail": {
+    "back": "← Processes",
+    "loading": "Loading…",
+    "ownerNodeRequired": "Owner node is required.",
+    "logPathPending": "Log path will apply after restart",
+    "actions": {
+      "start": "Start",
+      "stop": "Stop",
+      "restart": "Restart",
+      "forceStop": "Force Stop",
+      "delete": "Delete"
+    },
+    "tabs": {
+      "overview": "Overview",
+      "config": "Config",
+      "logs": "Logs"
+    },
+    "process": {
+      "title": "Process",
+      "name": "Name",
+      "processId": "Process ID",
+      "group": "Process group",
+      "owner": "Owner",
+      "instances": "Instances",
+      "desired": "Desired",
+      "observed": "Observed",
+      "health": "Health",
+      "pid": "PID",
+      "uptime": "Uptime",
+      "restartCount": "Restart Count",
+      "exitCode": "Exit Code",
+      "lastError": "Last Error",
+      "activeRevision": "Active Revision",
+      "latestRevision": "Latest Revision",
+      "cpu": "CPU",
+      "memory": "Memory"
+    },
+    "instances": {
+      "title": "Instances",
+      "table": {
+        "instance": "Instance",
+        "desired": "Desired",
+        "observed": "Observed",
+        "health": "Health",
+        "pid": "PID",
+        "uptime": "Uptime",
+        "restarts": "Restarts",
+        "exit": "Exit",
+        "lastError": "Last Error",
+        "revision": "Revision",
+        "cpu": "CPU",
+        "memory": "Memory"
+      }
+    },
+    "restartRequired": "Configuration changed. Restart required."
+  }
+}

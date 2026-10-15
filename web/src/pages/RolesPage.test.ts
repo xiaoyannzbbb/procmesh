@@ -477,7 +477,8 @@ describe("RolesPage load states", () => {
 
     const errorCard = wrapper.get('[data-state="roles-error"]');
     expect(errorCard.attributes("role")).toBe("alert");
-    expect(errorCard.text()).toContain("boom");
+    expect(errorCard.text()).toContain("An unexpected error occurred");
+    expect(errorCard.text()).not.toContain("boom");
     expect(wrapper.find("table").exists()).toBe(false);
 
     await wrapper.get('[data-action="retry-roles"]').trigger("click");

@@ -63,7 +63,7 @@ export default [
               'data-action',
               /^data-[a-z0-9-]+$/,
               'aria-hidden',
-              /^aria-[a-z0-9-]+$/,
+              /^aria-(?:hidden|expanded|pressed|selected|checked|busy|live|atomic|controls|describedby|labelledby|modal|disabled|invalid|haspopup|current|valuemin|valuemax|valuenow)$/,
               'tabindex',
               'autocomplete',
               'name',

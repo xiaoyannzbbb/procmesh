@@ -14,7 +14,7 @@ ProcMesh Web uses [i18next](https://www.i18next.com/) for internationalization s
 
 Edit the appropriate JSON file in `public/locales/{lang}/`:
 
-**public/locales/en/common.json:**
+**public/locales/en/nodes.json:**
 ```json
 {
   "myFeature": {
@@ -24,7 +24,7 @@ Edit the appropriate JSON file in `public/locales/{lang}/`:
 }
 ```
 
-**public/locales/zh/common.json:**
+**public/locales/zh/nodes.json:**
 ```json
 {
   "myFeature": {
@@ -39,14 +39,14 @@ Edit the appropriate JSON file in `public/locales/{lang}/`:
 ```vue
 <template>
   <div>
-    <h1>{{ t('common:myFeature.title') }}</h1>
-    <p>{{ t('common:myFeature.description') }}</p>
+    <h1>{{ t('nodes:myFeature.title') }}</h1>
+    <p>{{ t('nodes:myFeature.description') }}</p>
   </div>
 </template>
 
 <script setup lang="ts">
 import { useI18n } from '@/lib/useI18n'
-const { t } = useI18n()
+const { t } = useI18n(['nodes'])
 </script>
 ```
 
@@ -113,51 +113,84 @@ const { formatAuditAction, formatAuditResult } = useAudit()
 const actionText = formatAuditAction(event.action, event.metadata)
 ```
 
-## Namespaces
+## Namespaces and loading
 
-| Namespace | Content | Loading |
-|-----------|---------|---------|
-| `common` | UI labels, navigation, actions | Preloaded |
-| `errors` | Error codes and messages | Preloaded |
-| `features` | Non-overview page copy | Lazy (route fallback) |
-| `process` | Process states and labels | Lazy (route) |
-| `audit` | Audit action descriptions | Lazy (route) |
+`common` contains login, navigation, overview, shared controls, and relative time.
+`errors` contains detailed error templates and parameter-free error messages.
+English copies of these two namespaces are bundled into the entry so the login
+page and recovery controls remain readable when HTTP locale requests fail.
+Chinese core resources and all business resources use the i18next HTTP backend.
+The embedded web server serves locale files with `Cache-Control: no-cache`, so
+browsers revalidate resources after a release; hashed JS/CSS assets are immutable.
 
-Production loads namespaces from `/locales/{lang}/{namespace}.json` through the
-i18next HTTP backend. Keep login, navigation, and overview copy in `common`;
-place copy used only by other pages in `features` so it stays out of the initial
-payload. Existing common-style keys resolve through the `features` fallback.
+Business namespaces are `nodes`, `processes`, `processConfig`, `processDetail`,
+`processLogs`, `metrics`, `groups`, `backup`, `replica`, `updates`, `users`,
+`roles`, `profile`, and `auditPage`. Process states remain in `process`, audit
+codes in `audit`. The former `features` fallback has been removed.
+
+Use `useI18n(['nodes'])` (or several namespaces) in the component and list its
+page and shared-component dependencies in the route's `i18nNamespaces` meta.
+Keys keep their existing prefixes, for example `t('nodes.title')`; an explicit
+namespace also works: `t('nodes:nodes.title')`. `common` is always available.
+The route guard loads the current page's dependencies before rendering. Previously
+visited resources stay cached but are excluded from later language-switch requests.
+
+The shared language controller announces pending loads, keeps the last choice
+when requests overlap, and persists only successful choices. Storage failures do
+not prevent switching within the session. It also synchronizes the HTML `lang`
+attribute with the resolved language. Failed translations fall back to English;
+if neither language has a required business bundle, the page is withheld and a
+retry control remains visible. Retry reloads only locale resources, never an RPC
+write operation. Direct backend reads allow retries after 404 as well as 503.
+The router uses the original i18next instance while i18next-vue exposes a proxy.
+The controller uses their shared options object as its identity so both observe
+the same pending/failure state and current-route dependencies. Regression tests
+exercise the root retry UI and switching through the actual Vue plugin.
+
+Use the `formatAge` and `formatPercent` helpers from `useI18n` at render time so
+cached data follows the current language. Keep IDs, commands, permission codes,
+user logs, and absolute ISO timestamps as data. Freshness must preserve the
+separate LIVE, STALE, and UNKNOWN meanings.
 
 ## Adding a New Language
 
-1. Create directory: `public/locales/{lang}/`
-2. Copy all JSON files from `en/` to `{lang}/`
-3. Translate all values (keep keys unchanged)
-4. Add language to `i18n.ts`:
-   ```typescript
-   supportedLngs: ['en', 'zh', 'newlang']
-   ```
-5. Update LanguageSwitcher component
-6. Run `npm run i18n:check` to verify
+1. Register the language code and self-name in `src/lib/languages.json`.
+2. Copy every namespace in `public/locales/en/` into the new directory and translate.
+3. Run `npm run i18n:types`, `npm run i18n:check`, `npm test`, and `npm run build:check`.
+4. Verify login, navigation, error fallback, retries, refresh, and a business page.
 
-## Backend Integration
+The same registry drives detection, the switcher, and the completeness checker.
+The checker validates both file sets, string/nonempty leaves, keys, and distinct
+interpolation variables (including whitespace and formatting syntax).
 
-Backend returns structured errors via ConnectRPC:
+## Backend errors
 
-```go
-return api.ProcessNotFoundError("nginx")
-```
+The active ConnectRPC path (`internal/api/connecterr.go`) sends `ErrorInfo` with
+`code` and `message`; it currently supplies no interpolation parameters. The
+separate gRPC `ErrorDetail` helpers do not change that wire format.
 
-Frontend extracts and translates:
+Use `useErrorHandler().formatError(error)` for displayed RPC failures. `tError`
+uses a detailed template only when every required parameter is present; otherwise
+it uses `errors:generic.CODE`. Unknown errors show a localized generic message,
+without private transport diagnostics. Local validation can throw `LocalizedError`
+with an explicit translation key. Reviewed disk-protection and store-corruption
+causes retain dedicated backup messages; other diagnostics are not echoed.
 
-```typescript
-const detail = extractErrorDetail(error)
-// detail: { code: "PROCESS_NOT_FOUND", params: { name: "nginx" } }
+No protocol change is needed for parameter-free CAS conflict feedback. Adding
+safe detailed `expected`/`actual` parameters later requires protocol generation
+and actual ConnectRPC decoding tests. Configuration writes still use CAS and
+side effects still carry operation IDs.
 
-const message = tError(detail.code, detail.message, detail.params)
-// English: "Process nginx not found"
-// Chinese: "未找到进程 nginx"
-```
+## Terms
+
+| English | Simplified Chinese |
+| --- | --- |
+| Owner Agent | 所属 Agent |
+| revision | 修订版本 |
+| quorum | 法定多数 |
+| LIVE | 实时 |
+| STALE | 数据已过期 |
+| UNKNOWN | 未知 |
 
 ## Development Workflow
 
@@ -195,16 +228,22 @@ const message = tError(detail.code, detail.message, detail.params)
 
 Hardcoded strings trigger warnings. Either:
 - Add to translations and use `t()`
-- Add to ignore list if not UI text
+- Use a narrow, documented exception only for protocol/data literals. Accessible labels are user-visible copy too.
 
 ### Tests failing
 
 1. Preload namespaces in test setup
-2. Set language explicitly in tests
+2. Set language explicitly in tests; include real core and page resources for i18n assertions
 3. Mock i18n for unit tests if needed
+
+Generated types retain literal templates so TypeScript checks known keys and interpolation
+parameters. `src/types/i18n.typecheck.ts` contains positive and negative compile-time
+examples checked by `vue-tsc` during `build:check`. Runtime `tError` validates dynamic
+error codes separately. ESLint checks Vue template copy and accessible labels; script
+copy still needs review and behavior tests.
 
 ## Resources
 
 - [i18next Documentation](https://www.i18next.com/)
 - [i18next-vue](https://github.com/i18next/i18next-vue)
-- [Translation Completeness Check](../../scripts/check-i18n-completeness.js)
+- [Translation Completeness Check](../scripts/check-i18n-completeness.js)

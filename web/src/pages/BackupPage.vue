@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useErrorHandler } from "../lib/useErrorHandler";
+import { appMessage } from "../lib/connecterr";
+
 /* eslint-disable i18next/no-literal-string -- Template enums, data-* hooks, and comparison literals are non-copy; visible copy uses t(). */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/vue-query";
 import {
@@ -26,7 +29,7 @@ import { useProcessClient } from "../lib/rpc/process";
 import { session } from "../lib/session";
 import { browserTimezone, timezoneLabel, timezonePickerOptions } from "../lib/timezones";
 import { useI18n } from "../lib/useI18n";
-import { formatRemoteError, rowsFromProcessViews } from "./processView";
+import { rowsFromProcessViews } from "./processView";
 
 const NUMERIC_INPUT_MODE = "numeric" as const;
 const SINKS = ["fs", "s3"] as const;
@@ -84,7 +87,8 @@ type ClusterRun = {
   tasks?: ClusterTask[];
 };
 
-const { t } = useI18n();
+const { t } = useI18n(["backup"]);
+const { formatError } = useErrorHandler();
 const DISK_PROTECTION_RE = /disk usage at or above 95%/i;
 const route = useRoute();
 const POLL_MS = 5000;
@@ -278,7 +282,7 @@ const localProcessesPending = computed(
 );
 const localProcessesError = computed(() => {
   const err = localProcessQuery.error.value;
-  return err ? formatRemoteError(err) : "";
+  return err ? formatError(err) : "";
 });
 const createReady = computed(() => createScope.value === "all" || createProcessIds.value.length > 0);
 const showFsPageWarning = computed(() =>
@@ -320,7 +324,7 @@ const errorText = computed(() => {
   if (!err) {
     return "";
   }
-  return formatRemoteError(err);
+  return formatError(err);
 });
 
 const clusterErrorText = computed(() => {
@@ -331,7 +335,7 @@ const clusterErrorText = computed(() => {
   if (!err) {
     return "";
   }
-  return formatRemoteError(err);
+  return formatError(err);
 });
 
 const listPending = computed(() => listQuery.isPending.value && !listQuery.data.value);
@@ -517,7 +521,6 @@ function statusClass(status: string | undefined): string {
   }
   return "status-unknown";
 }
-
 
 function buildPolicyPayload(policyId: string): ClusterPolicy {
   return {
@@ -857,11 +860,12 @@ function onRunKeydown(event: KeyboardEvent, runId: string): void {
 }
 
 function formatBackupActionError(err: unknown): string {
-  const detail = formatRemoteError(err);
-  if (DISK_PROTECTION_RE.test(detail)) {
+  const diagnostic = appMessage(err) || (err instanceof Error ? err.message : "");
+  if (DISK_PROTECTION_RE.test(diagnostic)) {
     return t("backup.createDiskFull");
   }
-  return detail;
+  if (/store file corrupted/i.test(diagnostic)) return t('backup.createStoreCorrupted');
+  return formatError(err);
 }
 
 function notify(message: string, type: "success" | "error" | "info" | "warning" = "success"): void {
@@ -925,7 +929,7 @@ const deleteMut = useMutation({
     await queryClient.invalidateQueries({ queryKey: ["backups"] });
   },
   onError: (err: unknown) => {
-    actionError.value = formatRemoteError(err);
+    actionError.value = formatError(err);
   },
 });
 
@@ -974,7 +978,7 @@ const restoreMut = useMutation({
   },
   onError: (err: unknown) => {
     actionNotice.value = "";
-    actionError.value = formatRemoteError(err);
+    actionError.value = formatError(err);
   },
 });
 
@@ -992,7 +996,7 @@ const createPolicyMut = useMutation({
     await invalidateCluster();
   },
   onError: (err: unknown) => {
-    clusterError.value = formatRemoteError(err);
+    clusterError.value = formatError(err);
   },
 });
 
@@ -1010,7 +1014,7 @@ const updatePolicyMut = useMutation({
     await invalidateCluster();
   },
   onError: (err: unknown) => {
-    clusterError.value = formatRemoteError(err);
+    clusterError.value = formatError(err);
   },
 });
 
@@ -1024,7 +1028,7 @@ const deletePolicyMut = useMutation({
     await invalidateCluster();
   },
   onError: (err: unknown) => {
-    clusterError.value = formatRemoteError(err);
+    clusterError.value = formatError(err);
   },
 });
 
@@ -1038,7 +1042,7 @@ const startRunMut = useMutation({
     await invalidateCluster();
   },
   onError: (err: unknown) => {
-    clusterError.value = formatRemoteError(err);
+    clusterError.value = formatError(err);
   },
 });
 
@@ -1052,7 +1056,7 @@ const retryMut = useMutation({
     await invalidateCluster();
   },
   onError: (err: unknown) => {
-    clusterError.value = formatRemoteError(err);
+    clusterError.value = formatError(err);
   },
 });
 

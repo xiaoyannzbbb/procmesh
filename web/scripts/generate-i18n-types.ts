@@ -45,17 +45,13 @@ function generateTypes() {
 
   for (const namespace of namespaces) {
     const filePath = path.join(localesDir, `${namespace}.json`)
-    let content = JSON.parse(fs.readFileSync(filePath, 'utf-8'))
-    if (namespace === 'common') {
-      const fallbackPath = path.join(localesDir, 'features.json')
-      const fallback = JSON.parse(fs.readFileSync(fallbackPath, 'utf-8'))
-      content = { ...fallback, ...content }
-    }
+    const content = JSON.parse(fs.readFileSync(filePath, 'utf-8'))
     const keys = flattenKeys(content)
 
     types.push(`      ${namespace}: {`)
     for (const key of keys) {
-      types.push(`        '${key}': string`)
+      const value = key.split('.').reduce((object, part) => object[part], content)
+      types.push(`        '${key}': ${JSON.stringify(value)}`)
     }
     types.push('      }')
   }

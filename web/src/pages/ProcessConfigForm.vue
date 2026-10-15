@@ -26,7 +26,7 @@ const emit = defineEmits<{
   "blur-field": [path: string];
 }>();
 
-const { t: typedTranslate } = useI18n();
+const { t: typedTranslate } = useI18n(["processConfig"]);
 const t = typedTranslate as unknown as (key: string, options?: Record<string, unknown>) => string;
 const formRoot = ref<HTMLElement | null>(null);
 

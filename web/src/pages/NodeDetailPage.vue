@@ -19,9 +19,11 @@ import { remoteCreateBlocked } from "../lib/remoteProcess";
 import { session } from "../lib/session";
 import { useI18n } from "../lib/useI18n";
 import { useProcessState } from "../lib/useProcessState";
-import { formatPercent, mapNode, REMOVE_CONFIRM } from "./clusterView";
+import { useErrorHandler } from "../lib/useErrorHandler";
+import { mapNode } from "./clusterView";
 
-const { t } = useI18n();
+const { t, formatAge, formatPercent } = useI18n(["metrics", "nodes", "processes"]);
+const { formatError } = useErrorHandler();
 const { translateDesiredState, translateObservedState, translateHealthState } = useProcessState();
 
 const POLL_MS = 5000;
@@ -33,7 +35,7 @@ const router = useRouter();
 const client = useNodeClient();
 const metrics = useMetricsClient();
 const queryClient = useQueryClient();
-const actionError = ref("");
+const actionError = ref<unknown>(null);
 const range = ref<HistoryRange>("24h");
 
 const id = computed(() => String(route.params.id ?? ""));
@@ -89,13 +91,13 @@ const diskPoints = computed(() => pointsFromSeries(historyQuery.data.value?.seri
 
 const errorText = computed(() => {
   if (actionError.value) {
-    return actionError.value;
+    return formatError(actionError.value);
   }
   const err = query.error.value;
   if (!err) {
     return "";
   }
-  return err instanceof Error ? err.message : String(err);
+  return formatError(err);
 });
 
 const remove = useMutation({
@@ -113,7 +115,7 @@ const remove = useMutation({
     await router.push("/nodes");
   },
   onError: (err: unknown) => {
-    actionError.value = err instanceof Error ? err.message : String(err);
+    actionError.value = err;
   },
 });
 
@@ -123,10 +125,10 @@ async function onRemove(): Promise<void> {
   if (!node.value || !canRemove.value) {
     return;
   }
-  if (!window.confirm(REMOVE_CONFIRM)) {
+  if (!window.confirm(t('nodeDetail.removeConfirm'))) {
     return;
   }
-  actionError.value = "";
+  actionError.value = null;
   await remove.mutateAsync(node.value.nodeId);
 }
 
@@ -241,7 +243,7 @@ function toneForHealth(state: string): string {
         <div class="title-row">
           <h2>{{ t("nodeDetail.node.title") }}</h2>
           <FreshnessBadge :status="node.freshness" />
-          <span class="muted">{{ node.lastUpdated }}</span>
+          <span class="muted">{{ formatAge(Date.now(), node.lastUpdatedUnixMs) }}</span>
         </div>
         <dl class="facts">
           <div>

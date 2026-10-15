@@ -90,7 +90,7 @@ describe('useI18n', () => {
       expect(wrapper.vm.message).toBe('未找到进程 nginx')
     })
 
-    it('should use fallback for unknown error codes', () => {
+    it('should use a localized generic message for unknown error codes', () => {
       const Component = defineComponent({
         setup() {
           const { tError } = useI18n()
@@ -105,7 +105,7 @@ describe('useI18n', () => {
         },
       })
 
-      expect(wrapper.vm.message).toBe('Fallback message')
+      expect(wrapper.vm.message).toBe('发生未知错误')
     })
 
     it('should interpolate multiple parameters', async () => {

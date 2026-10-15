@@ -31,14 +31,14 @@ describe('i18n configuration', () => {
     expect(detection?.lookupLocalStorage).toBe('procmesh_language')
     expect(detection?.order).toContain('localStorage')
     expect(detection?.order).toContain('navigator')
-    expect(detection?.caches).toContain('localStorage')
+    expect(detection?.caches).toEqual([])
   })
 
   it('loads only core namespaces through the HTTP backend', () => {
-    expect(i18n.options.resources).toBeUndefined()
+    expect(i18n.options.resources?.en).toHaveProperty('common')
     expect(i18n.options.ns).toEqual(expect.arrayContaining(['common', 'errors']))
     expect(i18n.options.ns).not.toEqual(expect.arrayContaining(['process', 'audit']))
-    expect(i18n.options.fallbackNS).toEqual(expect.arrayContaining(['features']))
+    expect(i18n.options.fallbackNS).toEqual(['common'])
     expect(i18n.options.backend).toMatchObject({
       loadPath: '/locales/{{lng}}/{{ns}}.json',
     })

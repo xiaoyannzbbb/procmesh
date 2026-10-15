@@ -3,15 +3,17 @@ import { useQuery } from "@tanstack/vue-query";
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import FreshnessBadge from "../components/FreshnessBadge.vue";
 import { anyLiveLinuxBehind } from "../lib/agentVersion";
-import { LIVE, STALE, UNKNOWN, formatAge, type Freshness } from "../lib/freshness";
+import { LIVE, STALE, UNKNOWN, type Freshness } from "../lib/freshness";
 import { useAlertClient } from "../lib/rpc/alert";
 import { useBatchClient } from "../lib/rpc/batch";
 import { useClusterClient, useNodeClient } from "../lib/rpc/cluster";
 import { useUpdateClient } from "../lib/rpc/update";
 import { useI18n } from "../lib/useI18n";
-import { formatPercent, mapOverview } from "./clusterView";
+import { mapOverview } from "./clusterView";
+import { useErrorHandler } from "../lib/useErrorHandler";
 
-const { t } = useI18n();
+const { t, formatAge, formatPercent, currentLanguage } = useI18n();
+const { formatError } = useErrorHandler();
 
 const POLL_MS = 5000;
 const CHECK_LATEST_STALE_MS = 15 * 60 * 1000;
@@ -77,7 +79,7 @@ const recentAlertsError = computed(() => {
   if (!err) {
     return "";
   }
-  return err instanceof Error ? err.message : String(err);
+  return formatError(err);
 });
 const recentAlertHasStale = computed(() =>
   recentAlertEntries.value.some((e) => freshnessOf(e.freshness) === STALE),
@@ -155,7 +157,7 @@ function formatDate(value: number): string {
   if (!value) {
     return t("alert.notAvailable");
   }
-  return new Intl.DateTimeFormat(undefined, {
+  return new Intl.DateTimeFormat(currentLanguage.value, {
     dateStyle: "medium",
     timeStyle: "short",
   }).format(new Date(value));
@@ -181,7 +183,7 @@ const errorText = computed(() => {
   if (!err) {
     return "";
   }
-  return err instanceof Error ? err.message : String(err);
+  return formatError(err);
 });
 </script>
 
@@ -194,8 +196,8 @@ const errorText = computed(() => {
       <div v-if="view.procMesh.platformNote" class="banner platform-note" role="status">
         {{ view.procMesh.platformNote }}
       </div>
-      <div v-if="view.procMesh.degradedBanner" class="banner degraded" role="status">
-        {{ view.procMesh.degradedBanner }}
+      <div v-if="view.procMesh.agentDegraded" class="banner degraded" role="status">
+        {{ t('overview.procMesh.degradedBanner') }}
       </div>
 
       <section class="card">
@@ -205,7 +207,7 @@ const errorText = computed(() => {
           <div>
             <dt>{{ t("overview.procMesh.controlQuorum") }}</dt>
             <dd class="quorum" :class="{ danger: !view.procMesh.controlQuorum }">
-              {{ view.procMesh.controlQuorumLabel }}
+              {{ t(view.procMesh.controlQuorum ? 'overview.procMesh.quorum' : 'overview.procMesh.noQuorum') }}
             </dd>
           </div>
           <div>
@@ -249,7 +251,7 @@ const errorText = computed(() => {
         <div class="title-row">
           <h2>{{ t("overview.workload.title") }}</h2>
           <FreshnessBadge :status="view.workload.freshness" />
-          <span class="muted">{{ view.workload.lastUpdated }}</span>
+          <span class="muted">{{ formatAge(nowMs, view.workload.lastUpdatedUnixMs) }}</span>
         </div>
         <div class="stats">
           <div class="stat">

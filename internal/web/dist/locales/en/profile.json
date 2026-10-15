@@ -1,0 +1,21 @@
+{
+  "profile": {
+    "title": "Personal profile",
+    "subtitle": "Manage your account and sign-in security.",
+    "identity": "Account",
+    "identityDescription": "Your signed-in ProcMesh identity.",
+    "username": "Username",
+    "userId": "User ID",
+    "passwordTitle": "Change password",
+    "passwordDescription": "Confirm your current password before choosing a new one.",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm new password",
+    "passwordHint": "Use at least 10 characters.",
+    "currentPasswordRequired": "Enter your current password.",
+    "passwordTooShort": "Password must be at least 10 characters.",
+    "passwordSame": "New password must be different from the current password.",
+    "passwordMismatch": "Passwords do not match.",
+    "passwordChanged": "Password updated."
+  }
+}

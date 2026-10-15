@@ -1,0 +1,24 @@
+{
+  "logs": {
+    "title": "Logs",
+    "stream": "Stream",
+    "instance": "Instance",
+    "allInstances": "All instances",
+    "stdout": "stdout",
+    "stderr": "stderr"
+  },
+  "processLogs": {
+    "title": "Logs",
+    "stream": "Stream",
+    "instance": "Instance",
+    "allInstances": "All instances",
+    "stdout": "stdout",
+    "stderr": "stderr",
+    "tail": "Tail 100",
+    "streamButton": "Stream",
+    "stop": "Stop",
+    "download": "Download",
+    "stderrMerged": "stderr is merged into stdout",
+    "stderrMergePending": "stderr will merge into stdout after restart"
+  }
+}

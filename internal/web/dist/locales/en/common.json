@@ -78,7 +78,10 @@
       "healthy": "healthy",
       "unhealthy": "unhealthy",
       "versions": "Versions",
-      "updateAvailable": "Update available"
+      "updateAvailable": "Update available",
+      "degradedBanner": "Agent DEGRADED — local store impaired; business processes are not stopped.",
+      "quorum": "Quorum",
+      "noQuorum": "No quorum"
     },
     "workload": {
       "title": "Workload",
@@ -314,5 +317,17 @@
     "selectorAgentGroup": "Agent group ID",
     "processIdsPlaceholder": "e.g. proc-api, proc-worker — or one ID per line",
     "configUpdateCli": "CONFIG_UPDATE uses the CLI: procmesh batch create --type apply --file <spec.yaml>"
+  },
+  "language": {
+    "loading": "Loading translations…",
+    "loadFailed": "Some translations could not be loaded. Available English text is shown. Retry to restore your language.",
+    "retry": "Retry translations"
+  },
+  "relativeTime": {
+    "unknown": "unknown",
+    "seconds": "{{count}}s ago",
+    "minutes": "{{count}}m ago",
+    "hours": "{{count}}h ago",
+    "days": "{{count}}d ago"
   }
 }

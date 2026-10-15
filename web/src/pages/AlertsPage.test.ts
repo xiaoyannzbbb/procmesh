@@ -1,3 +1,4 @@
+import enCommon from "../../public/locales/en/common.json";
 import { QueryClient, VueQueryPlugin } from "@tanstack/vue-query";
 import { flushPromises, mount } from "@vue/test-utils";
 import i18next from "i18next";
@@ -53,6 +54,7 @@ beforeEach(async () => {
     resources: {
       en: {
         common: {
+          relativeTime: enCommon.relativeTime,
           alert: alertI18n,
           status: { live: "LIVE", stale: "STALE", unknown: "UNKNOWN" },
           actions: { save: "Save", delete: "Delete" },

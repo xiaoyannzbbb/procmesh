@@ -21,7 +21,7 @@ const emit = defineEmits<{
   delete: [];
 }>();
 
-const { t } = useI18n();
+const { t } = useI18n(["processes"]);
 
 const primary = computed<ProcessAction>(() => {
   const observed = props.row.observed;

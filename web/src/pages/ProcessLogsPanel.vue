@@ -1,13 +1,15 @@
 <script setup lang="ts">
+import { useErrorHandler } from "../lib/useErrorHandler";
+
 import { computed, onUnmounted, ref, watch, type ComponentPublicInstance } from "vue";
 import { withTarget } from "../lib/headers";
 import { useLogClient } from "../lib/rpc/process";
 import { session } from "../lib/session";
 import { useI18n } from "../lib/useI18n";
 import { isPinnedToBottom, pinToBottom } from "./logWindowScroll";
-import { formatRemoteError } from "./processView";
 
-const { t } = useI18n();
+const { t } = useI18n(["processLogs"]);
+const { formatError } = useErrorHandler();
 
 const props = withDefaults(
   defineProps<{
@@ -83,7 +85,7 @@ async function tail(): Promise<void> {
     );
     logText.value = (out.lines ?? []).join("\n");
   } catch (err) {
-    errorText.value = formatRemoteError(err);
+    errorText.value = formatError(err);
   } finally {
     busy.value = false;
   }
@@ -115,7 +117,7 @@ async function startStream(): Promise<void> {
     }
   } catch (err) {
     if (!ac.signal.aborted) {
-      errorText.value = formatRemoteError(err);
+      errorText.value = formatError(err);
     }
   } finally {
     if (abort === ac) {
@@ -156,7 +158,7 @@ async function download(): Promise<void> {
     a.remove();
     URL.revokeObjectURL(url);
   } catch (err) {
-    errorText.value = formatRemoteError(err);
+    errorText.value = formatError(err);
   } finally {
     busy.value = false;
   }

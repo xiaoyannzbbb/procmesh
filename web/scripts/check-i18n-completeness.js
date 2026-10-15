@@ -1,121 +1,62 @@
-import fs from 'fs'
-import path from 'path'
-import { fileURLToPath } from 'url'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
+const scriptDir = path.dirname(fileURLToPath(import.meta.url))
+const localesDir = process.argv[2] ? path.resolve(process.argv[2]) : path.join(scriptDir, '../public/locales')
+const languages = Object.keys(JSON.parse(fs.readFileSync(path.join(scriptDir, '../src/lib/languages.json'), 'utf8')))
+const referenceLanguage = languages[0]
+const errors = []
 
-const LOCALES_DIR = path.join(__dirname, '../public/locales')
-const REFERENCE_LANG = 'en'
-
-function flattenKeys(obj, prefix = '') {
-  const keys = []
-
-  for (const [key, value] of Object.entries(obj)) {
-    const fullKey = prefix ? `${prefix}.${key}` : key
-
-    if (typeof value === 'string') {
-      keys.push(fullKey)
-    } else if (typeof value === 'object' && value !== null) {
-      keys.push(...flattenKeys(value, fullKey))
-    }
+function flatten(value, prefix = '', result = {}) {
+  if (typeof value === 'string') {
+    if (!value.trim()) errors.push(`${prefix}: empty translation`)
+    result[prefix] = value
+  } else if (value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length) {
+    for (const [key, child] of Object.entries(value)) flatten(child, prefix ? `${prefix}.${key}` : key, result)
+  } else {
+    errors.push(`${prefix || '(root)'}: translations must be nonempty strings or objects`)
   }
-
-  return keys.sort()
+  return result
 }
 
-function extractVars(str) {
-  const matches = str.match(/\{\{(\w+)\}\}/g)
-  return matches ? matches.map(m => m.slice(2, -2)).sort() : []
+function variables(value) {
+  return [...new Set([...value.matchAll(/\{\{\s*-?\s*([^},\s]+)(?:,[^}]*)?\s*\}\}/g)].map(match => match[1]))].sort()
 }
 
-function checkCompleteness() {
-  let hasErrors = false
+function compareSets(reference, translated, location) {
+  for (const key of reference) if (!translated.includes(key)) errors.push(`${location}: missing ${key}`)
+  for (const key of translated) if (!reference.includes(key)) errors.push(`${location}: extra ${key}`)
+}
 
-  // Get all languages
-  const languages = fs.readdirSync(LOCALES_DIR)
-    .filter(name => fs.statSync(path.join(LOCALES_DIR, name)).isDirectory())
-
-  if (!languages.includes(REFERENCE_LANG)) {
-    console.error(`❌ Reference language '${REFERENCE_LANG}' not found`)
-    return false
-  }
-
-  // Get all namespaces from reference language
-  const refDir = path.join(LOCALES_DIR, REFERENCE_LANG)
-  const namespaces = fs.readdirSync(refDir)
-    .filter(file => file.endsWith('.json'))
-    .map(file => file.replace('.json', ''))
-
-  console.log(`Checking ${languages.length} languages, ${namespaces.length} namespaces...`)
-  console.log('')
-
-  // Check each namespace
-  for (const namespace of namespaces) {
-    const refFile = path.join(refDir, `${namespace}.json`)
-    const refContent = JSON.parse(fs.readFileSync(refFile, 'utf-8'))
-    const refKeys = flattenKeys(refContent)
-
-    // Check each language
-    for (const lang of languages) {
-      if (lang === REFERENCE_LANG) continue
-
-      const langFile = path.join(LOCALES_DIR, lang, `${namespace}.json`)
-
-      // Check file exists
-      if (!fs.existsSync(langFile)) {
-        console.error(`❌ ${lang}/${namespace}.json is missing`)
-        hasErrors = true
-        continue
-      }
-
-      const langContent = JSON.parse(fs.readFileSync(langFile, 'utf-8'))
-      const langKeys = flattenKeys(langContent)
-
-      // Check for missing keys
-      const missingKeys = refKeys.filter(k => !langKeys.includes(k))
-      if (missingKeys.length > 0) {
-        console.error(`❌ ${lang}/${namespace}.json missing keys:`)
-        missingKeys.forEach(k => console.error(`   - ${k}`))
-        hasErrors = true
-      }
-
-      // Check for extra keys
-      const extraKeys = langKeys.filter(k => !refKeys.includes(k))
-      if (extraKeys.length > 0) {
-        console.error(`❌ ${lang}/${namespace}.json has extra keys:`)
-        extraKeys.forEach(k => console.error(`   - ${k}`))
-        hasErrors = true
-      }
-
-      // Check interpolation variables match
-      for (const key of refKeys) {
-        if (!langKeys.includes(key)) continue
-
-        const refValue = key.split('.').reduce((obj, k) => obj[k], refContent)
-        const langValue = key.split('.').reduce((obj, k) => obj[k], langContent)
-
-        if (typeof refValue === 'string' && typeof langValue === 'string') {
-          const refVars = extractVars(refValue)
-          const langVars = extractVars(langValue)
-
-          if (JSON.stringify(refVars) !== JSON.stringify(langVars)) {
-            console.error(`❌ ${lang}/${namespace}.json '${key}' has mismatched variables:`)
-            console.error(`   Reference: ${refVars.join(', ') || '(none)'}`)
-            console.error(`   Translation: ${langVars.join(', ') || '(none)'}`)
-            hasErrors = true
-          }
+try {
+  const directories = fs.readdirSync(localesDir).filter(name => fs.statSync(path.join(localesDir, name)).isDirectory())
+  compareSets(languages, directories, 'language registry')
+  const namespaceFiles = language => fs.readdirSync(path.join(localesDir, language)).filter(file => file.endsWith('.json')).sort()
+  const referenceFiles = namespaceFiles(referenceLanguage)
+  const reference = new Map(referenceFiles.map(file => [file, flatten(JSON.parse(fs.readFileSync(path.join(localesDir, referenceLanguage, file), 'utf8')))]))
+  for (const language of languages.slice(1)) {
+    if (!directories.includes(language)) continue
+    const files = namespaceFiles(language)
+    compareSets(referenceFiles, files, language)
+    for (const file of files.filter(file => reference.has(file))) {
+      const baseline = reference.get(file)
+      const translated = flatten(JSON.parse(fs.readFileSync(path.join(localesDir, language, file), 'utf8')))
+      compareSets(Object.keys(baseline), Object.keys(translated), `${language}/${file}`)
+      for (const key of Object.keys(baseline).filter(key => key in translated)) {
+        if (JSON.stringify(variables(baseline[key])) !== JSON.stringify(variables(translated[key]))) {
+          errors.push(`${language}/${file}:${key}: mismatched interpolation variables`)
         }
       }
     }
   }
-
-  if (!hasErrors) {
-    console.log('✓ All translations are complete and consistent')
-  }
-
-  return !hasErrors
+  console.log(`Checking ${languages.length} registered languages, ${referenceFiles.length} namespaces`)
+} catch (error) {
+  errors.push(error.message)
 }
-
-const success = checkCompleteness()
-process.exit(success ? 0 : 1)
+if (errors.length) {
+  for (const error of errors) console.error(error)
+  process.exitCode = 1
+} else {
+  console.log('All translations are complete and consistent')
+}

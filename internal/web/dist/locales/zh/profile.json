@@ -1,0 +1,21 @@
+{
+  "profile": {
+    "title": "个人资料",
+    "subtitle": "管理您的账户和登录安全。",
+    "identity": "账户",
+    "identityDescription": "您当前登录的 ProcMesh 身份。",
+    "username": "用户名",
+    "userId": "用户 ID",
+    "passwordTitle": "修改密码",
+    "passwordDescription": "设置新密码前，请先确认当前密码。",
+    "currentPassword": "当前密码",
+    "newPassword": "新密码",
+    "confirmPassword": "确认新密码",
+    "passwordHint": "至少使用 10 个字符。",
+    "currentPasswordRequired": "请输入当前密码。",
+    "passwordTooShort": "密码至少需要 10 个字符。",
+    "passwordSame": "新密码不能与当前密码相同。",
+    "passwordMismatch": "两次输入的密码不一致。",
+    "passwordChanged": "密码已更新。"
+  }
+}

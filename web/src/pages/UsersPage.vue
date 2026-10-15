@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useErrorHandler } from "../lib/useErrorHandler";
+
 import { useMutation, useQuery, useQueryClient } from "@tanstack/vue-query";
 import { computed, ref } from "vue";
 import { Plus, ShieldPlus, UserCheck, UserX } from "lucide-vue-next";
@@ -9,9 +11,9 @@ import { newOperationId } from "../lib/opid";
 import { useRoleClient, useUserClient } from "../lib/rpc/access";
 import { session } from "../lib/session";
 import { useI18n } from "../lib/useI18n";
-import { formatRemoteError } from "./processView";
 
-const { t } = useI18n();
+const { t } = useI18n(["roles", "users"]);
+const { formatError } = useErrorHandler();
 
 const MIN_PASSWORD = 10;
 const POLL_MS = 5000;
@@ -62,8 +64,8 @@ const roleQuery = useQuery({
 const users = computed(() => query.data.value?.users ?? []);
 const roles = computed(() => roleQuery.data.value?.roles ?? []);
 const bindings = computed(() => roleQuery.data.value?.bindings ?? []);
-const errorText = computed(() => query.error.value ? formatRemoteError(query.error.value) : "");
-const roleErrorText = computed(() => roleQuery.error.value ? formatRemoteError(roleQuery.error.value) : "");
+const errorText = computed(() => query.error.value ? formatError(query.error.value) : "");
+const roleErrorText = computed(() => roleQuery.error.value ? formatError(roleQuery.error.value) : "");
 const tableColumnCount = computed(() => 5 + (canReadRoles.value ? 1 : 0) + (hasRowActions.value ? 1 : 0));
 const createReady = computed(() => username.value.trim().length > 0 && password.value.length >= MIN_PASSWORD);
 const scopeIdRequired = computed(() => grantScope.value !== "CLUSTER");
@@ -163,7 +165,7 @@ const createMut = useMutation({
     await queryClient.invalidateQueries({ queryKey: ["users"] });
     notify(t("users.createUser.success"), "success");
   },
-  onError: (error: unknown) => { actionError.value = formatRemoteError(error); },
+  onError: (error: unknown) => { actionError.value = formatError(error); },
 });
 
 const disableMut = useMutation({
@@ -175,7 +177,7 @@ const disableMut = useMutation({
   },
   onError: (error: unknown) => {
     pendingDisable.value = null;
-    notify(formatRemoteError(error), "error");
+    notify(formatError(error), "error");
   },
 });
 
@@ -185,7 +187,7 @@ const enableMut = useMutation({
     await queryClient.invalidateQueries({ queryKey: ["users"] });
     notify(t("users.enableSuccess"), "success");
   },
-  onError: (error: unknown) => { notify(formatRemoteError(error), "error"); },
+  onError: (error: unknown) => { notify(formatError(error), "error"); },
 });
 
 const grantMut = useMutation({
@@ -202,7 +204,7 @@ const grantMut = useMutation({
     await queryClient.invalidateQueries({ queryKey: ["roles"] });
     notify(t("users.bindRole.success"), "success");
   },
-  onError: (error: unknown) => { actionError.value = formatRemoteError(error); },
+  onError: (error: unknown) => { actionError.value = formatError(error); },
 });
 
 const acting = computed(() => createMut.isPending.value || disableMut.isPending.value || enableMut.isPending.value || grantMut.isPending.value);

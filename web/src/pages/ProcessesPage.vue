@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useErrorHandler } from "../lib/useErrorHandler";
+
 import { useQuery, useQueryClient } from "@tanstack/vue-query";
 import { ArrowDown, ArrowUp, Layers, LoaderCircle, Plus, RefreshCw, Search, X } from "lucide-vue-next";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
@@ -19,7 +21,7 @@ import { useProcessState } from "../lib/useProcessState";
 import { mapNode } from "./clusterView";
 import {
   flattenClusterProcesses,
-  formatRemoteError,
+
   mergeProcessRows,
   ownerDisplay,
   rowKey,
@@ -37,7 +39,8 @@ const ACTION_CONCURRENCY = 4;
 const STATUS_FILTERS: StatusFilter[] = ["all", "running", "stopped", "unhealthy", "stale"];
 const SORT_KEYS: SortKey[] = ["name", "owner", "observed", "health", "revision", "freshness"];
 
-const { t } = useI18n();
+const { t } = useI18n(["processes"]);
+const { formatError } = useErrorHandler();
 const { translateDesiredState, translateObservedState, translateHealthState } = useProcessState();
 const route = useRoute();
 const router = useRouter();
@@ -200,7 +203,7 @@ const errorText = computed(() => {
   if (!err) {
     return "";
   }
-  return formatRemoteError(err);
+  return formatError(err);
 });
 
 const filtersActive = computed(
@@ -505,7 +508,7 @@ async function runOnTargets(action: ProcessAction, targets: ClusterProcessRow[])
           success += 1;
           return;
         }
-        failures.push(`${row.name}: ${formatRemoteError(result.reason)}`);
+        failures.push(`${row.name}: ${formatError(result.reason)}`);
       });
     }
   } finally {
@@ -596,7 +599,7 @@ async function confirmDelete(): Promise<void> {
     );
     notify(t("processes.toast.deleteOne", { name: row.name }), "success");
   } catch (err) {
-    notify(t("processes.toast.failed", { detail: formatRemoteError(err) }), "error");
+    notify(t("processes.toast.failed", { detail: formatError(err) }), "error");
   } finally {
     actingKeys.value = [];
     await queryClient.invalidateQueries({ queryKey: ["processes"] });

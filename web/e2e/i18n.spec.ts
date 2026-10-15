@@ -1,109 +1,79 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
-async function openAccountMenu(page: import("@playwright/test").Page): Promise<void> {
+async function openAccountMenu(page: Page): Promise<void> {
   const trigger = page.locator(".account-trigger");
-  if (await trigger.getAttribute("aria-expanded") !== "true") {
-    await trigger.click();
-  }
+  if (await trigger.getAttribute("aria-expanded") !== "true") await trigger.click();
   const languageTrigger = page.locator('[aria-controls="account-language-menu"]');
-  if (await languageTrigger.getAttribute("aria-expanded") !== "true") {
-    await languageTrigger.click();
-  }
+  if (await languageTrigger.getAttribute("aria-expanded") !== "true") await languageTrigger.click();
+}
+
+async function chinese(page: Page): Promise<void> {
+  await openAccountMenu(page);
+  await page.getByTestId('lang-zh').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh');
+  await expect(page.getByTestId('lang-zh')).toHaveAttribute('aria-pressed', 'true');
 }
 
 test.describe("i18n functionality", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto("/");
+  test.beforeEach(async ({ page }) => { await page.goto("/"); });
+
+  test("defaults to readable English", async ({ page }) => {
+    await expect(page.locator('h1')).toHaveText('Overview');
+    await openAccountMenu(page);
+    await expect(page.getByTestId('lang-en')).toHaveAttribute('aria-pressed', 'true');
   });
 
-  test("should default to English", async ({ page }) => {
-    await expect(page.locator("h1")).toContainText("Overview");
-
-    await openAccountMenu(page);
-    const languageSwitcher = page.locator('[data-testid="lang-en"]');
-    await expect(languageSwitcher).toHaveClass(/active/);
+  test("translates headings, navigation and account actions to Chinese", async ({ page }) => {
+    await chinese(page);
+    await expect(page.locator('h1')).toHaveText('概览');
+    await expect(page.locator('nav')).toContainText('节点');
+    await expect(page.locator('nav')).toContainText('进程');
+    await expect(page.getByRole('button', { name: '退出登录', exact: true })).toBeVisible();
   });
 
-  test("should switch to Chinese", async ({ page }) => {
-    await openAccountMenu(page);
-    await page.click('[data-testid="lang-zh"]');
-
-    await page.waitForTimeout(500);
-
-    const chineseButton = page.locator('[data-testid="lang-zh"]');
-    await expect(chineseButton).toHaveClass(/active/);
-
-    const englishButton = page.locator('[data-testid="lang-en"]');
-    await expect(englishButton).not.toHaveClass(/active/);
-  });
-
-  test("should persist language choice", async ({ page }) => {
-    await openAccountMenu(page);
-    await page.click('[data-testid="lang-zh"]');
-    await page.waitForTimeout(500);
-
+  test("keeps Chinese across navigation and refresh", async ({ page }) => {
+    await chinese(page);
+    await page.locator('a[href="/nodes"]').click();
+    await expect(page.locator('h1')).toHaveText('节点');
     await page.reload();
-    await page.waitForTimeout(500);
-
-    await openAccountMenu(page);
-    const chineseButton = page.locator('[data-testid="lang-zh"]');
-    await expect(chineseButton).toHaveClass(/active/);
+    await expect(page.locator('h1')).toHaveText('节点');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh');
+    await page.locator('a[href="/processes"]').click();
+    await expect(page.locator('h1')).toHaveText('进程');
   });
 
-  test("should translate navigation links", async ({ page }) => {
-    await expect(page.locator("nav")).toContainText("Overview");
-    await expect(page.locator("nav")).toContainText("Nodes");
-    await expect(page.locator("nav")).toContainText("Processes");
-
+  test("uses the latest choice during a delayed language load", async ({ page }) => {
+    await page.route('**/locales/zh/*.json', async route => {
+      await new Promise(resolve => setTimeout(resolve, 200));
+      await route.continue();
+    });
     await openAccountMenu(page);
-    await page.click('[data-testid="lang-zh"]');
-    await page.waitForTimeout(500);
-
-    const navText = await page.locator("nav").textContent();
-    expect(navText).toBeTruthy();
+    await page.getByTestId('lang-zh').click();
+    await page.getByTestId('lang-en').click();
+    await expect(page.locator('.language-switcher')).toHaveAttribute('aria-busy', 'false');
+    await expect(page.locator('h1')).toHaveText('Overview');
+    await page.reload();
+    await expect(page.locator('h1')).toHaveText('Overview');
   });
 
-  test("should translate action buttons", async ({ page }) => {
-    await openAccountMenu(page);
-    const logoutButton = page.getByRole("button", { name: /logout/i });
-    await expect(logoutButton).toBeVisible();
-
-    await page.click('[data-testid="lang-zh"]');
-    await page.waitForTimeout(500);
-
-    const logoutButtonAfter = page.getByRole("button");
-    const buttons = await logoutButtonAfter.all();
-    expect(buttons.length).toBeGreaterThan(0);
+  test("recovers from a missing Chinese business resource", async ({ page }) => {
+    await chinese(page);
+    await page.route('**/locales/zh/nodes.json', route => route.fulfill({ status: 503, body: '' }));
+    await page.locator('a[href="/nodes"]').click();
+    await expect(page.locator('h1')).toHaveText('Nodes');
+    await expect(page.getByRole('button', { name: '重试加载翻译' })).toBeVisible();
+    await expect(page.locator('body')).not.toContainText('nodes.title');
+    await page.unroute('**/locales/zh/nodes.json');
+    await page.getByRole('button', { name: '重试加载翻译' }).click();
+    await expect(page.locator('h1')).toHaveText('节点');
   });
 
-  test("should translate across page navigation", async ({ page }) => {
-    await openAccountMenu(page);
-    await page.click('[data-testid="lang-zh"]');
-    await page.waitForTimeout(500);
-
-    await page.click('a[href="/nodes"]');
-    await page.waitForTimeout(500);
-
-    await openAccountMenu(page);
-    const chineseButton = page.locator('[data-testid="lang-zh"]');
-    await expect(chineseButton).toHaveClass(/active/);
-  });
-
-  test("language switcher should be visible on all pages", async ({ page }) => {
-    await openAccountMenu(page);
-    const langSwitcher = page.locator('[data-testid="lang-en"]');
-    await expect(langSwitcher).toBeVisible();
-
-    await page.click('a[href="/processes"]');
-    await page.waitForTimeout(500);
-
-    await openAccountMenu(page);
-    await expect(langSwitcher).toBeVisible();
-
-    await page.click('a[href="/nodes"]');
-    await page.waitForTimeout(500);
-
-    await openAccountMenu(page);
-    await expect(langSwitcher).toBeVisible();
+  test("loads page resources without unrelated business namespaces", async ({ page }) => {
+    const requests: string[] = [];
+    page.on('request', request => { if (request.url().includes('/locales/')) requests.push(request.url()); });
+    await page.locator('a[href="/nodes"]').click();
+    await expect(page.locator('h1')).toHaveText('Nodes');
+    expect(requests.some(url => url.endsWith('/en/nodes.json'))).toBe(true);
+    expect(requests.some(url => /\/(features|backup|replica|roles|updates)\.json/.test(url))).toBe(false);
   });
 });

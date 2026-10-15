@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useErrorHandler } from "../lib/useErrorHandler";
+
 /* eslint-disable i18next/no-literal-string -- Template enums and accessibility/form attributes are non-copy literals; visible copy uses t(). */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/vue-query";
 import {
@@ -23,12 +25,11 @@ import { computed, ref, watch } from "vue";
 import ConfirmDialog from "../components/ConfirmDialog.vue";
 import Drawer from "../components/Drawer.vue";
 import FreshnessBadge from "../components/FreshnessBadge.vue";
-import { LIVE, STALE, UNKNOWN, formatAge, type Freshness } from "../lib/freshness";
+import { LIVE, STALE, UNKNOWN, type Freshness } from "../lib/freshness";
 import { newOperationId } from "../lib/opid";
 import { useAlertClient } from "../lib/rpc/alert";
 import { session } from "../lib/session";
 import { useI18n } from "../lib/useI18n";
-import { formatRemoteError } from "./processView";
 
 const CHANNEL_TYPES = ["WEB", "WEBHOOK", "EMAIL", "WECOM", "DINGTALK", "SLACK"] as const;
 const SECRET_KEYS = new Set(["hmac_secret", "password", "secret"]);
@@ -91,7 +92,8 @@ type ChannelRow = {
   summary: string;
 };
 
-const { t } = useI18n();
+const { t, formatAge } = useI18n();
+const { formatError } = useErrorHandler();
 const client = useAlertClient();
 const queryClient = useQueryClient();
 
@@ -435,10 +437,10 @@ const lastRefresh = computed(() => {
   const value = Number(listQuery.dataUpdatedAt.value ?? 0);
   return value ? formatAge(Date.now(), value) : t("alert.notAvailable");
 });
-const listError = computed(() => (listQuery.error.value ? formatRemoteError(listQuery.error.value) : ""));
+const listError = computed(() => (listQuery.error.value ? formatError(listQuery.error.value) : ""));
 const settingsError = computed(() => {
   const error = channelsQuery.error.value ?? policyQuery.error.value;
-  return error ? formatRemoteError(error) : "";
+  return error ? formatError(error) : "";
 });
 const detailTitle = computed(() => {
   const row = detailRow.value;
@@ -513,7 +515,7 @@ async function refreshAlerts(): Promise<void> {
   try {
     await listQuery.refetch();
   } catch (error) {
-    notify("error", formatRemoteError(error));
+    notify("error", formatError(error));
   }
 }
 
@@ -531,7 +533,7 @@ async function openDetail(row: AlertRow): Promise<void> {
       detailRow.value = mapEntry(response.entry as AlertEntryInput, 0);
     }
   } catch (error) {
-    detailError.value = formatRemoteError(error);
+    detailError.value = formatError(error);
   } finally {
     detailLoading.value = false;
   }
@@ -666,7 +668,7 @@ const putChannelMut = useMutation({
     notify("success", t("alert.channelSaved"));
     await queryClient.invalidateQueries({ queryKey: ["alert-channels"] });
   },
-  onError: (error: unknown) => notify("error", formatRemoteError(error)),
+  onError: (error: unknown) => notify("error", formatError(error)),
 });
 
 const testChannelMut = useMutation({
@@ -676,7 +678,7 @@ const testChannelMut = useMutation({
       channelId: id,
     }),
   onSuccess: () => notify("success", t("alert.channelTestSent")),
-  onError: (error: unknown) => notify("error", formatRemoteError(error)),
+  onError: (error: unknown) => notify("error", formatError(error)),
   onSettled: () => {
     testingChannelId.value = "";
   },
@@ -693,7 +695,7 @@ const deleteChannelMut = useMutation({
     notify("success", t("alert.channelDeleted"));
     await queryClient.invalidateQueries({ queryKey: ["alert-channels"] });
   },
-  onError: (error: unknown) => notify("error", formatRemoteError(error)),
+  onError: (error: unknown) => notify("error", formatError(error)),
 });
 
 const putPolicyMut = useMutation({
@@ -717,7 +719,7 @@ const putPolicyMut = useMutation({
     notify("success", t("alert.policySaved"));
     await queryClient.invalidateQueries({ queryKey: ["alert-policy"] });
   },
-  onError: (error: unknown) => notify("error", formatRemoteError(error)),
+  onError: (error: unknown) => notify("error", formatError(error)),
 });
 
 const acting = computed(
@@ -1742,7 +1744,6 @@ h3 {
   color: var(--color-muted);
   font-size: 0.8rem;
 }
-
 
 
 .settings-empty {

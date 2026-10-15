@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import { useErrorHandler } from "../lib/useErrorHandler";
+
 import { useQuery } from "@tanstack/vue-query";
 import { computed, ref } from "vue";
 import { Search, X } from "lucide-vue-next";
 import { useUserClient } from "../lib/rpc/access";
 import { useI18n } from "../lib/useI18n";
-import { formatRemoteError } from "../pages/processView";
 
 const props = defineProps<{
   modelValue?: string;
@@ -15,7 +16,8 @@ const emit = defineEmits<{
   "update:modelValue": [value: string];
 }>();
 
-const { t } = useI18n();
+const { t } = useI18n(["roles", "users"]);
+const { formatError } = useErrorHandler();
 const client = useUserClient();
 const search = ref("");
 
@@ -90,7 +92,7 @@ function clearSelection(): void {
 
     <p v-if="query.isPending.value" class="selector-message">{{ t("users.loading") }}</p>
     <p v-else-if="query.error.value" class="selector-message error" role="alert">
-      {{ formatRemoteError(query.error.value) }}
+      {{ formatError(query.error.value) }}
     </p>
     <fieldset v-else class="user-options">
       <legend class="sr-only">{{ t("roles.grant.selectUser") }}</legend>

@@ -78,7 +78,10 @@
       "healthy": "健康",
       "unhealthy": "不健康",
       "versions": "版本",
-      "updateAvailable": "可更新"
+      "updateAvailable": "可更新",
+      "degradedBanner": "Agent 已降级：本地存储异常，业务进程不会被主动停止。",
+      "quorum": "达到法定多数",
+      "noQuorum": "未达到法定多数"
     },
     "workload": {
       "title": "工作负载",
@@ -314,5 +317,17 @@
     "selectorAgentGroup": "代理分组 ID",
     "processIdsPlaceholder": "例如 proc-api, proc-worker，也可每行一个",
     "configUpdateCli": "CONFIG_UPDATE 请使用 CLI：procmesh batch create --type apply --file <spec.yaml>（V1.1 config overlay 走 CLI --file）"
+  },
+  "language": {
+    "loading": "正在加载翻译…",
+    "loadFailed": "部分翻译加载失败，暂时显示可用的英文文案。请重试以恢复所选语言。",
+    "retry": "重试加载翻译"
+  },
+  "relativeTime": {
+    "unknown": "未知",
+    "seconds": "{{count}} 秒前",
+    "minutes": "{{count}} 分钟前",
+    "hours": "{{count}} 小时前",
+    "days": "{{count}} 天前"
   }
 }

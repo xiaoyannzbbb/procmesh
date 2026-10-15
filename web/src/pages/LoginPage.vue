@@ -5,12 +5,13 @@ import { saveCsrf, useAuthClient } from "../lib/session";
 import { useI18n } from "../lib/useI18n";
 import { useErrorHandler } from "../lib/useErrorHandler";
 import BrandMark from "../components/BrandMark.vue";
+import LanguageSwitcher from "../components/LanguageSwitcher.vue";
 
 const { t } = useI18n();
 const { formatError } = useErrorHandler();
 const username = ref("");
 const password = ref("");
-const error = ref("");
+const error = ref<unknown>(null);
 const pending = ref(false);
 const router = useRouter();
 const route = useRoute();
@@ -28,7 +29,7 @@ async function onSubmit(): Promise<void> {
   if (!username.value.trim() || password.value === "") {
     return;
   }
-  error.value = "";
+  error.value = null;
   pending.value = true;
   try {
     const resp = await client.login({
@@ -38,7 +39,7 @@ async function onSubmit(): Promise<void> {
     saveCsrf(resp.csrfToken);
     await router.replace(nextPath());
   } catch (err) {
-    error.value = formatError(err);
+    error.value = err;
   } finally {
     pending.value = false;
   }
@@ -52,6 +53,7 @@ async function onSubmit(): Promise<void> {
         <BrandMark :size="32" />
         <h1>{{ t("login.title") }}</h1>
       </div>
+      <LanguageSwitcher class="login-language" />
       <label class="field">
         {{ t("login.username") }}
         <input v-model="username" class="input" name="username" type="text" autocomplete="username" />
@@ -60,7 +62,7 @@ async function onSubmit(): Promise<void> {
         {{ t("login.password") }}
         <input v-model="password" class="input" name="password" type="password" autocomplete="current-password" />
       </label>
-      <p v-if="error" class="login-error" role="alert">{{ error }}</p>
+      <p v-if="error" class="login-error" role="alert">{{ formatError(error) }}</p>
       <button class="btn btn-primary" type="submit" :disabled="pending">{{ t("actions.signIn") }}</button>
     </form>
   </div>
@@ -97,6 +99,15 @@ async function onSubmit(): Promise<void> {
   margin: 0;
   font-size: 1.25rem;
   font-weight: 600;
+}
+.login-language :deep(button) {
+  flex: 1;
+}
+.login-language :deep(.lang-code) {
+  display: none;
+}
+.login-language :deep(.lang-name) {
+  margin-left: 0;
 }
 .field {
   display: flex;

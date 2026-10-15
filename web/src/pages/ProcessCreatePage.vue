@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useErrorHandler } from "../lib/useErrorHandler";
+
 import { useQuery, useQueryClient } from "@tanstack/vue-query";
 import { computed, nextTick, ref, watch, type ComponentPublicInstance } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -15,7 +17,7 @@ import { useProcessClient } from "../lib/rpc/process";
 import { session } from "../lib/session";
 import { useI18n } from "../lib/useI18n";
 import { mapNode, type NodeView } from "./clusterView";
-import { formatRemoteError } from "./processView";
+
 import ProcessConfigForm from "./ProcessConfigForm.vue";
 import {
   emptyProcessConfigForm,
@@ -42,7 +44,8 @@ const EDITOR_IDS = {
 } as const;
 type EditorMode = "form" | "yaml";
 
-const { t } = useI18n();
+const { t, formatAge } = useI18n(["processConfig", "processes"]);
+const { formatError } = useErrorHandler();
 const route = useRoute();
 const router = useRouter();
 const nodes = useNodeClient();
@@ -79,7 +82,7 @@ const nodeViews = computed(() => {
 
 const nodesLoading = computed(() => nodesQuery.isPending.value && !nodesQuery.data.value);
 const nodesError = computed(() => (
-  nodesQuery.error.value ? formatRemoteError(nodesQuery.error.value) : ""
+  nodesQuery.error.value ? formatError(nodesQuery.error.value) : ""
 ));
 const selectedOwnerCount = computed(() => selectedOwnerIds.value.length);
 
@@ -254,7 +257,7 @@ async function onSubmit(): Promise<void> {
         );
         created.push(`${out.spec?.name || spec.name}@${nodeId}`);
       } catch (err) {
-        failures.push(`${nodeId}: ${formatRemoteError(err)}`);
+        failures.push(`${nodeId}: ${formatError(err)}`);
       }
     }
   } finally {
@@ -379,7 +382,7 @@ async function onSubmit(): Promise<void> {
                 <span class="owner-id">{{ t("processes.create.ownerNodeId") }} · {{ node.nodeId }}</span>
                 <span class="owner-meta">
                   <FreshnessBadge :status="node.freshness" />
-                  <span>{{ node.lastUpdated }}</span>
+                  <span>{{ formatAge(Date.now(), node.lastUpdatedUnixMs) }}</span>
                   <span>{{ t("processes.create.ownerProcesses", { count: node.processCount }) }}</span>
                 </span>
                 <span

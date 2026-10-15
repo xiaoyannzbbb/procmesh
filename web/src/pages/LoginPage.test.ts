@@ -1,10 +1,14 @@
-import { mount } from "@vue/test-utils";
+import { flushPromises, mount } from "@vue/test-utils";
 import { createMemoryHistory, createRouter } from "vue-router";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { defineComponent, h } from "vue";
 import LoginPage from "./LoginPage.vue";
 import { I18NextVue } from "../lib/i18n";
 import i18next from 'i18next';
+import enErrors from '../../public/locales/en/errors.json';
+import zhErrors from '../../public/locales/zh/errors.json';
+import { Code, ConnectError } from '@connectrpc/connect';
+import { ErrorInfoSchema } from '../gen/procmesh/v1/errors_pb';
 
 const Blank = defineComponent({ setup: () => () => h("div") });
 
@@ -16,6 +20,7 @@ testI18n.init({
   supportedLngs: ['en', 'zh'],
   resources: {
     en: {
+      errors: enErrors,
       common: {
         login: {
           title: 'ProcMesh',
@@ -31,6 +36,7 @@ testI18n.init({
       }
     },
     zh: {
+      errors: zhErrors,
       common: {
         login: {
           title: 'ProcMesh',
@@ -70,6 +76,26 @@ async function mountLogin(provide: Record<string, unknown> = {}) {
 }
 
 describe("LoginPage", () => {
+  beforeEach(async () => {
+    localStorage.clear();
+    await testI18n.changeLanguage('en');
+  });
+
+  it("switches language before login without submitting or clearing credentials", async () => {
+    const login = vi.fn();
+    const wrapper = await mountLogin({ authClient: { login } });
+    await wrapper.get('input[name="username"]').setValue('admin');
+    await wrapper.get('input[name="password"]').setValue('secret');
+    await wrapper.get('[data-testid="lang-zh"]').trigger('click');
+    await flushPromises();
+
+    expect(wrapper.text()).toContain('用户名');
+    expect(wrapper.get('[data-testid="lang-zh"]').attributes('aria-pressed')).toBe('true');
+    expect(wrapper.get('input[name="password"]').element.value).toBe('secret');
+    expect(login).not.toHaveBeenCalled();
+    expect(localStorage.getItem('procmesh_language')).toBe('zh');
+    expect(document.documentElement.lang).toBe('zh');
+  });
   it("renders Username, Password, and a submit button", async () => {
     const wrapper = await mountLogin();
     expect(wrapper.text()).toContain("Username");
@@ -89,15 +115,21 @@ describe("LoginPage", () => {
     expect(login).not.toHaveBeenCalled();
   });
 
-  it("shows Connect error phrases on failed login", async () => {
-    const login = vi.fn().mockRejectedValue(new Error("[permission_denied] DENIED: invalid credentials"));
+  it("localizes the real failed-login response and updates it after switching", async () => {
+    const login = vi.fn().mockRejectedValue(new ConnectError('invalid credentials', Code.Unauthenticated, undefined, [{
+      desc: ErrorInfoSchema, value: { code: 'INVALID_CREDENTIALS', message: 'invalid credentials' },
+    }]));
     const wrapper = await mountLogin({ authClient: { login } });
     await wrapper.get('input[name="username"]').setValue("admin");
     await wrapper.get('input[name="password"]').setValue("wrong");
     await wrapper.get("form").trigger("submit");
     await wrapper.vm.$nextTick();
     expect(login).toHaveBeenCalled();
-    expect(wrapper.text()).toContain("invalid credentials");
+    await flushPromises();
+    expect(wrapper.get('[role="alert"]').text()).toBe('Invalid username or password');
+    await wrapper.get('[data-testid="lang-zh"]').trigger('click');
+    await flushPromises();
+    expect(wrapper.get('[role="alert"]').text()).toBe(zhErrors.INVALID_CREDENTIALS);
   });
 
   it("renders login form in English", async () => {

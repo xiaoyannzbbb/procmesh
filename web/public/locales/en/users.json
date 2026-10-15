@@ -1,0 +1,47 @@
+{
+  "users": {
+    "title": "Users",
+    "loading": "Loading…",
+    "noUsers": "No users",
+    "table": {
+      "username": "Username",
+      "display": "Display",
+      "email": "Email",
+      "roles": "Roles",
+      "status": "Status",
+      "lastLogin": "Last login",
+      "actions": "Actions"
+    },
+    "disable": "Disable",
+    "enable": "Enable",
+    "disableCurrentUser": "You cannot disable your current account",
+    "disableLastSuperAdmin": "You cannot disable the last active super admin",
+    "disableConfirmTitle": "Disable user?",
+    "disableConfirmMessage": "Disable {{name}}? Their sessions and API tokens will stop working.",
+    "disableConfirm": "Disable user",
+    "disableSuccess": "User disabled",
+    "enableSuccess": "User enabled. Previous sessions and API tokens remain revoked.",
+    "roles": {
+      "loading": "Loading roles…",
+      "unavailable": "Role data unavailable",
+      "loadError": "Could not load role data: {{error}}"
+    },
+    "createUser": {
+      "title": "Create user",
+      "username": "Username",
+      "password": "Password",
+      "passwordHint": "At least 10 characters",
+      "display": "Display",
+      "email": "Email",
+      "create": "Create user",
+      "success": "User created"
+    },
+    "bindRole": {
+      "action": "Bind role",
+      "title": "Bind role to user",
+      "user": "Selected user",
+      "submit": "Bind role",
+      "success": "Role bound"
+    }
+  }
+}

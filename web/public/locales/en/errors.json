@@ -14,5 +14,18 @@
   "TIMEOUT": "Operation timed out after {{seconds}}s",
   "DUPLICATE_NODE_ID": "Node ID {{nodeId}} already exists",
   "DEGRADED": "Agent is in degraded mode: {{reason}}",
-  "UNKNOWN_ERROR": "An unexpected error occurred"
+  "UNKNOWN_ERROR": "An unexpected error occurred",
+  "NOT_FOUND": "The requested resource was not found",
+  "INVALID": "The request is invalid",
+  "RATE_LIMITED": "Too many requests. Try again later",
+  "INCOMPATIBLE_VERSION": "The agent version is incompatible",
+  "generic": {
+    "PROCESS_NOT_FOUND": "The process was not found",
+    "CONFLICT": "Configuration conflict. Refresh the configuration and try again",
+    "UNAVAILABLE": "The target agent is unavailable",
+    "DENIED": "Permission denied",
+    "TIMEOUT": "The operation timed out",
+    "DUPLICATE_NODE_ID": "The node ID already exists",
+    "DEGRADED": "The agent is in degraded mode"
+  }
 }

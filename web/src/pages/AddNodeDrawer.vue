@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useErrorHandler } from "../lib/useErrorHandler";
+
 /* eslint-disable i18next/no-literal-string -- Enum values and CLI syntax are protocol literals. */
 import { Code, ConnectError } from "@connectrpc/connect";
 import { Check, Clipboard, LoaderCircle, Network, Plus, RefreshCw, ShieldAlert, Terminal } from "lucide-vue-next";
@@ -12,7 +14,7 @@ import { newOperationId } from "../lib/opid";
 import { useNodeClient } from "../lib/rpc/cluster";
 import { session } from "../lib/session";
 import { useI18n } from "../lib/useI18n";
-import { formatRemoteError } from "./processView";
+
 import {
   buildCustomServerJoinTemplate,
   buildJoinCommand,
@@ -44,7 +46,8 @@ const emit = defineEmits<{
   refresh: [];
 }>();
 
-const { t, currentLanguage } = useI18n();
+const { t, currentLanguage } = useI18n(["nodes"]);
+const { formatError } = useErrorHandler();
 const client = useNodeClient();
 const selectedNodeId = ref("");
 const duration = ref("1");
@@ -201,7 +204,7 @@ function displayCreateError(error: unknown): string {
   if (appCode(error) === "TIMEOUT") {
     return t("nodes.add.createTimeout");
   }
-  const detail = formatRemoteError(error);
+  const detail = formatError(error);
   return t("nodes.add.createFailed", { detail });
 }
 

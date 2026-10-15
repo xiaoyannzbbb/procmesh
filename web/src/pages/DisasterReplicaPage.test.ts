@@ -169,6 +169,7 @@ beforeEach(async () => {
     fallbackLng: "en",
     resources: {
       en: {
+        replica: { replica: replicaI18n },
         common: {
           nav: { disasterReplica: "Disaster replica" },
           common: { noData: "No data available" },
@@ -832,7 +833,7 @@ describe("DisasterReplicaPage", () => {
     const { wrapper } = await mountPage({ verifyError: new Error("verify unavailable") });
     await wrapper.get('[data-action="verify"]').trigger("click");
     await flushPromises();
-    expect(wrapper.get(".toast-error").text()).toContain("verify unavailable");
+    expect(wrapper.get(".toast-error").text()).toContain("An unexpected error occurred");
     expect(wrapper.find("p.error").exists()).toBe(false);
   });
 
@@ -964,7 +965,7 @@ describe("DisasterReplicaPage", () => {
     await wrapper.vm.$nextTick();
 
     const alert = wrapper.get("[data-restore-dialog]").get('[role="alert"]');
-    expect(alert.text()).toContain("Cannot prepare restore: UNAVAILABLE");
+    expect(alert.text()).toContain("Cannot prepare restore: The target agent is unavailable");
     expect(alert.text()).not.toContain("Owner is unavailable");
   });
 

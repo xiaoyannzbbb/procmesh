@@ -101,7 +101,7 @@ const TARGET_STATUS_KEYS = {
   CANCELLED: "updates.jobs.target.CANCELLED",
 } as const;
 
-const { t } = useI18n();
+const { t } = useI18n(["updates"]);
 const route = useRoute();
 const queryClient = useQueryClient();
 const client = useUpdateClient();

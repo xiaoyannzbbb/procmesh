@@ -41,10 +41,10 @@ const coreFiles = collectManifestFiles(["index.html"]);
 coreFiles.add("index.html");
 
 const localeFiles = {
-  en: ["locales/en/common.json", "locales/en/errors.json"],
+  // English core resources are bundled into the entry and counted by the
+  // manifest. Only the Chinese core adds runtime locale requests.
+  en: [],
   zh: [
-    "locales/en/common.json",
-    "locales/en/errors.json",
     "locales/zh/common.json",
     "locales/zh/errors.json",
   ],

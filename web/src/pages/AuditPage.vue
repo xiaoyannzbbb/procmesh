@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useErrorHandler } from "../lib/useErrorHandler";
+
 /* eslint-disable i18next/no-literal-string -- Template enum values and accessibility attributes are not visible copy. */
 import { useQuery } from "@tanstack/vue-query";
 import {
@@ -20,7 +22,6 @@ import { LIVE, STALE, UNKNOWN, type Freshness } from "../lib/freshness";
 import { useAuditClient } from "../lib/rpc/audit";
 import { useAudit } from "../lib/useAudit";
 import { useI18n } from "../lib/useI18n";
-import { formatRemoteError } from "./processView";
 
 const PAGE_SIZE_OPTIONS = [25, 50, 100] as const;
 const SUCCESS_RESULTS = new Set(["OK", "SUCCESS"]);
@@ -69,7 +70,8 @@ type AuditRow = {
   unavailable: boolean;
 };
 
-const { t, currentLanguage } = useI18n();
+const { t, currentLanguage } = useI18n(["auditPage"]);
+const { formatError } = useErrorHandler();
 const { formatAuditAction, formatAuditResult } = useAudit();
 const client = useAuditClient();
 
@@ -229,7 +231,7 @@ const hasQueryData = computed(() => Boolean(query.data.value));
 const isFiltered = computed(
   () => Boolean(appliedResource.value || targetNode.value || searchQuery.value.trim() || actionFilter.value !== "ALL" || resultFilter.value !== "ALL"),
 );
-const errorText = computed(() => (query.error.value ? formatRemoteError(query.error.value) : ""));
+const errorText = computed(() => (query.error.value ? formatError(query.error.value) : ""));
 const lastRefresh = computed(() => formatMs(query.dataUpdatedAt.value));
 
 function applyResource(): void {

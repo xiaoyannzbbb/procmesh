@@ -158,7 +158,7 @@ func TestEmbed_LazyBackupAssets(t *testing.T) {
 		"zh": "备份时间",
 	} {
 		t.Run(locale, func(t *testing.T) {
-			body, err := dist.ReadFile("dist/locales/" + locale + "/features.json")
+			body, err := dist.ReadFile("dist/locales/" + locale + "/backup.json")
 			require.NoError(t, err)
 
 			var messages map[string]any

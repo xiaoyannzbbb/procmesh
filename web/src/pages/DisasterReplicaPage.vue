@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { LocalizedError, useErrorHandler } from "../lib/useErrorHandler";
+
 import { useMutation, useQuery, useQueryClient } from "@tanstack/vue-query";
 import { Code, ConnectError } from "@connectrpc/connect";
 import { ArchiveRestore, ArrowRight, CopyPlus, ShieldCheck, TriangleAlert, X } from "lucide-vue-next";
@@ -7,13 +9,12 @@ import Drawer from "../components/Drawer.vue";
 import FreshnessBadge from "../components/FreshnessBadge.vue";
 import Toast from "../components/Toast.vue";
 import { appMessage } from "../lib/connecterr";
-import { LIVE, STALE, UNKNOWN, formatAge, type Freshness } from "../lib/freshness";
+import { LIVE, STALE, UNKNOWN, type Freshness } from "../lib/freshness";
 import { newOperationId } from "../lib/opid";
 import { useReplicationClient } from "../lib/rpc/replication";
 import { timezoneLabel, timezonePickerOptions } from "../lib/timezones";
 import { session } from "../lib/session";
 import { useI18n } from "../lib/useI18n";
-import { formatRemoteError } from "./processView";
 
 type TopologyNode = {
   nodeId?: string;
@@ -144,7 +145,8 @@ type RestoreProcessResult = {
   error?: string;
 };
 
-const { t } = useI18n();
+const { t, formatAge } = useI18n(["replica"]);
+const { formatError } = useErrorHandler();
 const POLL_MS = 5000;
 const NUMERIC_INPUT_MODE = "numeric" as const;
 const PREVIEW_PANEL_STYLE = { width: "min(100%, 56rem)", maxHeight: "90vh" } as const;
@@ -410,7 +412,7 @@ async function prepareRestore(): Promise<void> {
     restorePrepareError.value =
       isOwnerUnreachable(error)
         ? t("replica.ownerUnavailable")
-        : formatRemoteError(error);
+        : formatError(error);
   } finally {
     restorePreparing.value = false;
   }
@@ -518,7 +520,7 @@ async function onConfirmRestore(): Promise<void> {
     }
     await invalidateReplica();
   } catch (error) {
-    actionError.value = formatRemoteError(error);
+    actionError.value = formatError(error);
   } finally {
     restoreExecuting.value = false;
   }
@@ -604,7 +606,7 @@ const errorText = computed(() => {
   if (!err || hasStale.value) {
     return "";
   }
-  return formatRemoteError(err);
+  return formatError(err);
 });
 
 const routeRows = computed(() =>
@@ -718,7 +720,6 @@ function statusClass(status: string | undefined): string {
   }
   return "status-unknown";
 }
-
 
 function formatUnix(unix: bigint | number | undefined): string {
   const n = unixNumber(unix);
@@ -978,7 +979,7 @@ const generateMut = useMutation({
     actionError.value = "";
   },
   onError: (err: unknown) => {
-    actionError.value = formatRemoteError(err);
+    actionError.value = formatError(err);
   },
 });
 
@@ -1004,7 +1005,7 @@ const applyMut = useMutation({
       if (asBigInt(refreshed.draftRevision) !== asBigInt(current.draftRevision)) {
         draft.value = refreshed;
         replaceCurrent.value = false;
-        throw new Error(t("replica.topologyChanged"));
+        throw new LocalizedError("replica:replica.topologyChanged");
       }
       current = {
         ...refreshed,
@@ -1032,7 +1033,7 @@ const applyMut = useMutation({
     await invalidateReplica();
   },
   onError: (err: unknown) => {
-    actionError.value = formatRemoteError(err);
+    actionError.value = formatError(err);
   },
 });
 
@@ -1046,7 +1047,7 @@ const retryMut = useMutation({
     await invalidateReplica();
   },
   onError: (err: unknown) => {
-    actionError.value = formatRemoteError(err);
+    actionError.value = formatError(err);
   },
 });
 
@@ -1062,7 +1063,7 @@ const verifyMut = useMutation({
     showToast.value = true;
   },
   onError: (err: unknown) => {
-    toastMessage.value = formatRemoteError(err);
+    toastMessage.value = formatError(err);
     toastType.value = "error";
     showToast.value = true;
   },
@@ -1079,7 +1080,7 @@ const startRunMut = useMutation({
     await invalidateReplica();
   },
   onError: (err: unknown) => {
-    actionError.value = formatRemoteError(err);
+    actionError.value = formatError(err);
   },
 });
 

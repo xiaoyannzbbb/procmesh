@@ -14,7 +14,7 @@ const MIN_PASSWORD = 10;
 type PasswordField = "current" | "new" | "confirm";
 type FormErrors = Record<PasswordField, string>;
 
-const { t } = useI18n();
+const { t } = useI18n(["profile"]);
 const { formatError } = useErrorHandler();
 const client = useAuthClient();
 
