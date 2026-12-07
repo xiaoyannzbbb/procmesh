@@ -14,6 +14,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"connectrpc.com/connect"
@@ -364,6 +365,8 @@ func Run(ctx context.Context, opt Options) error {
 		EnableCompression: cfg.Gossip.Compression,
 		Logger:            logger.With("component", "gossip"),
 		WorkloadFetcher:   agentWorkloadFetcher{forwarder: fwd},
+		SuspectAfter:      cfg.Gossip.SuspectAfter,
+		RecoveryAllowed:   src.recoveryAllowed,
 	})
 	if err != nil {
 		return fmt.Errorf("start mesh: %w", err)
@@ -765,6 +768,16 @@ func serveHTTP(ctx context.Context, opt Options, mgr *process.Manager, logs *log
 		process:     processRemotePolicy(src),
 		updateLocal: updateLocal,
 	}
+	if src != nil {
+		src.setRecoveryMemberAllowed(func(nodeID string) bool {
+			n := rt.control()
+			if n == nil {
+				return true
+			}
+			member, ok := n.View().Members[nodeID]
+			return !ok || member.Status != control.MemberRemoved && member.Status != control.MemberRevoked
+		})
+	}
 	rt.backup = newBackupEngine(opt, mgr, st, collector, rt, fwd)
 	rt.backupCoord = backup.NewCoordinator(backup.CoordinatorConfig{
 		Control:    raftBackupControl{runtime: rt},
@@ -1036,7 +1049,8 @@ func serveHTTP(ctx context.Context, opt Options, mgr *process.Manager, logs *log
 		}()
 	}
 
-	startAlertScanner(ctx, opt, mgr, st, mesh, collector, authSvc, rt, clusterDeps)
+	stopAlerts := startAlertScanner(ctx, opt, mgr, st, mesh, collector, authSvc, rt, clusterDeps)
+	defer stopAlerts()
 
 	errCh := make(chan error, 3)
 	go func() {
@@ -1070,6 +1084,7 @@ func serveHTTP(ctx context.Context, opt Options, mgr *process.Manager, logs *log
 			_ = pprofServer.Shutdown(shutCtx)
 		}
 		stopGossipPublisher()
+		stopAlerts()
 		rt.shutdown(shutCtx)
 		shutdownMesh(mesh)
 		if collector != nil {
@@ -1088,6 +1103,7 @@ func serveHTTP(ctx context.Context, opt Options, mgr *process.Manager, logs *log
 			_ = pprofServer.Shutdown(shutCtx)
 		}
 		stopGossipPublisher()
+		stopAlerts()
 		rt.shutdown(shutCtx)
 		shutdownMesh(mesh)
 		if collector != nil {
@@ -1253,10 +1269,12 @@ func lookupUser(name string) error {
 
 const alertScanInterval = 15 * time.Second
 
-func startAlertScanner(ctx context.Context, opt Options, mgr *process.Manager, st *store.Store, mesh *cluster.Mesh, collector *metrics.Collector, authSvc *auth.Service, rt *rpcRuntime, clusterDeps api.ClusterDeps) {
+func startAlertScanner(ctx context.Context, opt Options, mgr *process.Manager, st *store.Store, mesh *cluster.Mesh, collector *metrics.Collector, authSvc *auth.Service, rt *rpcRuntime, clusterDeps api.ClusterDeps) func() {
 	if st == nil {
-		return
+		return func() {}
 	}
+	ctx, cancel := context.WithCancel(ctx)
+	var workers sync.WaitGroup
 	eng := &alert.Engine{
 		Store:  st,
 		NodeID: clusterDeps.NodeID,
@@ -1279,6 +1297,18 @@ func startAlertScanner(ctx context.Context, opt Options, mgr *process.Manager, s
 			return out
 		},
 		Sender: &alert.ChannelSender{},
+		CanSend: func(rec store.AlertRecord) bool {
+			switch alert.Type(rec.Type) {
+			case alert.TypeAgentFailed, alert.TypeAgentSuspect, alert.TypeVersionMismatch, alert.TypeCertExpiring:
+				n := rt.control()
+				return n != nil && n.IsLeader() && n.HasQuorum()
+			case alert.TypeControlNoQuorum:
+				n := rt.control()
+				return n != nil && n.IsVoter()
+			default:
+				return true
+			}
+		},
 		OnSendError: func(ch control.AlertChannel, err error) {
 			opt.Logger.Warn("alert notification failed", "channel_id", ch.ChannelID, "channel_type", ch.Type, "error", err)
 		},
@@ -1287,12 +1317,16 @@ func startAlertScanner(ctx context.Context, opt Options, mgr *process.Manager, s
 			if err != nil {
 				payload = []byte(`{"channel_id":""}`)
 			}
-			_ = st.AppendAudit(context.Background(), store.AuditEvent{
+			auditCtx, auditCancel := context.WithTimeout(context.Background(), 2*time.Second)
+			defer auditCancel()
+			if err := st.AppendAudit(auditCtx, store.AuditEvent{
 				Action:   action,
 				Result:   result,
 				Resource: meta,
 				Metadata: payload,
-			})
+			}); err != nil && ctx.Err() == nil {
+				opt.Logger.Warn("alert notification audit failed", "error", err)
+			}
 		},
 	}
 	hostname, _ := os.Hostname()
@@ -1305,7 +1339,13 @@ func startAlertScanner(ctx context.Context, opt Options, mgr *process.Manager, s
 		Snapshot:  func() alert.NodeSample { return alertNodeSample(collector) },
 		Degraded:  rt.degradedFn(),
 	}
+	workers.Add(2)
 	go func() {
+		defer workers.Done()
+		eng.RunNotifications(ctx, func(err error) { opt.Logger.Warn("alert delivery queue failed", "error", err) })
+	}()
+	go func() {
+		defer workers.Done()
 		ticker := time.NewTicker(alertScanInterval)
 		defer ticker.Stop()
 		var manual <-chan struct{}
@@ -1339,6 +1379,7 @@ func startAlertScanner(ctx context.Context, opt Options, mgr *process.Manager, s
 			}
 		}
 	}()
+	return func() { cancel(); workers.Wait() }
 }
 
 func listAlertProcessSnaps(mgr *process.Manager) []alert.ProcessSnap {

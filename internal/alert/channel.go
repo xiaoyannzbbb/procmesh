@@ -88,7 +88,7 @@ func (e httpStatusError) Error() string {
 }
 
 func (s *ChannelSender) Send(ctx context.Context, ch control.AlertChannel, rec store.AlertRecord) error {
-	err := s.doSend(ctx, ch, rec)
+	err := SanitizeDeliveryError(ch, s.doSend(ctx, ch, rec))
 	if ch.Enabled && ch.Type != "" && ch.Type != "WEB" {
 		result := "ok"
 		if err != nil {
@@ -222,7 +222,9 @@ func (s *ChannelSender) sendEmail(ctx context.Context, ch control.AlertChannel, 
 	return s.withRetry(ctx, func() error {
 		dial := s.DialSMTP
 		if dial == nil {
-			dial = defaultDialSMTP
+			dial = func(host string, cfg EmailConfig) (smtpSendCloser, error) {
+				return defaultDialSMTPContext(ctx, host, cfg)
+			}
 		}
 		c, err := dial(host, cfg)
 		if err != nil {
@@ -254,7 +256,7 @@ func (s *ChannelSender) postJSON(ctx context.Context, rawURL string, headers map
 }
 
 func (s *ChannelSender) postJSONValidated(ctx context.Context, rawURL string, headers map[string]string, body []byte, validate func([]byte) error) error {
-	return s.withRetry(ctx, func() error {
+	err := s.withRetry(ctx, func() error {
 		req, err := http.NewRequestWithContext(ctx, http.MethodPost, rawURL, bytes.NewReader(body))
 		if err != nil {
 			return err
@@ -280,6 +282,13 @@ func (s *ChannelSender) postJSONValidated(ctx context.Context, rawURL string, he
 		}
 		return httpStatusError{code: resp.StatusCode}
 	})
+	if err == nil {
+		return nil
+	}
+	// Include the actual request credentials, including generated signatures,
+	// because a transport/provider can echo them outside the URL or header label.
+	config, _ := json.Marshal(webhookConfig{URL: rawURL, Headers: headers})
+	return SanitizeDeliveryError(control.AlertChannel{ConfigJSON: string(config)}, err)
 }
 
 func validateDingTalkResponse(body []byte) error {
@@ -321,11 +330,20 @@ func (s *ChannelSender) withRetry(ctx context.Context, fn func() error) error {
 		if last == nil {
 			return nil
 		}
+		ctxErr := ctx.Err()
+		if deadline, ok := ctx.Deadline(); ctxErr == nil && ok && !time.Now().Before(deadline) {
+			ctxErr = context.DeadlineExceeded
+		}
+		if ctxErr != nil {
+			return errors.Join(ctxErr, last)
+		}
 		if !retryable(last) {
 			return last
 		}
 		if i+1 < n {
-			s.sleep(retryBackoff(i))
+			if err := s.sleep(ctx, retryBackoff(i)); err != nil {
+				return errors.Join(err, last)
+			}
 		}
 	}
 	return last
@@ -342,12 +360,19 @@ func (s *ChannelSender) http() HTTPDoer {
 	return defaultHTTPClient
 }
 
-func (s *ChannelSender) sleep(d time.Duration) {
+func (s *ChannelSender) sleep(ctx context.Context, d time.Duration) error {
 	if s != nil && s.Sleep != nil {
 		s.Sleep(d)
-		return
+		return ctx.Err()
 	}
-	time.Sleep(d)
+	timer := time.NewTimer(d)
+	defer timer.Stop()
+	select {
+	case <-ctx.Done():
+		return ctx.Err()
+	case <-timer.C:
+		return nil
+	}
 }
 
 func retryBackoff(failedAttempt int) time.Duration {
@@ -377,6 +402,7 @@ func MapDeliveryError(err error) error {
 	if err == nil {
 		return nil
 	}
+	err = SanitizeDeliveryError(control.AlertChannel{}, err)
 	var coded *errcode.Error
 	if errors.As(err, &coded) {
 		return err
@@ -570,11 +596,43 @@ func formatRFC822(from string, to []string, subject string, body []byte) []byte 
 }
 
 func defaultDialSMTP(host string, cfg EmailConfig) (smtpSendCloser, error) {
-	d := net.Dialer{Timeout: defaultSendTimeout}
-	conn, err := d.Dial("tcp", host)
+	return defaultDialSMTPContext(context.Background(), host, cfg)
+}
+
+type contextSMTPClient struct {
+	*smtp.Client
+	stop func() bool
+}
+
+func (c *contextSMTPClient) Close() error {
+	c.stop()
+	return c.Client.Close()
+}
+
+func defaultDialSMTPContext(ctx context.Context, host string, cfg EmailConfig) (smtpSendCloser, error) {
+	deadline := time.Now().Add(defaultSendTimeout)
+	if contextDeadline, ok := ctx.Deadline(); ok && contextDeadline.Before(deadline) {
+		deadline = contextDeadline
+	}
+	d := net.Dialer{Deadline: deadline}
+	conn, err := d.DialContext(ctx, "tcp", host)
 	if err != nil {
 		return nil, err
 	}
+	if err := conn.SetDeadline(deadline); err != nil {
+		_ = conn.Close()
+		return nil, err
+	}
+	// Closing the connection also interrupts a server that stalls during the
+	// greeting, TLS handshake, authentication, commands, or DATA body write.
+	stop := context.AfterFunc(ctx, func() { _ = conn.Close() })
+	keepOpen := false
+	defer func() {
+		if !keepOpen {
+			stop()
+			_ = conn.Close()
+		}
+	}()
 	name, _, splitErr := net.SplitHostPort(host)
 	if splitErr != nil || name == "" {
 		name = cfg.SMTPHost
@@ -598,5 +656,6 @@ func defaultDialSMTP(host string, cfg EmailConfig) (smtpSendCloser, error) {
 			return nil, err
 		}
 	}
-	return c, nil
+	keepOpen = true
+	return &contextSMTPClient{Client: c, stop: stop}, nil
 }

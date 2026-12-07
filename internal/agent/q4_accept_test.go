@@ -190,6 +190,9 @@ func TestQ4_FiveChannelsFakeServer(t *testing.T) {
 	}); err != nil {
 		t.Fatalf("observe: %v", err)
 	}
+	if err := eng.DeliverPending(context.Background()); err != nil {
+		t.Fatalf("deliver: %v", err)
+	}
 	if hookN.Load() < 1 || wecomN.Load() < 1 || dingN.Load() < 1 || slackN.Load() < 1 {
 		t.Fatalf("http hits hook=%d wecom=%d ding=%d slack=%d", hookN.Load(), wecomN.Load(), dingN.Load(), slackN.Load())
 	}

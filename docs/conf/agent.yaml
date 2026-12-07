@@ -54,6 +54,9 @@ gossip:
   advertise: ""
   # memberlist LZW 压缩会降低 Gossip 带宽，但显著增加小包的 CPU 和临时内存分配。默认：false。
   compression: false
+  # 对端 metadata 超过此时间未更新时标记 SUSPECT。默认 5s，允许 1s–5m。
+  # 此项不改变 memberlist 的失败检测，也不延长进程摘要的 LIVE 时效。
+  suspect_after: "5s"
 
 # Agent 间 mTLS RPC 通信地址。
 rpc:

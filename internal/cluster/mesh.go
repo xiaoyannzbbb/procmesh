@@ -22,7 +22,7 @@ import (
 // DefaultSuspectAfter is how long an ALIVE peer may go without LastUpdated
 // before Members() overlays StateSuspect. This is the mesh overlay, not the
 // AGENT_SUSPECT_TOO_LONG alert window (control.AlertPolicy.SuspectTooLongSec).
-const DefaultSuspectAfter = 2 * time.Second
+const DefaultSuspectAfter = 5 * time.Second
 
 // DefaultUpdateTimeout bounds a metadata publication so the Agent's
 // reconcile loop cannot be blocked indefinitely by Gossip dissemination.
@@ -39,13 +39,22 @@ type Config struct {
 	TestFast          bool         // short probe/gossip intervals for tests
 	EnableCompression bool         // false avoids memberlist's high per-packet LZW allocation
 	// SuspectAfter overlays StateSuspect on still-present ALIVE remotes whose
-	// LastUpdatedUnixMs is this old. Zero means DefaultSuspectAfter (2s).
+	// LastUpdatedUnixMs is this old. Zero means DefaultSuspectAfter (5s).
 	SuspectAfter time.Duration
 	// UpdateTimeout bounds UpdateNode dissemination. Zero means
 	// DefaultUpdateTimeout (2s).
 	UpdateTimeout   time.Duration
 	Now             func() time.Time
 	WorkloadFetcher WorkloadFetcher
+	// Transport overrides memberlist's network transport. Nil uses its default
+	// TCP/UDP transport; integration tests can gate real traffic during partitions.
+	Transport memberlist.Transport
+	// RecoveryAllowed gates automatic reconnection, first for the cached local
+	// identity (NodeID/BootID/GossipAddress/State) and then for the candidate.
+	// An unresolved seed has only GossipAddress.
+	// The callback runs outside mesh locks and must return promptly; callers can
+	// consult control-plane admission without consuming another join token.
+	RecoveryAllowed func(NodeSummary) bool
 }
 
 type Mesh struct {
@@ -67,6 +76,7 @@ type Mesh struct {
 	protocols        map[string]int
 	conflicts        map[string]struct{}
 	workloadSync     *workloadSyncer
+	recovery         *meshRecovery
 }
 
 func Start(cfg Config) (*Mesh, error) {
@@ -102,6 +112,7 @@ func Start(cfg Config) (*Mesh, error) {
 		protocols:        make(map[string]int),
 		conflicts:        make(map[string]struct{}),
 	}
+	m.recovery = newMeshRecovery(m)
 
 	conf := memberlist.DefaultLANConfig()
 	if cfg.TestFast {
@@ -115,6 +126,7 @@ func Start(cfg Config) (*Mesh, error) {
 		conf.TCPTimeout = 200 * time.Millisecond
 	}
 	conf.Name = localName
+	conf.Transport = cfg.Transport
 	m.leftRetention = conf.GossipToTheDeadTime
 	conf.EnableCompression = cfg.EnableCompression
 	conf.BindAddr = cfg.BindAddr
@@ -158,6 +170,7 @@ func Start(cfg Config) (*Mesh, error) {
 			"error", err,
 		)
 	}
+	go m.recovery.run()
 	return m, nil
 }
 
@@ -165,6 +178,10 @@ func (m *Mesh) Join(seeds []string) (int, error) {
 	if m.list == nil {
 		return 0, fmt.Errorf("cluster: mesh not started")
 	}
+	if m.leaving.Load() || m.recovery.stopped.Load() {
+		return 0, fmt.Errorf("cluster: mesh is stopping")
+	}
+	m.recovery.rememberSeeds(seeds)
 	return m.list.Join(seeds)
 }
 
@@ -176,6 +193,7 @@ func (m *Mesh) Leave(timeout time.Duration) error {
 	// memberlist v0.5.3 NotifyLeave passes &nodeState.Node; Node.State is
 	// never written (nodeState.State shadows it) so peers cannot use n.State.
 	m.leaving.Store(true)
+	m.recovery.stop()
 	up := timeout
 	if up <= 0 {
 		up = 500 * time.Millisecond
@@ -185,6 +203,9 @@ func (m *Mesh) Leave(timeout time.Duration) error {
 }
 
 func (m *Mesh) Shutdown() error {
+	if m.recovery != nil {
+		m.recovery.stop()
+	}
 	if m.workloadSync != nil {
 		m.workloadSync.stop()
 	}
@@ -543,6 +564,9 @@ func (m *Mesh) NotifyJoin(n *memberlist.Node) {
 		s.State = StateAlive
 	}
 	m.upsertMeta(s, true, "join")
+	if m.recovery != nil {
+		m.recovery.rememberPeer(n, true)
+	}
 }
 
 func (m *Mesh) NotifyLeave(n *memberlist.Node) {
@@ -584,6 +608,9 @@ func (m *Mesh) NotifyUpdate(n *memberlist.Node) {
 	}
 	s := summaryFromNode(n)
 	m.upsertMeta(s, false, "node_meta")
+	if m.recovery != nil {
+		m.recovery.rememberPeer(n, false)
+	}
 }
 
 func (m *Mesh) localSummary() NodeSummary {
@@ -683,6 +710,9 @@ func (m *Mesh) upsertMeta(s NodeSummary, revive bool, source string) {
 
 func (m *Mesh) setViewLocked(previousState State, current NodeSummary) {
 	m.view[current.NodeID] = current
+	if m.recovery != nil && terminalRecoveryState(current.State) {
+		m.recovery.observeTerminal(current)
+	}
 	if current.ProtocolVersion > 0 {
 		m.protocols[current.NodeID] = current.ProtocolVersion
 	}

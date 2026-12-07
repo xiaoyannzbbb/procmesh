@@ -24,10 +24,18 @@ const alertCols = `alert_id, fingerprint, type, severity, node_id, process_id, p
 // UpsertAlert inserts or updates an alert by fingerprint.
 // On conflict, alert_id and first_at are preserved; other fields are updated.
 func (s *Store) UpsertAlert(ctx context.Context, rec AlertRecord) error {
+	return upsertAlert(ctx, s.db, rec, false)
+}
+
+type alertExecer interface {
+	ExecContext(context.Context, string, ...any) (sql.Result, error)
+}
+
+func upsertAlert(ctx context.Context, db alertExecer, rec AlertRecord, preserveDelivery bool) error {
 	if rec.AlertID == "" || rec.Fingerprint == "" {
 		return errcode.E(errcode.INVALID, "alert_id and fingerprint required")
 	}
-	_, err := s.db.ExecContext(ctx, `
+	_, err := db.ExecContext(ctx, `
 		INSERT INTO alerts(
 			alert_id, fingerprint, type, severity, node_id, process_id, payload_json,
 			state, first_at, last_at, notified_at, resolved_at, last_error
@@ -40,12 +48,12 @@ func (s *Store) UpsertAlert(ctx context.Context, rec AlertRecord) error {
 			payload_json = excluded.payload_json,
 			state = excluded.state,
 			last_at = excluded.last_at,
-			notified_at = excluded.notified_at,
+			notified_at = CASE WHEN ? THEN CASE WHEN alerts.state = excluded.state THEN alerts.notified_at ELSE NULL END ELSE excluded.notified_at END,
 			resolved_at = excluded.resolved_at,
-			last_error = excluded.last_error
+			last_error = CASE WHEN ? THEN CASE WHEN alerts.state = excluded.state THEN alerts.last_error ELSE '' END ELSE excluded.last_error END
 	`, rec.AlertID, rec.Fingerprint, rec.Type, rec.Severity, rec.NodeID, rec.ProcessID, rec.PayloadJSON,
 		rec.State, formatTime(rec.FirstAt), formatTime(rec.LastAt),
-		formatTime(rec.NotifiedAt), formatTime(rec.ResolvedAt), rec.LastError)
+		formatTime(rec.NotifiedAt), formatTime(rec.ResolvedAt), rec.LastError, preserveDelivery, preserveDelivery)
 	if err != nil {
 		return fmt.Errorf("upsert alert: %w", err)
 	}

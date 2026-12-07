@@ -154,6 +154,11 @@ func (s *AlertAPI) hopNode(ctx context.Context, req *connect.Request[procmeshv1.
 	if out == nil || out.Msg == nil {
 		return []*procmeshv1.AlertEntry{}, nil
 	}
+	for _, entry := range out.Msg.GetEntries() {
+		if rec := entry.GetAlert(); rec != nil {
+			rec.LastError = alert.SanitizeDeliveryErrorText(rec.LastError)
+		}
+	}
 	return out.Msg.GetEntries(), nil
 }
 
@@ -347,7 +352,11 @@ func (s *AlertAPI) TestAlertChannel(ctx context.Context, req *connect.Request[pr
 		LastAt:      now,
 	}
 	if err := sender.Send(ctx, ch, rec); err != nil {
-		return nil, ToConnect(alert.MapDeliveryError(err))
+		deliveryErr := alert.MapDeliveryError(alert.SanitizeDeliveryError(ch, err))
+		// ToConnect reuses an existing connect.Error found through errors.As.
+		// Build a new response here so an unwrapped sender error cannot bypass
+		// the safe delivery message or leak its original error details.
+		return nil, newConnectWithDetailCode(deliveryErr, string(CodeOf(deliveryErr)))
 	}
 	return connect.NewResponse(&procmeshv1.TestAlertChannelResponse{}), nil
 }
@@ -532,7 +541,7 @@ func alertRecordToProto(rec store.AlertRecord) *procmeshv1.Alert {
 		LastUnixMs:     timeUnixMilli(rec.LastAt),
 		NotifiedUnixMs: timeUnixMilli(rec.NotifiedAt),
 		ResolvedUnixMs: timeUnixMilli(rec.ResolvedAt),
-		LastError:      rec.LastError,
+		LastError:      alert.SanitizeDeliveryErrorText(rec.LastError),
 	}
 }
 

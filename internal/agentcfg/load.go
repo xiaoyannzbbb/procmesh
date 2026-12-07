@@ -132,9 +132,21 @@ type S3 struct {
 }
 
 type Gossip struct {
-	Listen      string
-	Advertise   string
-	Compression bool
+	Listen       string
+	Advertise    string
+	Compression  bool
+	SuspectAfter time.Duration
+}
+
+func DefaultGossip() Gossip {
+	return Gossip{SuspectAfter: 5 * time.Second}
+}
+
+func (g Gossip) Validate() error {
+	if g.SuspectAfter < time.Second || g.SuspectAfter > 5*time.Minute {
+		return errcode.E(errcode.INVALID, "gossip suspect_after must be 1s-5m")
+	}
+	return nil
 }
 
 type Pprof struct {
@@ -195,9 +207,10 @@ type diskFile struct {
 }
 
 type gossipFile struct {
-	Listen      string `yaml:"listen"`
-	Advertise   string `yaml:"advertise"`
-	Compression bool   `yaml:"compression"`
+	Listen       string  `yaml:"listen"`
+	Advertise    string  `yaml:"advertise"`
+	Compression  bool    `yaml:"compression"`
+	SuspectAfter *string `yaml:"suspect_after"`
 }
 
 type rpcFile struct {
@@ -290,7 +303,7 @@ func LoadAll(path string, required bool) (Config, error) {
 		if required {
 			return Config{}, errcode.E(errcode.INVALID, "config file not found")
 		}
-		return applyS3Env(Config{Disk: logmgr.DefaultPolicy(), Batch: DefaultBatch(), Update: DefaultUpdate()}), nil
+		return applyS3Env(Config{Disk: logmgr.DefaultPolicy(), Gossip: DefaultGossip(), Batch: DefaultBatch(), Update: DefaultUpdate()}), nil
 	}
 
 	b, err := os.ReadFile(path)
@@ -299,7 +312,7 @@ func LoadAll(path string, required bool) (Config, error) {
 			if required {
 				return Config{}, errcode.E(errcode.INVALID, "config file not found")
 			}
-			return applyS3Env(Config{Disk: logmgr.DefaultPolicy(), Batch: DefaultBatch(), Update: DefaultUpdate()}), nil
+			return applyS3Env(Config{Disk: logmgr.DefaultPolicy(), Gossip: DefaultGossip(), Batch: DefaultBatch(), Update: DefaultUpdate()}), nil
 		}
 		return Config{}, err
 	}
@@ -358,7 +371,7 @@ func LoadAll(path string, required bool) (Config, error) {
 	if err := upd.Validate(); err != nil {
 		return Config{}, err
 	}
-	cfg := Config{DataDir: f.DataDir, Listen: f.Listen, Advertise: f.Advertise, Disk: p, Batch: batch, Update: upd}
+	cfg := Config{DataDir: f.DataDir, Listen: f.Listen, Advertise: f.Advertise, Disk: p, Gossip: DefaultGossip(), Batch: batch, Update: upd}
 	if network := f.Network; network != nil {
 		cfg.Network.AdvertiseHost = network.AdvertiseHost
 	}
@@ -372,6 +385,16 @@ func LoadAll(path string, required bool) (Config, error) {
 		cfg.Gossip.Listen = g.Listen
 		cfg.Gossip.Advertise = g.Advertise
 		cfg.Gossip.Compression = g.Compression
+		if g.SuspectAfter != nil {
+			d, err := time.ParseDuration(*g.SuspectAfter)
+			if err != nil {
+				return Config{}, errcode.E(errcode.INVALID, "gossip suspect_after invalid")
+			}
+			cfg.Gossip.SuspectAfter = d
+		}
+	}
+	if err := cfg.Gossip.Validate(); err != nil {
+		return Config{}, err
 	}
 	if r := f.RPC; r != nil {
 		cfg.RPC.Listen = r.Listen

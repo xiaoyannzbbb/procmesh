@@ -44,6 +44,24 @@ type liveSource struct {
 	workloadVerifiedUnixMs int64
 	now                    func() time.Time
 	readWorkload           func(context.Context) ([]cluster.ProcessSummary, error)
+	recoveryMemberAllowed  func(string) bool
+}
+
+func (s *liveSource) setRecoveryMemberAllowed(allowed func(string) bool) {
+	s.mu.Lock()
+	s.recoveryMemberAllowed = allowed
+	s.mu.Unlock()
+}
+
+func (s *liveSource) recoveryAllowed(peer cluster.NodeSummary) bool {
+	switch peer.State {
+	case cluster.StateLeft, cluster.StateRemoved, cluster.StateRevoked:
+		return false
+	}
+	s.mu.RLock()
+	allowed := s.recoveryMemberAllowed
+	s.mu.RUnlock()
+	return peer.NodeID == "" || allowed == nil || allowed(peer.NodeID)
 }
 
 type nodeMetricsSource interface {

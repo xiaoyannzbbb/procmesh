@@ -3,6 +3,7 @@ package alert
 import (
 	"context"
 	"encoding/json"
+	"sync"
 	"time"
 
 	"github.com/xiaoyannzbbb/procmesh/internal/control"
@@ -27,15 +28,20 @@ type Sender interface {
 }
 
 type Engine struct {
-	Store       *store.Store
-	NodeID      string
-	NewID       func() string
-	Policy      func() control.AlertPolicy
-	Channels    func() []control.AlertChannel
-	Sender      Sender
-	Audit       func(action, result, meta string) // 可空
-	OnSendError func(ch control.AlertChannel, err error)
-	Now         func() time.Time
+	Store           *store.Store
+	NodeID          string
+	NewID           func() string
+	Policy          func() control.AlertPolicy
+	Channels        func() []control.AlertChannel
+	Sender          Sender
+	Audit           func(action, result, meta string) // 可空
+	OnSendError     func(ch control.AlertChannel, err error)
+	CanSend         func(store.AlertRecord) bool // revalidate cluster sender eligibility
+	Now             func() time.Time
+	DeliveryTimeout time.Duration
+	deliveryMu      sync.Mutex
+	wakeOnce        sync.Once
+	wake            chan struct{}
 }
 
 func (e *Engine) Observe(ctx context.Context, ev Event) (store.AlertRecord, error) {
@@ -74,6 +80,7 @@ func (e *Engine) Observe(ctx context.Context, ev Event) (store.AlertRecord, erro
 		notify = true
 	} else if rec.State == string(StateResolved) {
 		rec.LastAt = ev.At
+		notify = e.policy().NotifyOnResolve
 	} else {
 		rec.State = string(StateResolved)
 		rec.LastAt = ev.At
@@ -81,59 +88,20 @@ func (e *Engine) Observe(ctx context.Context, ev Event) (store.AlertRecord, erro
 		notify = e.policy().NotifyOnResolve
 	}
 
-	// Inbox first so a hung Send cannot drop the FIRING/RESOLVED row.
-	if err := e.Store.UpsertAlert(ctx, rec); err != nil {
+	channelIDs := make([]string, 0)
+	for _, ch := range e.channels() {
+		if ch.Enabled && ch.Type != "WEB" {
+			channelIDs = append(channelIDs, ch.ChannelID)
+		}
+	}
+	if err := e.Store.UpsertAlertAndQueue(ctx, rec, channelIDs, notify, time.Duration(e.policy().DedupWindowSec)*time.Second); err != nil {
 		return store.AlertRecord{}, err
 	}
-	if notify {
-		e.dispatch(ctx, &rec, ev)
-		if err := e.Store.UpsertAlert(ctx, rec); err != nil {
-			return store.AlertRecord{}, err
-		}
+	select {
+	case e.wakeChan() <- struct{}{}:
+	default:
 	}
-	return rec, nil
-}
-
-func (e *Engine) dispatch(ctx context.Context, rec *store.AlertRecord, ev Event) {
-	if e.Sender == nil {
-		return
-	}
-	window := time.Duration(e.policy().DedupWindowSec) * time.Second
-	if !rec.NotifiedAt.IsZero() && ev.At.Sub(rec.NotifiedAt) < window {
-		return
-	}
-
-	var lastErr error
-	attempted := false
-	anyOK := false
-	for _, ch := range e.channels() {
-		if !ch.Enabled || ch.Type == "WEB" {
-			continue
-		}
-		attempted = true
-		if err := e.Sender.Send(ctx, ch, *rec); err != nil {
-			lastErr = err
-			if e.OnSendError != nil {
-				e.OnSendError(ch, err)
-			}
-			if e.Audit != nil {
-				e.Audit("alert.send", "error", ch.ChannelID)
-			}
-			continue
-		}
-		anyOK = true
-		if e.Audit != nil {
-			e.Audit("alert.send", "ok", ch.ChannelID)
-		}
-	}
-	if anyOK {
-		rec.NotifiedAt = ev.At
-		rec.LastError = ""
-		return
-	}
-	if attempted && lastErr != nil {
-		rec.LastError = lastErr.Error()
-	}
+	return e.Store.GetAlertByFingerprint(ctx, fp)
 }
 
 func (e *Engine) policy() control.AlertPolicy {

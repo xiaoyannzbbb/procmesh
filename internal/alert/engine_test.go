@@ -54,17 +54,17 @@ func TestEngine_ReuseRowAndDedupWindow(t *testing.T) {
 		Now:    func() time.Time { return now },
 	}
 	ev := alert.Event{Type: alert.TypeProcessExit, NodeID: "n1", ProcessID: "p1", At: now, Firing: true}
-	r1, err := eng.Observe(ctx, ev)
+	r1, err := observeAndDeliver(ctx, eng, ev)
 	if err != nil || r1.AlertID != "a1" || snd.n != 1 {
 		t.Fatalf("first %+v n=%d err=%v", r1, snd.n, err)
 	}
 	ev.At = now.Add(time.Minute)
-	r2, err := eng.Observe(ctx, ev)
+	r2, err := observeAndDeliver(ctx, eng, ev)
 	if err != nil || r2.AlertID != "a1" || snd.n != 1 {
 		t.Fatalf("dedup %+v n=%d err=%v", r2, snd.n, err)
 	}
 	ev.At = now.Add(11 * time.Minute)
-	if _, err := eng.Observe(ctx, ev); err != nil || snd.n != 2 {
+	if _, err := observeAndDeliver(ctx, eng, ev); err != nil || snd.n != 2 {
 		t.Fatalf("window n=%d err=%v", snd.n, err)
 	}
 }
@@ -83,7 +83,7 @@ func TestEngine_InboxWithoutOutboundStillWrites(t *testing.T) {
 		Sender:   &recordingSender{},
 		Now:      func() time.Time { return time.Unix(1, 0).UTC() },
 	}
-	r, err := eng.Observe(ctx, alert.Event{Type: alert.TypeProcessFatal, NodeID: "n1", ProcessID: "p1", At: time.Unix(1, 0).UTC(), Firing: true})
+	r, err := observeAndDeliver(ctx, eng, alert.Event{Type: alert.TypeProcessFatal, NodeID: "n1", ProcessID: "p1", At: time.Unix(1, 0).UTC(), Firing: true})
 	if err != nil || r.State != string(alert.StateFiring) {
 		t.Fatalf("%+v %v", r, err)
 	}
@@ -113,13 +113,13 @@ func TestEngine_ResolveRespectsNotifyOnResolve(t *testing.T) {
 		Now:    func() time.Time { return now },
 	}
 	ev := alert.Event{Type: alert.TypeProcessExit, NodeID: "n1", ProcessID: "p1", At: now, Firing: true}
-	r1, err := eng.Observe(ctx, ev)
+	r1, err := observeAndDeliver(ctx, eng, ev)
 	if err != nil || r1.State != string(alert.StateFiring) || snd.n != 1 {
 		t.Fatalf("firing %+v n=%d err=%v", r1, snd.n, err)
 	}
 	ev.Firing = false
 	ev.At = now.Add(time.Second)
-	r2, err := eng.Observe(ctx, ev)
+	r2, err := observeAndDeliver(ctx, eng, ev)
 	if err != nil || r2.State != string(alert.StateResolved) || snd.n != 1 {
 		t.Fatalf("resolved %+v n=%d err=%v", r2, snd.n, err)
 	}
@@ -162,7 +162,7 @@ func TestEngine_HangingSendStillWritesInbox(t *testing.T) {
 		Now: func() time.Time { return time.Unix(1, 0).UTC() },
 	}
 	start := time.Now()
-	r, err := eng.Observe(ctx, alert.Event{
+	r, err := observeAndDeliver(ctx, eng, alert.Event{
 		Type: alert.TypeProcessFatal, NodeID: "n1", ProcessID: "p1",
 		At: time.Unix(1, 0).UTC(), Firing: true,
 	})
@@ -208,14 +208,14 @@ func TestEngine_AuditOnSendResult(t *testing.T) {
 		},
 		Now: func() time.Time { return now },
 	}
-	if _, err := eng.Observe(ctx, alert.Event{Type: alert.TypeProcessExit, NodeID: "n1", ProcessID: "p1", At: now, Firing: true}); err != nil {
+	if _, err := observeAndDeliver(ctx, eng, alert.Event{Type: alert.TypeProcessExit, NodeID: "n1", ProcessID: "p1", At: now, Firing: true}); err != nil {
 		t.Fatal(err)
 	}
 	if len(got) != 1 || got[0] != "alert.send:ok:c1" {
 		t.Fatalf("ok audit %v", got)
 	}
 	snd.errs = map[string]error{"c1": errors.New("boom")}
-	if _, err := eng.Observe(ctx, alert.Event{Type: alert.TypeProcessExit, NodeID: "n1", ProcessID: "p1", At: now.Add(11 * time.Minute), Firing: true}); err != nil {
+	if _, err := observeAndDeliver(ctx, eng, alert.Event{Type: alert.TypeProcessExit, NodeID: "n1", ProcessID: "p1", At: now.Add(11 * time.Minute), Firing: true}); err != nil {
 		t.Fatal(err)
 	}
 	if len(got) != 2 || got[1] != "alert.send:error:c1" {
@@ -248,7 +248,7 @@ func TestEngine_ReportsEachChannelSendError(t *testing.T) {
 		},
 	}
 
-	_, err = eng.Observe(ctx, alert.Event{
+	_, err = observeAndDeliver(ctx, eng, alert.Event{
 		Type: alert.TypeDiskHigh, NodeID: "n1", At: now, Firing: true,
 	})
 	if err != nil {
@@ -260,4 +260,19 @@ func TestEngine_ReportsEachChannelSendError(t *testing.T) {
 	if gotErr == nil || gotErr.Error() != "DingTalk rejected message" {
 		t.Fatalf("error=%v", gotErr)
 	}
+}
+
+// Tests explicitly drive both phases: Observe persists, DeliverPending sends.
+func observeAndDeliver(ctx context.Context, eng *alert.Engine, ev alert.Event) (store.AlertRecord, error) {
+	rec, err := eng.Observe(ctx, ev)
+	if err != nil {
+		return rec, err
+	}
+	previousNow := eng.Now
+	eng.Now = func() time.Time { return ev.At }
+	defer func() { eng.Now = previousNow }()
+	if err := eng.DeliverPending(ctx); err != nil {
+		return store.AlertRecord{}, err
+	}
+	return eng.Store.GetAlertByFingerprint(ctx, rec.Fingerprint)
 }

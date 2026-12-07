@@ -160,6 +160,21 @@ CREATE TABLE IF NOT EXISTS alerts (
 CREATE INDEX IF NOT EXISTS alerts_last_at ON alerts(last_at DESC);
 CREATE INDEX IF NOT EXISTS alerts_state ON alerts(state);
 
+-- Latest notification per alert/channel. No channel configuration or credentials.
+CREATE TABLE IF NOT EXISTS alert_deliveries (
+    fingerprint TEXT NOT NULL REFERENCES alerts(fingerprint) ON DELETE CASCADE,
+    channel_id TEXT NOT NULL,
+    generation TEXT NOT NULL,
+    state TEXT NOT NULL,
+    record_json TEXT NOT NULL,
+    due_unix_ms INTEGER NOT NULL,
+    attempts INTEGER NOT NULL DEFAULT 0,
+    delivered_unix_ms INTEGER NOT NULL DEFAULT 0,
+    last_error TEXT NOT NULL DEFAULT '',
+    PRIMARY KEY (fingerprint, channel_id)
+);
+CREATE INDEX IF NOT EXISTS alert_deliveries_due ON alert_deliveries(due_unix_ms) WHERE delivered_unix_ms = 0;
+
 CREATE TABLE IF NOT EXISTS backup_index (
     snapshot_id TEXT PRIMARY KEY,
     cluster_id TEXT NOT NULL,

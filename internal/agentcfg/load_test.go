@@ -166,6 +166,59 @@ func TestLoadAll_GossipCompression(t *testing.T) {
 	}
 }
 
+func TestLoadAll_GossipSuspectAfterDefaults(t *testing.T) {
+	for _, input := range []string{"", "missing", "file"} {
+		t.Run(input, func(t *testing.T) {
+			path := ""
+			if input != "" {
+				path = filepath.Join(t.TempDir(), "agent.yaml")
+			}
+			if input == "file" {
+				if err := os.WriteFile(path, []byte("gossip:\n  compression: true\n"), 0o644); err != nil {
+					t.Fatal(err)
+				}
+			}
+			cfg, err := agentcfg.LoadAll(path, false)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if cfg.Gossip.SuspectAfter != 5*time.Second {
+				t.Fatalf("suspect_after=%s, want 5s", cfg.Gossip.SuspectAfter)
+			}
+		})
+	}
+}
+
+func TestLoadAll_GossipSuspectAfter(t *testing.T) {
+	for _, tc := range []struct {
+		value string
+		want  time.Duration
+	}{
+		{"1s", time.Second}, {"8s", 8 * time.Second}, {"5m", 5 * time.Minute},
+		{"0s", 0}, {"-1s", 0}, {"1ns", 0}, {"6m", 0}, {"invalid", 0}, {"\"\"", 0}, {"9999999999999999h", 0},
+	} {
+		t.Run(tc.value, func(t *testing.T) {
+			path := filepath.Join(t.TempDir(), "agent.yaml")
+			if err := os.WriteFile(path, []byte("gossip:\n  suspect_after: "+tc.value+"\n"), 0o644); err != nil {
+				t.Fatal(err)
+			}
+			cfg, err := agentcfg.LoadAll(path, true)
+			if tc.want == 0 {
+				if !errcode.Is(err, errcode.INVALID) {
+					t.Fatalf("suspect_after=%q: error=%v, want INVALID", tc.value, err)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			if cfg.Gossip.SuspectAfter != tc.want {
+				t.Fatalf("suspect_after=%s, want %s", cfg.Gossip.SuspectAfter, tc.want)
+			}
+		})
+	}
+}
+
 func TestLoadAll_RPCListenAndAdvertise(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "agent.yaml")
